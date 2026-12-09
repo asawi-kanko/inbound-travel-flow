@@ -1,12 +1,12 @@
 {
-  "schema": "inbound-public-manifest-v1",
-  "dataSchema": "inbound-public-aggregate-v1",
-  "applicationVersion": "1.3.0",
-  "generatedAt": "2026-12-09T03:09:34.476Z",
-  "processedBy": "",
+  "schema": "inbound-analysis-manifest-v1",
+  "dataSchema": "inbound-analysis-quarter-v1",
+  "applicationVersion": "1.4.0",
+  "generatedAt": "2026-12-09T03:47:47.414Z",
+  "processedBy": "インバウンド分析データ変換ツール",
   "source": "観光庁「インバウンド消費動向調査」個票データ",
-  "threshold": 10,
-  "individualRecordsIncluded": false,
+  "dataKind": "processed-respondent-records",
+  "individualRecordsIncluded": true,
   "periods": [
     {
       "id": "2024Q2",
@@ -14,9 +14,9 @@
       "year": 2024,
       "quarter": 2,
       "path": "./2024Q2.json.gz",
-      "bytes": 198704,
-      "sha256": "89782d3ee15a47bf160130d2564ade961c1624fad0f13eee261ddcaf8f44edd3",
-      "jsonSha256": "143fa39d46a249a3bf2d106dbb0133fffd403f92c7894a2fc236ccd91c86845c",
+      "bytes": 1684042,
+      "sha256": "3f25e2016e9757c80c7fae54876b0fcdc83f96eab106c6d13f495b99bc4e82bc",
+      "jsonSha256": "05003a72d26bec0a41df5426138673e3c1418835eaf9114667544133493e5256",
       "rows": 26078
     },
     {
@@ -25,9 +25,9 @@
       "year": 2024,
       "quarter": 3,
       "path": "./2024Q3.json.gz",
-      "bytes": 193298,
-      "sha256": "8912197121a01ba96ab5d75cb704c04811d341ca38e44e1ebc0407a4c0df6834",
-      "jsonSha256": "954454696de0c17ce9e2755b64e36e1f1265c058b33ab2462be7d9475f41b54d",
+      "bytes": 1744378,
+      "sha256": "2841ff3af3181c1d1c7a7ed14f81f6409f0038ea64692158448a31b6342f295f",
+      "jsonSha256": "54acafc6180dbb203f72de5ab34279e61daa85d1bb4158513418b2dbc82e8c25",
       "rows": 25783
     },
     {
@@ -36,9 +36,9 @@
       "year": 2024,
       "quarter": 4,
       "path": "./2024Q4.json.gz",
-      "bytes": 203985,
-      "sha256": "23bd4b1eb581da98bcb54c3ee850c43c0650d3c086bc10d482362e1c4934f16e",
-      "jsonSha256": "95a9b65282d1628065034d2ba6e2b9f50a33750b442632475b9c015700fd1a5e",
+      "bytes": 1847231,
+      "sha256": "7b1131b2798665550016ffd6537d39f975c97d6389a1191e5511d0b2e7f9b0aa",
+      "jsonSha256": "320eb48b70d5e8a031e62f542928e2ae8a06b1f4ece2a6b79c2b987d65f54d9e",
       "rows": 25594
     },
     {
@@ -47,9 +47,9 @@
       "year": 2025,
       "quarter": 1,
       "path": "./2025Q1.json.gz",
-      "bytes": 185131,
-      "sha256": "ea02ca17abd7bf63191c87eeeac877c284d09777f3f747011769381de778f879",
-      "jsonSha256": "e882feabfb8aeb9600ddb8604ebeb6eca44487f63d9808e42eadcaf8fcd8dbe0",
+      "bytes": 1576347,
+      "sha256": "94bbd82a01f211711e4b2fb7df332b636a115e508dd3f63f4c2bbc9232347531",
+      "jsonSha256": "784a5eb42bcfdb944dfec1066b9f5c2b9cc80a50d7455f5ccbc8df0e825ac820",
       "rows": 25361
     },
     {
@@ -58,9 +58,9 @@
       "year": 2025,
       "quarter": 2,
       "path": "./2025Q2.json.gz",
-      "bytes": 193358,
-      "sha256": "0fd0bbcfde16be261fa6955f771b93da08f9bc66c862e51d202e3891de2d0a1d",
-      "jsonSha256": "c1029b05acb7a1f060041bfc4ef4c702e521e96c7287235e2b26271afb9dfd5a",
+      "bytes": 1619337,
+      "sha256": "7ed975764ebc9e1d9048f1c8ba13a0ff4d5a8e61c128db7475df4f1c2ad4b9be",
+      "jsonSha256": "22bb2754e4e14e92cbacdec927be9fb896fa830a36253d2b9782d23aeee90ae1",
       "rows": 25041
     },
     {
@@ -69,9 +69,9 @@
       "year": 2025,
       "quarter": 3,
       "path": "./2025Q3.json.gz",
-      "bytes": 181675,
-      "sha256": "d85ba3f77916428fc13732e1c9fab62c644ea447b91800893f3e39a799fbdd32",
-      "jsonSha256": "c61dc064b839fd3c939d9b7b4e7b6f7b04f697c86c4adea91dc8b222577c6e32",
+      "bytes": 1694005,
+      "sha256": "5a9de8fe26ca945d2d17d877e84aea2002ed1489d6e8b7b3ce2b0411d7fa734d",
+      "jsonSha256": "441b4b9a77b378bc5e13672455848f3206c25d674c6fb1212a502ea2aaf43463",
       "rows": 25400
     },
     {
@@ -80,9 +80,9 @@
       "year": 2025,
       "quarter": 4,
       "path": "./2025Q4.json.gz",
-      "bytes": 192217,
-      "sha256": "18b6f8e800f6d376afd1935c9b36ce5895cb6f8d724ccc6112a8232d519f9eda",
-      "jsonSha256": "965889b0f68a0849185825892cddb2194ca2bb44ce1d51ad62d1973a38f100f3",
+      "bytes": 1753604,
+      "sha256": "e5be4c22f57923d3f3aed8929ddd4ce22fa7cd3e223606387099151901f87a00",
+      "jsonSha256": "ad0b76f5129027344919310086db915f89c705c91d6dcec5b6fe1f2de7e26766",
       "rows": 25514
     },
     {
@@ -91,9 +91,9 @@
       "year": 2026,
       "quarter": 1,
       "path": "./2026Q1.json.gz",
-      "bytes": 192452,
-      "sha256": "2202a33d7b9eff3e9703718e9b91a7f99901146dff83e1e54722365b756ff632",
-      "jsonSha256": "00b8d4ecc7b23cc00892d07be626247a78e554dae9cfdc2631112454a67c6fb0",
+      "bytes": 1780702,
+      "sha256": "a31e3d242b0c83e650e4c9d20e536e927a50b00d4ab5917e04dc24f1d6932bbb",
+      "jsonSha256": "f01a62518ec33524029ff46b2899d9c4a6cdde0a73a5f5ca56c04fac1872df9d",
       "rows": 25812
     }
   ]
