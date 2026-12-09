@@ -1,0 +1,156 @@
+{
+  "applicationVersion": "1.4.0",
+  "checkedOn": "2026-12-09",
+  "status": "passed",
+  "uiBaseVersion": "1.2.0",
+  "repositoryLayout": [
+    "index.html",
+    "data/",
+    "tools/",
+    "local/"
+  ],
+  "dataKind": "processed-respondent-records",
+  "individualRecordsIncluded": true,
+  "originalCSVIncluded": false,
+  "htmlEmbeddedRecords": 0,
+  "source": "観光庁「インバウンド消費動向調査」個票データ",
+  "quarters": [
+    {
+      "id": "2024Q2",
+      "rows": 26078,
+      "bytes": 1638541,
+      "sha256": "8ad67c14063e7ef43d3268115ed16e39e4a4ba48969d905df596eec8f42b7002"
+    },
+    {
+      "id": "2024Q3",
+      "rows": 25783,
+      "bytes": 1700051,
+      "sha256": "a61b4ccbe8e63a684bbade162890b2aff15c14732235f8b9e3b93932d6d7d521"
+    },
+    {
+      "id": "2024Q4",
+      "rows": 25594,
+      "bytes": 1802558,
+      "sha256": "73e083119ff20f6a0604b58c8c8acc68a7ad1f70f0bae5f4bdaeb36d88f82787"
+    },
+    {
+      "id": "2025Q1",
+      "rows": 25361,
+      "bytes": 1533849,
+      "sha256": "93f3722627b2d916f25791a1a96361ab3e80d53bbb9a4f0fa483f0146736036f"
+    },
+    {
+      "id": "2025Q2",
+      "rows": 25041,
+      "bytes": 1575083,
+      "sha256": "ae01d25e144105d92f23c704fd4a3d822d85a1a2e5c53db28922843f3f9e12a1"
+    },
+    {
+      "id": "2025Q3",
+      "rows": 25400,
+      "bytes": 1649938,
+      "sha256": "8978cd8384e8d63f869953555b5d8dc22ce6c65d8333007119573b6df423df27"
+    },
+    {
+      "id": "2025Q4",
+      "rows": 25514,
+      "bytes": 1710518,
+      "sha256": "92e567c8bfa8958452723ff068ac0ecda30c7d95a6d02187280f78b776367443"
+    },
+    {
+      "id": "2026Q1",
+      "rows": 25812,
+      "bytes": 1736961,
+      "sha256": "39589c96c0359c1cc50d81fc9fadcbb021ffd2876d89d99fdc8a5b556ddf4332"
+    }
+  ],
+  "totalRecords": 204583,
+  "totalCompressedDataBytes": 13347499,
+  "normalizedRecordComparison": {
+    "quarters": 8,
+    "records": 204583,
+    "fieldsPerRecord": 16,
+    "exact": true,
+    "differentRecords": 0,
+    "orderPreserved": true,
+    "scope": "v1.2 normalized analytical records; not all source CSV columns"
+  },
+  "unchangedModules": [
+    {
+      "file": "engine.js",
+      "identical": true,
+      "sha256": "284c27c9c7426b8ee88d5c68e1233da9001efe3a570f60cb9135aa51b807915b"
+    },
+    {
+      "file": "charts.js",
+      "identical": true,
+      "sha256": "c26d1c98f91fab83481702fb575745f0b6f4922a7346221ee057a3e1ad3a6729"
+    },
+    {
+      "file": "spend_ui.js",
+      "identical": true,
+      "sha256": "17bb2144a7441788f7778a7e1ad02622aee39ae5e02d68d473eaaaf675c4c97b"
+    },
+    {
+      "file": "style.css",
+      "identical": true,
+      "sha256": "e83a587c1e97a6bd6150ad157682d3affdac5eb57dffc3096d7b557c3be0cd69"
+    },
+    {
+      "file": "enhancements.css",
+      "identical": true,
+      "sha256": "228745af0c51a40c633f0d8980c4f1d1f52dbbe99788d21b9563e83a65c78e63"
+    },
+    {
+      "file": "spend_ui.css",
+      "identical": true,
+      "sha256": "2857adbb69d0471fd28a9950c83ce7e1f8e5df100ab35b321ddab56f0653a547"
+    }
+  ],
+  "unchangedControlAndRenderFunctions": 29,
+  "actualDataChecks": {
+    "passed": 53,
+    "failed": 0,
+    "packageModelExact": true,
+    "compositionCoefficients": 171,
+    "priceCoefficients": 376
+  },
+  "testSuites": [
+    {
+      "name": "ui_controls",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "name": "spend_ui",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "name": "package_ui",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "name": "integration",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "name": "converter",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "name": "hosted_ui",
+      "passed": 12,
+      "failed": 0
+    }
+  ],
+  "runtime": "jsdom DOM with native Fetch, gzip and WebCrypto, plus Node analytical comparisons",
+  "limitations": [
+    "Browser pixel rendering has not been tested.",
+    "The user GitHub repository has not been changed or deployed.",
+    "Data transformation does not certify redistribution rights."
+  ]
+}
