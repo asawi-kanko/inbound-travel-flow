@@ -1,0 +1,374 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>公開・更新ガイド｜INBOUND TRAVEL FLOW</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",Meiryo,sans-serif;line-height:1.85;color:#193c50;background:#f4f7f8;margin:0;padding:30px 18px}main{max-width:980px;margin:auto;background:#fff;padding:36px;border:1px solid #dde7eb;border-radius:14px}h1{font-size:27px;line-height:1.5}h2{font-size:21px;border-left:4px solid #ba9143;padding-left:13px;margin-top:42px}h3{font-size:17px;margin-top:28px}a{color:#287fa3}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow:auto}th,td{border:1px solid #dde7eb;padding:10px 13px;text-align:left;vertical-align:top}th{background:#edf6fa}code{background:#f0f5f7;padding:2px 5px;border-radius:3px;font-size:.9em;word-break:break-all}pre{overflow:auto;background:#f0f5f7;padding:16px}pre code{word-break:normal}li{margin:7px 0}p{margin:14px 0}.back{display:inline-block;margin-bottom:20px;font-weight:650}strong{color:#193c50}@media(max-width:600px){main{padding:20px}h1{font-size:22px}}@media print{body{background:#fff;padding:0}main{border:0;padding:0}.back{display:none}h2{break-after:avoid}table{font-size:11px}}</style><main><a class="back" href="./index.html">← 公開集計版へ戻る</a><h1 id="inbound-travel-flow-v13--github公開データ更新ガイド">INBOUND
+TRAVEL FLOW v1.3 — GitHub公開・データ更新ガイド</h1>
+<p>このパッケージには、GitHub
+Pagesで動く公開集計版、8四半期分の集計済みデータ、データ変換ツール、個票を手元で分析するローカル版が含まれます。</p>
+<p>公開版の閲覧者はCSVを登録する必要がありません。サイトを開くと、同じリポジトリの
+<code>data/manifest.json</code>
+と、そこに記載された四半期別ファイルを自動で読み込みます。</p>
+<p>出典：観光庁「インバウンド消費動向調査」個票データ。本アプリの仕様による独自集計であり、観光庁が公表する公式集計値そのものではありません。</p>
+<h2 id="1パッケージに含まれるもの">1．パッケージに含まれるもの</h2>
+<table>
+<thead>
+<tr class="header">
+<th>配置場所</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>index.html</code></td>
+<td>公開版アプリ。個票・集計値ともHTMLに埋め込まず、dataフォルダから取得</td>
+</tr>
+<tr class="even">
+<td><code>data/manifest.json</code></td>
+<td>収録期間、各ファイルの場所、照合用ハッシュ等の一覧</td>
+</tr>
+<tr class="odd">
+<td><code>data/2024Q2.json.gz</code> ～
+<code>data/2026Q1.json.gz</code></td>
+<td>8四半期分の公開集計データ</td>
+</tr>
+<tr class="even">
+<td><code>tools/index.html</code></td>
+<td>管理者用のCSV→公開集計データ変換ツール。ブラウザ内で処理</td>
+</tr>
+<tr class="odd">
+<td><code>tools/cli/</code></td>
+<td>必要な場合に使うNode.js版変換ツール。通常は不要</td>
+</tr>
+<tr class="even">
+<td><code>local/index.html</code></td>
+<td>個票を自分で読み込んで詳細分析するデータ未収録版</td>
+</tr>
+<tr class="odd">
+<td><code>help.html</code></td>
+<td>ブラウザで読む公開・更新手順</td>
+</tr>
+<tr class="even">
+<td><code>DATA_METHODS.md</code></td>
+<td>集計方法・公表範囲・制約の説明</td>
+</tr>
+<tr class="odd">
+<td><code>.nojekyll</code></td>
+<td>GitHub Pagesで静的ファイルをそのまま配信する設定ファイル</td>
+</tr>
+</tbody>
+</table>
+<p>ZIPの中に元CSVや、回答1件ごとのJSONは含まれません。<code>local/index.html</code>
+にも実データは入っていません。</p>
+<h2 id="2初回リポジトリを作成する">2．初回：リポジトリを作成する</h2>
+<ol type="1">
+<li>GitHubにログインし、<a
+href="https://github.com/new">新規リポジトリ作成画面</a>を開きます。</li>
+<li>次のように入力します。</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Owner</td>
+<td>ご自身のアカウント</td>
+</tr>
+<tr class="even">
+<td>Repository name</td>
+<td><code>inbound-travel-flow</code>（別の英数字名でも可）</td>
+</tr>
+<tr class="odd">
+<td>Description</td>
+<td>インバウンド消費動向調査を用いた周遊・消費分析</td>
+</tr>
+<tr class="even">
+<td>Visibility</td>
+<td>Public</td>
+</tr>
+<tr class="odd">
+<td>Add README</td>
+<td>オン</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li><strong>Create repository</strong> をクリックします。</li>
+</ol>
+<p>GitHub
+FreeのPagesは公開リポジトリで利用できます。既にこのアプリ用のリポジトリを作っている場合は、そのリポジトリを使い、次の手順から進めてください。</p>
+<h2
+id="3公開用zipを展開してアップロードする">3．公開用ZIPを展開してアップロードする</h2>
+<ol type="1">
+<li><code>inbound_travel_flow_v1_3_github_pages.zip</code>
+をパソコン上で展開します。</li>
+<li>展開先を開き、<code>index.html</code> と
+<code>data</code>、<code>tools</code>、<code>local</code>
+の各フォルダ等が並んでいることを確認します。</li>
+<li>GitHubのリポジトリで <strong>Code → Add file → Upload files</strong>
+を開きます。</li>
+<li><strong>展開フォルダの中身</strong>を選び、まとめてドラッグ＆ドロップします。ZIPそのものはアップロードしません。</li>
+<li>コミットメッセージに
+<code>Publish public aggregate dashboard v1.3</code>
+などと入力します。</li>
+<li><code>main</code> に直接保存する選択肢を選び、<strong>Commit
+changes</strong> を押します。</li>
+</ol>
+<p>リポジトリの最上位で <code>index.html</code> と <code>data</code>
+フォルダが同じ階層にあることが重要です。外側の展開フォルダを丸ごと置くと、アプリが一段下の階層に入り、設定したURLで開けない場合があります。</p>
+<p>以前アップロードした <code>index.html</code>
+がある場合は、新しい同名ファイルで置き換えます。今回の同梱READMEも更新してください。</p>
+<p>元CSV・旧データ入りHTML・旧一式ZIPは、この公開用アップロードに追加しないでください。ブラウザへ配信するファイルは取得可能な状態になります。</p>
+<h2 id="4github-pagesを設定する">4．GitHub Pagesを設定する</h2>
+<ol type="1">
+<li>リポジトリの <strong>Settings</strong> を開きます。</li>
+<li>左メニューの <strong>Pages</strong> を開きます。</li>
+<li><strong>Build and deployment</strong> で設定します。</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>選択</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source</td>
+<td>Deploy from a branch</td>
+</tr>
+<tr class="even">
+<td>Branch</td>
+<td>main（別の既定ブランチなら、ファイルを保存したブランチ）</td>
+</tr>
+<tr class="odd">
+<td>Folder</td>
+<td>/(root)</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li><strong>Save</strong> を押します。</li>
+<li>公開処理が終わってから、この画面の <strong>Visit site</strong>
+を開きます。反映に最大10分程度かかる場合があります。</li>
+</ol>
+<p>公開URLの形式は
+<code>https://＜ユーザー名＞.github.io/inbound-travel-flow/</code>
+です。実際のURLは <strong>Visit site</strong> から取得してください。</p>
+<p>既に同じブランチ・同じフォルダを公開している場合、Pagesの再設定は不要です。ファイルを更新してコミットすると、同じURLに反映されます。</p>
+<h2 id="5公開後の確認">5．公開後の確認</h2>
+<p>初回は <strong>市場の全体像／東京都／全市場／最新の完全暦年</strong>
+で開きます。同梱8期の場合、初期期間は2025年の4四半期です。利用者が「条件を保存」を押したブラウザでは、保存した条件を優先します。初期タブは市場の全体像です。</p>
+<p>確認する点：</p>
+<ul>
+<li>CSVを選択せず、集計データが自動で表示される。</li>
+<li>「データ・集計方法」に8四半期が表示される。</li>
+<li>都道府県・国籍・期間を変更できる。</li>
+<li>「周遊フロー」で直前の県をクリックすると、その県から来た公開済み経路に絞られ、次の訪問先が変わる。</li>
+<li>「消費比較・宿泊」で、国別／県別と買物代等の費目を切り替えられる。</li>
+</ul>
+<p><code>index.html</code>
+をパソコン上で直接ダブルクリックした場合は、ブラウザの制限により同じフォルダのデータを自動取得できないことがあります。公開後の確認は
+<strong>GitHub PagesのURL</strong>
+で行ってください。ローカルで確認する場合は、表示される「集計JSONを選択」から
+<code>data</code> 内の8つの <code>.json.gz</code>
+をまとめて選べます。</p>
+<h2 id="6今後の四半期を追加する">6．今後の四半期を追加する</h2>
+<h3 id="6-1準備するもの">6-1．準備するもの</h3>
+<ul>
+<li>現在公開中の、最新の <code>data</code> フォルダ一式。</li>
+<li>新しい四半期の <strong>全国分のB1地域調査CSV</strong>
+1本。複数の新四半期をまとめて追加することもできます。</li>
+<li>変換ツール
+<code>inbound_public_data_converter_v1_3.html</code>、または公開サイトの
+<code>tools/</code>。</li>
+</ul>
+<p>以前の個票CSVをもう一度選び直す必要はありません。元CSVから特定の県・国籍を抽出したファイルは使わないでください。パッケージ配分の係数等は、その四半期の全国データから計算します。</p>
+<p>最新のdataフォルダが手元にない場合は、GitHubの <strong>Code →
+Download ZIP</strong>
+で現在のリポジトリを取得し、展開した中のdataフォルダを使用できます。</p>
+<h3 id="6-2変換ツールの操作">6-2．変換ツールの操作</h3>
+<ol type="1">
+<li>変換ツールを最新版のChromeまたはEdgeで開きます。</li>
+<li><strong>既存の公開集計データ</strong>の選択ボタンから、現在の
+<code>data</code>
+フォルダを選びます。フォルダ選択が使えない場合は、<code>manifest.json</code>
+と全期の <code>.json.gz</code> をまとめて選択します。</li>
+<li>既存期間が画面に並び、検証済みになったことを確認します。</li>
+<li>新しい四半期のCSVを追加します。</li>
+<li>表示された期間と件数を確認し、変換を開始します。</li>
+<li>完了後、<strong>公開用データZIPを保存</strong>を押します。</li>
+<li>ZIPを展開します。新しい <code>data</code>
+フォルダには、引き継いだ過去分と今回追加分の両方が入っています。</li>
+</ol>
+<p>例：現在8期を公開していて、新しい1期を追加した場合、出力されるdataフォルダは9期分です。既存の8期は個票を再計算せず、検証した公開集計ファイルを引き継ぎます。</p>
+<p>CSVはブラウザ内で処理し、GitHubや別のサーバーへ送信しません。大きなCSVは変換に時間がかかるため、進捗が表示されている間はタブを閉じないでください。キャンセルもできます。</p>
+<h3 id="6-3githubへ反映する">6-3．GitHubへ反映する</h3>
+<ol type="1">
+<li>リポジトリの最上位で <strong>Add file → Upload files</strong>
+を開きます。</li>
+<li>展開した新しい
+<strong>dataフォルダ</strong>をドラッグ＆ドロップします。</li>
+<li>アップロード対象のパスが
+<code>data/manifest.json</code>、<code>data/2026Q2.json.gz</code>
+等になっていることを確認します。</li>
+<li><code>Add 2026 Q2 public aggregates</code>
+などのメッセージでコミットします。</li>
+<li>公開反映後、アプリの <strong>データ・集計方法 →
+公開データを再読み込み</strong>
+を押し、期間が増えたことを確認します。</li>
+</ol>
+<p><strong>dataフォルダ全体を1回の変更でアップロード</strong>してください。一覧ファイルと四半期ファイルの組み合わせが合っていないと、アプリは読み込みを止めて不一致を知らせます。</p>
+<p><code>index.html</code>、<code>tools</code>、<code>local</code>
+を更新する必要はありません。CSVの項目名や国籍コード体系などの調査仕様が大きく変わる場合は、変換プログラムの対応が必要です。現在と同じB1列構成の期の追加を想定しています。</p>
+<h2
+id="7公表済みの四半期を改訂版に差し替える">7．公表済みの四半期を改訂版に差し替える</h2>
+<p>四半期の追加と同じ操作をします。</p>
+<ol type="1">
+<li>既存dataフォルダを読み込みます。</li>
+<li>差し替える四半期の新CSVを選びます。</li>
+<li>画面に <strong>既存期を置換</strong>
+と表示されることを確認します。</li>
+<li>変換したdataフォルダ全体をGitHubへアップロードし、コミットします。</li>
+</ol>
+<p>同じ期を2期分として加算することはありません。新しく選択するCSV同士で同じ期が重複した場合は、処理を開始せずエラーにします。正しい1本を選択し直してください。</p>
+<p>集計仕様そのものを変更した更新版の変換ツールに切り替えるときは、案内に従って全期間を再生成してください。異なる仕様の集計を混在させないことが重要です。</p>
+<h2 id="8期間を公開対象から外す">8．期間を公開対象から外す</h2>
+<p>変換ツールで既存期間の「×」を押すと、今回の出力からその期を除外できます。新しいmanifestにはその期が載らなくなります。</p>
+<p><strong>GitHubへのアップロードは、古いファイルを自動削除しません。</strong>
+除外した期の <code>.json.gz</code>
+は、リポジトリの現在のファイルからも別途削除してください。また、コミット履歴や取得済みのコピーが残る場合があり、一覧から外すことは公開の取り消しを保証しません。</p>
+<h2
+id="9公開版とローカル分析版の使い分け">9．公開版とローカル分析版の使い分け</h2>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>公開集計版</th>
+<th>個票を手元で読み込むローカル版</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>利用者によるCSV登録</td>
+<td>不要</td>
+<td>自身の利用条件に従って用意したCSVを登録</td>
+</tr>
+<tr class="even">
+<td>国・期間・県の比較</td>
+<td>対応</td>
+<td>対応</td>
+</tr>
+<tr class="odd">
+<td>訪日回数8区分の複数選択</td>
+<td>市場・消費・期間比較。公開可能なブロックに限る</td>
+<td>対応</td>
+</tr>
+<tr class="even">
+<td>同じ回答者の前後の経路</td>
+<td>前後1県の共同集計、全訪日回数</td>
+<td>より詳細な条件・行程に対応</td>
+</tr>
+<tr class="odd">
+<td>旅行目的・手配方法・空海港・滞在日数の自由な組み合わせ</td>
+<td>公開版では提供しない</td>
+<td>対応</td>
+</tr>
+<tr class="even">
+<td>小標本のセル</td>
+<td>データファイルから非公開</td>
+<td>元データと従来の標本注意表示による</td>
+</tr>
+<tr class="odd">
+<td>パッケージ配分</td>
+<td>公開可能な集計に限って独自推計を表示</td>
+<td>従来の独自推計に対応</td>
+</tr>
+</tbody>
+</table>
+<p>公開版で「—」が出た場合は、非公開または集計できない値です。ゼロと読み替えないでください。ルートでは公開カバー率を表示し、表示されている経路が全員分とは限らないことを明示します。</p>
+<h2
+id="10データをこの形式にした理由">10．データをこの形式にした理由</h2>
+<p>観光庁は個票の提供条件として、回答者の特定を行わないこと・第三者に提供しないこと等への同意を求めています。CSVをJSONやgzipに変えただけでは、回答単位の情報は残ります。</p>
+<p>そのため、本パッケージは回答ごとのデータを配信せず、国籍・四半期・県等の集計結果だけを配信します。原則10件未満の値、支出が少数回答に集中する値等を非公開とし、親合計から小標本が求まる場合の追加抑制も行います。</p>
+<p>これらは本アプリ独自の公表ルールです。完全な匿名性や、観光庁による個別の公開承認を保証するものではありません。加工したデータだから元の利用条件が無条件に解除される、という扱いにはしていません。</p>
+<p>詳細は <a href="DATA_METHODS.md">DATA_METHODS.md</a>
+を参照してください。</p>
+<h2 id="11よくある確認事項">11．よくある確認事項</h2>
+<table>
+<thead>
+<tr class="header">
+<th>状況</th>
+<th>対応</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>アプリが404になる</td>
+<td>Pages設定のブランチ・root、最上位のindex.html、公開処理の完了を確認</td>
+</tr>
+<tr class="even">
+<td>データ一覧を取得できない</td>
+<td><code>index.html</code>
+と同じ階層にdataフォルダがあり、その中にmanifest.jsonがあるか確認</td>
+</tr>
+<tr class="odd">
+<td>特定の期を取得できない</td>
+<td>manifestに載る全ファイルがアップロードされているか確認</td>
+</tr>
+<tr class="even">
+<td>データが一覧と一致しない</td>
+<td>manifestと各期ファイルを同じZIPから同時に更新し、公開反映後に再読み込み</td>
+</tr>
+<tr class="odd">
+<td>旧期間だけ表示される</td>
+<td>新しいmanifestが反映済みか確認。アプリの公開データ再読み込みを実行</td>
+</tr>
+<tr class="even">
+<td>ローカルで自動取得できない</td>
+<td>GitHub PagesのURLを開く、または集計JSONの手動読込を利用</td>
+</tr>
+<tr class="odd">
+<td>変換ツールが同一期重複を指摘する</td>
+<td>新CSVの重複を除く。既存集計と新CSVの同一期は通常の置換として扱われる</td>
+</tr>
+<tr class="even">
+<td>非公開値が多い</td>
+<td>国・期間・訪日回数の条件を広げる。ただし元の非公開値は合算後も復元しない</td>
+</tr>
+<tr class="odd">
+<td>年全体の集計ができない</td>
+<td>一部の構成期の値が非公開なら、その指標の厳格な通年値は表示しない。四半期表示で確認</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="12nodejsによる変換必要な場合だけ">12．Node.jsによる変換（必要な場合だけ）</h2>
+<p>通常はブラウザの変換ツールで十分です。Node.js
+20.8以降を使う場合は、以下を実行できます。追加ライブラリのインストールは不要です。</p>
+<p>初回：</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--input-dir</span> ./csv <span class="at">--output-dir</span> ./data</span></code></pre></div>
+<p>新しい四半期の追加・同一期の差し替え：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--existing-data-dir</span> ./data <span class="at">--input-dir</span> ./new_csv <span class="at">--output-dir</span> ./data</span></code></pre></div>
+<p>元CSVの置き場所は公開リポジトリの外にしてください。上記の
+<code>./csv</code>
+等は実際の入力フォルダに置き換えます。個票を置いたフォルダを、公開用dataの中や出力先そのものに指定することはできません。</p>
+<h2 id="公式参考資料">公式参考資料</h2>
+<ul>
+<li><a
+href="https://www.mlit.go.jp/kankocho/news02_00016.html">観光庁：個票の提供と利用条件</a></li>
+<li><a
+href="https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html">観光庁：インバウンド消費動向調査</a></li>
+<li><a
+href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">GitHub：リポジトリを作成する</a></li>
+<li><a
+href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub：ファイルを追加する</a></li>
+<li><a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub：Pagesの公開元を設定する</a></li>
+<li><a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub：Pagesサイトを作成する</a></li>
+</ul>
+<p>GitHubでの公開操作は利用者が行います。このパッケージを作成した時点で、GitHubへのアップロードやサイト公開は行っていません。</p>
+</main></html>

@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="ja">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; font-src data:; base-uri 'none'; form-action 'none'">
+ <meta name="description" content="観光庁インバウンド消費動向調査の集計結果から、国別・県別の周遊と消費を比較する公開ダッシュボード。">
+ <title>INBOUND TRAVEL FLOW｜周遊・消費分析 公開集計版</title>
+ <style>:root{--navy:#193c50;--blue:#287fa3;--blue-dark:#1b6587;--blue-soft:#edf6fa;--gold:#ba9143;--gold-soft:#faf5e9;--ink:#1d3746;--muted:#6a7e89;--border:#dde7eb;--bg:#f4f7f8;--red:#ac5a4b;--shadow:0 7px 24px #173c5008;--radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:14px;line-height:1.65}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #62b7d4;outline-offset:3px}a{color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{font-size:28px;letter-spacing:-.03em;line-height:1.4;margin-bottom:7px}h2{font-size:17px;line-height:1.5;margin:0 0 4px}h3{font-size:15px;margin-bottom:10px}[hidden]{display:none!important}.sidebar{position:fixed;inset:0 auto 0 0;width:228px;background:#fff;border-right:1px solid var(--border);padding:29px 18px;z-index:20;display:flex;flex-direction:column}.brand{display:flex;gap:11px;text-decoration:none;color:var(--navy);line-height:1.28;font-size:12px;letter-spacing:1.7px;align-items:center;padding:0 7px}.brand strong{font-size:14px;letter-spacing:.6px}.brand-mark,.loading-mark{background:var(--navy);color:white;width:40px;height:43px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:750;letter-spacing:-2px;position:relative}.brand-mark span,.loading-mark span{color:#e2bd6d;position:absolute;font-size:24px;right:-5px;top:-11px;font-weight:400;letter-spacing:0}.sidebar-caption{font-size:10px;letter-spacing:.02em;color:var(--muted);margin:15px 7px 28px}.nav-item{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;border-radius:10px;padding:12px 14px;margin:4px 0;text-align:left;color:#687e8b;font-size:13px;font-weight:600}.nav-item svg{width:19px;height:19px;stroke-width:1.7;flex:none}.nav-item:hover{background:#f4f8fa;color:var(--navy)}.nav-item.active{color:var(--blue-dark);background:var(--blue-soft)}.nav-item.active:after{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:auto}.nav-divider{height:1px;background:var(--border);margin:19px 12px}.sidebar-bottom{margin-top:auto;padding:24px 12px 0;font-size:12px;color:var(--navy)}.sidebar-bottom div{font-size:11px;color:var(--muted);margin:9px 0;line-height:1.8}.offline-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55a49d;margin-right:5px}.workspace{margin-left:228px}.topbar{height:96px;border-bottom:1px solid var(--border);background:#ffffffb3;display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:16px}.eyebrow{font-size:9px;letter-spacing:1.7px;color:var(--gold);font-weight:700}.topbar-title{font-size:16px;font-weight:650;letter-spacing:.03em;margin-top:4px}.topbar-tools{display:flex;gap:10px;align-items:center}.badge{border:1px solid var(--border);border-radius:6px;padding:5px 9px;color:var(--muted);font-size:11px;background:#fff;white-space:nowrap}.btn{border:1px solid transparent;border-radius:7px;padding:8px 13px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;line-height:1.6;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .13s}.btn:hover{background:var(--blue-dark)}.btn.secondary{border-color:var(--border);color:var(--ink);background:#fff}.btn.secondary:hover{background:var(--blue-soft);border-color:#bcd6e1}.btn.gold{background:var(--gold)}.btn.danger{background:#fff;color:#ab4e3e;border-color:#e7c9c1}.btn.small{padding:5px 9px;font-size:11px}.text-btn{border:0;background:none;color:var(--blue);padding:4px 0;font-size:12px}.text-btn:hover{text-decoration:underline}.icon-btn{border:0;background:none;width:32px;height:32px;font-size:24px;color:var(--muted);line-height:1}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar .spacer{flex:1}main{padding:26px 34px 20px;max-width:1770px;margin:auto}.panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.filters{padding:18px 22px 10px;margin-bottom:28px;position:relative;z-index:12}.filter-main{display:flex;gap:18px;align-items:end}.filter-field{flex:1;min-width:130px}.filter-field>label{font-size:11px;font-weight:600;display:block;margin-bottom:7px;color:var(--muted)}.period-field{flex:1.3}.filter-more{background:var(--bg);color:var(--ink);border-color:var(--border);height:39px;min-width:100px}.filter-more:hover{background:var(--blue-soft)}.picker{position:relative}.picker>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;border:1px solid #cedde4;border-radius:7px;padding:8px 11px;background:#fff;font-weight:600;cursor:pointer;font-size:13px;height:40px}.picker>summary::-webkit-details-marker{display:none}.picker>summary:after{content:'⌄';font-size:14px;color:var(--muted);padding-left:7px}.picker[open]>summary{border-color:var(--blue);box-shadow:0 0 0 2px #287fa312}.picker-menu{position:absolute;top:46px;left:0;width:280px;max-height:370px;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 16px 38px #15394e24;padding:13px;z-index:50}.picker-menu input[type=search]{width:100%;border:1px solid var(--border);border-radius:6px;padding:7px;font-size:12px;margin-bottom:6px}.picker-presets{display:flex;gap:5px;flex-wrap:wrap;padding:0 0 9px;margin-bottom:6px;border-bottom:1px solid var(--border)}.picker-presets button{background:#f1f6f8;border:0;padding:3px 6px;border-radius:4px;font-size:10px;color:var(--blue)}.picker-options label{display:flex;gap:9px;padding:5px 6px;cursor:pointer;font-size:12px;border-radius:4px}.picker-options label:hover{background:var(--blue-soft)}input[type=checkbox]{accent-color:var(--blue);width:14px;height:14px}.filter-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:11px;border-top:1px solid #edf1f3;padding-top:8px}.condition-line{font-size:10px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.advanced{border-top:1px solid var(--border);margin-top:17px;padding-top:17px;display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:13px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-bottom:5px}select,.field input{border:1px solid #cfdee5;border-radius:6px;padding:7px 8px;background:#fff;max-width:100%;font-size:12px}.field select,.field input{width:100%;min-height:35px}.inline-fields{display:flex;align-items:center;gap:6px}.check-field{grid-column:span 2;display:flex;align-items:center;gap:7px;font-size:11px}.check-field input{flex:none}.view-header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.view-header p{color:var(--muted);font-size:12px;margin:0}.view-header .eyebrow{margin-bottom:6px}.segmented{display:inline-flex;background:#e9f0f3;border-radius:7px;padding:3px;gap:3px}.segmented button{border:0;background:transparent;border-radius:5px;padding:6px 11px;font-size:11px;color:var(--muted)}.segmented button.active{background:#fff;box-shadow:0 1px 4px #193c5015;color:var(--blue-dark);font-weight:650}.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:19px}.kpi{padding:19px 20px;border-top:3px solid #9ec8d9;min-height:125px;position:relative}.kpi.gold{border-top-color:var(--gold)}.kpi .label{color:var(--muted);font-size:11px;margin-bottom:8px}.kpi .value{font-size:29px;line-height:1.25;letter-spacing:-1px;color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums}.kpi .value small{font-size:12px;font-weight:400;letter-spacing:0;margin-left:4px}.kpi .sub{font-size:10px;color:var(--muted);margin-top:9px}.kpi .sub b{font-weight:600;color:var(--blue)}.chart-card{padding:21px 24px;margin-bottom:19px}.card-head{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:17px}.card-head p{font-size:11px;color:var(--muted);margin:2px 0 0}.card-head .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chart-area{min-width:0;overflow:auto}.two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:19px}.two-col.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col>*{min-width:0}.note{padding:11px 14px;border-radius:8px;background:var(--blue-soft);color:#416779;font-size:11px;margin:12px 0;line-height:1.8}.note.gold{background:var(--gold-soft);color:#80652e}.note.red{background:#faf0ed;color:#975c4d}.note strong{font-weight:650}.flow-selection{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:40px;padding:9px 12px;background:#f4f8fa;border-radius:7px;margin-bottom:13px;font-size:11px;color:var(--muted)}.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid #c0dce7;border-radius:5px;background:#fff;color:var(--blue-dark);font-size:11px}.chip button{border:0;background:none;padding:0;color:var(--muted);font-size:16px;line-height:1}.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px}.gold-text{color:var(--gold)}.data-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.data-table th{font-size:10px;color:var(--muted);font-weight:600;text-align:right;padding:10px 10px;background:#f4f8fa;border-bottom:1px solid var(--border);white-space:nowrap}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table td{padding:12px 10px;border-bottom:1px solid #eaf0f3;text-align:right;vertical-align:middle}.data-table td.route-label{text-align:left;min-width:200px;max-width:490px;font-size:11px;font-weight:550}.data-table tbody tr:hover{background:#f8fbfc}.data-table .rank{color:var(--gold);font-weight:700;font-size:12px;display:inline-block;min-width:23px}.table-wrap{overflow:auto}.table-action{padding:3px 6px;color:var(--blue);border:1px solid #cbdfe7;border-radius:5px;background:#fff;font-size:10px;white-space:nowrap}.quality{display:inline-flex;border-radius:4px;padding:2px 5px;font-size:9px;white-space:nowrap}.quality.ok{background:#eff6f4;color:#588479}.quality.caution{background:#fbf4e5;color:#a07830}.quality.small{background:#f8eeeb;color:#a16652}.empty{padding:55px 30px;text-align:center;color:var(--muted)}.empty strong{display:block;font-size:17px;margin-bottom:8px;color:var(--ink)}.insight{padding:20px;border-left:3px solid var(--gold);background:#fcfaf5;border-radius:0 9px 9px 0;margin-bottom:18px;font-size:12px;line-height:1.9}.insight strong{color:var(--navy)}.mini-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.mini-stat{padding:14px;background:#f5f9fa;border-radius:8px}.mini-stat strong{display:block;font-size:19px;line-height:1.6;color:var(--navy);font-variant-numeric:tabular-nums}.mini-stat span{font-size:10px;color:var(--muted)}.route-detail{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:16px 0}.route-stop{background:var(--blue-soft);padding:7px 10px;border-radius:6px;font-size:12px}.route-stop.target{background:var(--gold-soft);color:#846321}.route-arrow{color:#95aab6}.source-table{font-size:11px}.footer{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:9px;color:#8a9ba4;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--border)}.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}.modal-overlay{position:absolute;inset:0;background:#102f4166;backdrop-filter:blur(3px)}.modal-card{background:#fff;position:relative;width:min(820px,96vw);max-height:90vh;overflow:auto;border-radius:16px;box-shadow:0 30px 90px #102f4144;padding:25px}.modal-card>header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:19px}.modal-card p{font-size:12px;line-height:1.9}.modal-card ul,.modal-card ol{font-size:12px;padding-left:22px;line-height:1.9}.modal-card h3{font-size:14px;margin:22px 0 8px}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:13px 24px;border-radius:9px;box-shadow:0 8px 35px #193c5030;z-index:200;font-size:12px;max-width:90vw}.loading-screen{position:fixed;inset:0;background:#f6f9fa;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);z-index:300}.loading-mark{height:66px;width:66px;font-size:32px;border-radius:17px;margin-bottom:28px}.loading-mark span{font-size:32px;right:-8px;top:-14px}.loading-screen h1{font-size:26px;font-weight:600;margin-bottom:13px;letter-spacing:.06em}.loading-screen p{font-size:12px;color:var(--muted)}.loading-screen small{font-size:10px;color:#8b9ca6;margin-top:20px}.loading-track{width:220px;height:3px;background:#dce7ec;overflow:hidden;border-radius:3px}.loading-track>div{width:40%;height:100%;background:var(--gold);animation:load 1.2s infinite ease-in-out}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(350%)}}.progress-area{padding:17px;background:#f5f9fb;border-radius:9px;margin:14px 0}.progress-area progress{width:100%;accent-color:var(--blue);height:8px}.upload-zone{padding:28px;border:1px dashed #aacbd9;border-radius:10px;text-align:center;background:#f7fbfc;margin:16px 0}.upload-zone.drag-over{background:#e4f1f8;border-color:var(--blue)}.upload-zone p{margin:8px 0 0;color:var(--muted);font-size:11px}.dataset-status{display:flex;gap:13px;flex-wrap:wrap}.dataset-status .badge{padding:8px 12px}.definition-grid{display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:12px;margin:16px 0}.definition-grid dt{font-weight:650}.definition-grid dd{margin:0;color:#516c7a}.callout-title{font-size:10px;letter-spacing:.08em;color:var(--gold);margin-bottom:6px}.comparison-controls{display:flex;gap:15px;align-items:end;flex-wrap:wrap;margin:15px 0}.comparison-controls .field{min-width:150px;flex:1}.sim-controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin:20px 0}.sim-result{background:linear-gradient(130deg,#193c50,#23637d);color:white;border-radius:11px;padding:24px;margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.sim-result .value{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}.sim-result .label{font-size:11px;color:#b9d2de;margin-bottom:8px}.sim-result .value small{font-size:12px;font-weight:400;margin-left:5px}.export-note{padding:9px 0;font-size:10px;color:var(--muted)}.mobile-brand{display:none}.print-only{display:none}.link-inline{color:var(--blue);border:0;background:none;padding:0;font-size:inherit;text-decoration:underline;cursor:pointer}.stacked-bar{display:flex;height:24px;overflow:hidden;border-radius:5px;background:#edf3f6;margin:12px 0}.stacked-bar span{display:flex;justify-content:center;align-items:center;font-size:10px;color:white;min-width:0}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.sticky-help{font-size:10px;color:var(--muted)}
+@media(min-width:1650px){.workspace{margin-left:245px}.sidebar{width:245px}main{padding-left:42px;padding-right:42px}.chart-card{padding:25px 28px}.topbar{padding-left:42px;padding-right:42px}}
+@media(max-width:1150px){.sidebar{width:190px;padding:25px 12px}.workspace{margin-left:190px}main{padding:22px}.topbar{padding:0 22px}.topbar-tools .badge{display:none}.brand{gap:9px}.brand strong{font-size:12px}.brand>span:last-child{font-size:10px}.sidebar-caption{font-size:9px}.kpi .value{font-size:25px}.kpi{padding:16px 14px}.filter-main{gap:10px}.two-col{grid-template-columns:1fr}.advanced{grid-template-columns:repeat(3,minmax(130px,1fr))}}
+@media(max-width:800px){.sidebar{position:static;width:100%;padding:14px 18px;display:block;border-bottom:1px solid var(--border);border-right:0}.brand{display:inline-flex}.sidebar-caption,.sidebar-bottom{display:none}#nav{display:flex;overflow:auto;margin-top:12px;gap:5px}.nav-item{width:auto;white-space:nowrap;margin:0;padding:8px 10px;font-size:11px}.nav-item svg{width:15px;height:15px}.nav-item.active:after,.nav-divider{display:none}.workspace{margin:0}.topbar{height:74px;padding:10px 18px}.eyebrow{font-size:8px}.topbar-title{font-size:13px}.topbar-tools .btn{font-size:10px;padding:6px 8px}.topbar-tools .btn:last-child{display:none}main{padding:18px}.filters{padding:15px}.filter-main{flex-wrap:wrap}.filter-field{flex-basis:40%}.period-field{flex:1}.filter-more{height:39px}.filter-footer{align-items:start}.condition-line{font-size:9px;gap:8px}.advanced{grid-template-columns:repeat(2,minmax(110px,1fr))}.view-header{align-items:start;flex-wrap:wrap}h1{font-size:23px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{min-height:110px}.kpi .value{font-size:27px}.chart-card{padding:17px}.card-head{flex-wrap:wrap}.two-col.equal{grid-template-columns:1fr}.picker-menu{width:250px}.period-field .picker-menu{right:0;left:auto}.footer{align-items:start}.footer span{font-size:9px}.sim-controls{grid-template-columns:1fr 1fr}.sim-controls .field:first-child{grid-column:span 2}.mini-stat-grid{gap:6px}.mini-stat{padding:10px}.mini-stat strong{font-size:16px}}
+@media print{body{background:#fff}.sidebar,.topbar,.filters,.footer,.modal,.toast,.view-header .toolbar,.tools,.flow-selection button,.text-btn,.table-action{display:none!important}.workspace{margin:0}main{padding:0;max-width:100%}.panel{box-shadow:none;break-inside:avoid}.chart-card{padding:16px}.kpi-grid{grid-template-columns:repeat(4,1fr)}.kpi .value{font-size:23px}.view-header{margin:10px 0 18px}.print-only{display:block}.chart-area{overflow:visible}.two-col{grid-template-columns:1fr}.data-table{font-size:10px}@page{size:A4 landscape;margin:12mm}}
+
+#pref-select{width:100%;height:40px;font-size:13px;font-weight:600}.public-advanced{border-top:1px solid var(--border);margin-top:17px;padding-top:15px;display:grid;grid-template-columns:280px 1fr;align-items:center;gap:20px}.public-advanced p{margin:0}.public-advanced label{display:block;margin-bottom:7px}.public-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.public-note{border-left:3px solid var(--gold)}.compact-kpi .value{font-size:25px}.coverage-meter{height:7px;border-radius:8px;overflow:hidden;background:#e6edf1;margin:8px 0}.coverage-meter span{height:100%;display:block;background:#66a5bc}.public-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.public-card-grid article{padding:20px}.public-card-grid h3{color:var(--navy)}.public-card-grid p{font-size:12px;color:var(--muted);margin-bottom:10px}.partial-label{color:#957027;font-size:10px;display:inline-block;margin-left:4px}.compare-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.compare-tools label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}.compare-tools select{min-width:130px}.route-click{border:0;background:none;color:var(--blue);text-align:left;padding:0;cursor:pointer;font-size:12px}.route-click:hover{text-decoration:underline}.public-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin:8px 0;color:var(--muted)}.public-legend span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--blue);margin-right:5px}.public-legend span.package::before{background:var(--gold)}.table-wrap .muted{font-size:11px}#loading-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}#loading-text{max-width:700px;text-align:center;padding:0 25px}.error-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}.definition-table td{font-size:12px;text-align:left}.definition-table th{text-align:left}.privacy-note{font-size:11px;color:var(--muted);line-height:1.9}.year-coverage{font-size:11px;color:var(--muted);padding:0 4px 15px}.export-condition{color:var(--muted);font-size:10px;margin:8px 0}.scope-pill{border:1px solid #d6e2e8;padding:3px 8px;border-radius:20px;font-size:10px;color:var(--muted);background:#fff}.public-metric{font-variant-numeric:tabular-nums}.period-table .data-table td:first-child{min-width:170px}.small-panel{padding:18px}.table-wrap details>summary{cursor:pointer;color:var(--blue)}.metric-description{font-size:11px;color:var(--muted);margin:12px 0 0}.no-wrap{white-space:nowrap}@media(max-width:800px){.public-advanced{grid-template-columns:1fr;gap:12px}.public-card-grid{grid-template-columns:1fr}.compare-tools>div{flex:1}.compare-tools select{width:100%}.topbar-tools .btn:last-child{display:none}.compact-kpi .value{font-size:22px}}@media print{.public-advanced,.compare-tools,#loading-actions{display:none}.public-card-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+ <div id="loading" class="loading-screen" role="status" aria-live="polite"><div class="loading-mark">IF<span>↗</span></div><h1>旅のつながりを、戦略へ。</h1><p id="loading-text">公開集計データを読み込んでいます…</p><div class="loading-track"><div></div></div><small>インバウンド消費動向調査 · 公開集計版</small><div id="loading-actions" hidden><button class="btn" data-action="reload">再試行</button><button class="btn secondary" data-action="choose-data">集計JSONを選択</button></div></div>
+ <div id="app" hidden>
+  <aside class="sidebar"><a class="brand" href="#overview" aria-label="市場の全体像へ"><span class="brand-mark">IF<span>↗</span></span><span>INBOUND<br><strong>TRAVEL FLOW</strong></span></a><p class="sidebar-caption">訪日外国人 周遊・消費分析</p><nav id="nav" aria-label="分析メニュー"></nav><div class="sidebar-bottom"><span class="offline-dot"></span> 公開集計データ<div>サイトから自動読み込み<br>v1.3 · 回答単位データの配信なし</div><a class="text-btn" href="./local/index.html">個票で詳細に分析する ↗</a></div></aside>
+  <div class="workspace"><header class="topbar"><div><div class="eyebrow">B1 REGIONAL SURVEY / PUBLIC AGGREGATES</div><div class="topbar-title">データから考える、次の誘客。</div></div><div class="topbar-tools"><span id="dataset-badge" class="badge"></span><button class="btn secondary" data-action="save-settings">条件を保存</button><button class="btn secondary" data-action="print">印刷・PDF</button></div></header>
+   <main><section class="filters panel" aria-label="共通の分析条件"><div class="filter-main"><div class="filter-field"><label for="pref-select">分析する都道府県</label><select id="pref-select" data-setting="pref"></select></div><div class="filter-field"><label>国籍・地域</label><div id="country-picker"></div></div><div class="filter-field period-field"><label>調査期間</label><div id="period-picker"></div></div><button class="btn filter-more" data-action="advanced" id="advanced-toggle" aria-expanded="false">訪日回数 ⌄</button></div><div id="advanced" class="public-advanced" hidden><div><label class="small muted">訪日回数（調査票の8区分・複数選択）</label><div id="repeat-picker"></div></div><p class="small muted">訪日回数は市場・消費・期間の比較に適用します。周遊フロー・周遊マップ・ルートの表示は全訪日回数を対象とします。</p></div><div class="filter-footer"><div id="conditions" class="condition-line"></div><button class="text-btn" data-action="reset">条件を初期化</button></div></section>
+    <div id="global-note"></div><div id="view-header" class="view-header"></div><div id="view"></div>
+    <footer class="footer"><span>出典：観光庁「インバウンド消費動向調査」個票データ<br>本アプリの仕様による独自集計。観光庁の公式集計値そのものではありません。</span><button class="text-btn" data-view="data">集計方法・出典</button></footer>
+   </main>
+  </div>
+ </div>
+ <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+ <input id="aggregate-files" type="file" accept=".json,.gz" multiple hidden>
+ <script>/* Public aggregate conversion and browser queries. No respondent records are
+ * written to the returned format. Publication controls are not an anonymity
+ * proof; see public_aggregate_api.md and the source-data terms of use. */
+(function(root,factory){
+  'use strict';
+  const api=factory(root);
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  if(root){root.FlowPublicAggregate=api;root.PublicAggregate=api;}
+})(typeof globalThis!=='undefined'?globalThis:this,function(root){
+  'use strict';
+  const VERSION='inbound-public-aggregate-v1';
+  const quarterIndexes=new WeakMap();
+  const FLAGS=['visitor','nights','e0','e1','e2','e3','e4','e5','direct','package'];
+  const finite=x=>typeof x==='number'&&Number.isFinite(x);
+  const positive=x=>finite(x)&&x>0?x:0;
+  const count=()=>({n:0,w:0,w2:0});
+  const spend=()=>({n:0,w:0,w2:0,wx:0,_positive:0,_maxWX:0});
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  const ratio=(a,b)=>b>0?a/b:null;
+  const neff=s=>s&&s.w2>0?s.w*s.w/s.w2:0;
+  const copyCount=s=>s?{n:s.n,w:s.w,w2:s.w2}:null;
+  const copySpend=s=>s?{n:s.n,w:s.w,w2:s.w2,wx:s.wx}:null;
+  function addCount(a,w){a.n++;a.w+=w;a.w2+=w*w;}
+  function addSpend(a,w,x){addCount(a,w);a.wx+=w*x;if(x>0){a._positive++;a._maxWX=Math.max(a._maxWX,w*x);}}
+  function mergeInternal(values){
+    const out={n:0,w:0,w2:0,wx:0,_positive:0,_maxWX:0};
+    for(const v of values){if(!v)continue;out.n+=v.n||0;out.w+=v.w||0;out.w2+=v.w2||0;out.wx+=v.wx||0;out._positive+=v._positive||0;out._maxWX=Math.max(out._maxWX,v._maxWX||0);}
+    return out;
+  }
+  function sensitiveSafe(s,k){
+    if(!s||!s.n)return true;
+    if(s.n<k)return false;
+    if(s.wx>0&&((s._positive||0)<3||(s._maxWX||0)/s.wx>0.9))return false;
+    return true;
+  }
+  function privateSafeCount(n,k){return n===0||n>=k;}
+  function makeCell(nat,pref,repeat){
+    return {nat,pref,...(repeat===undefined?{}:{repeat}),_visitor:count(),_night:spend(),_day:count(),_overnight:count(),_unknownNight:count(),
+      _expenses:Array.from({length:6},spend),_direct:spend(),_package:spend(),_inclusive:spend(),
+      _reference:count(),_unknownReference:count(),_eligible:count(),_estimated:count(),_unknownPackage:count(),
+      _inclusiveDirectWX:0,_inclusivePackageWX:0,_inclusiveDirect:spend(),_inclusivePackage:spend(),_flags:Object.fromEntries(FLAGS.map(f=>[f,true]))};
+  }
+  function makeFlow(nat,pref,previous,next){return {nat,pref,previous,next,_visitor:count(),_flags:{visitor:true}};}
+  function addCell(a,r,v,E){
+    const w=positive(r.w);addCount(a._visitor,w);
+    if(a.pref===0)return;
+    const nn=v&&v[1];
+    if(finite(nn)&&nn>=0){addSpend(a._night,w,nn);addCount(nn>0?a._overnight:a._day,w);}else addCount(a._unknownNight,w);
+    const est=E.packageEstimate(r,a.pref),known=finite(est.amount)&&est.amount>=0;
+    addCount(known?a._reference:a._unknownReference,w);
+    const w2=v?positive(v[2]):0;if(!w2)return;
+    const costs=Array.isArray(v[3])?v[3]:[];
+    for(let j=0;j<6;j++)if(finite(costs[j])&&costs[j]>=0)addSpend(a._expenses[j],w2,costs[j]);
+    const complete=costs.length===6&&costs.every(x=>finite(x)&&x>=0),total=complete?sum(costs):null;
+    if(complete)addSpend(a._direct,w2,total);
+    if(est.eligible){addCount(a._eligible,w2);addCount(known?a._estimated:a._unknownPackage,w2);}
+    if(known){addSpend(a._package,w2,est.amount);if(complete){addSpend(a._inclusive,w2,total+est.amount);addSpend(a._inclusiveDirect,w2,total);addSpend(a._inclusivePackage,w2,est.amount);a._inclusiveDirectWX+=w2*total;a._inclusivePackageWX+=w2*est.amount;}}
+  }
+  function primary(a,k){
+    a._flags.visitor=privateSafeCount(a._visitor.n,k);
+    if(!a._flags.visitor){for(const f of FLAGS)a._flags[f]=false;return;}
+    if(a.pref===0){for(const f of FLAGS)if(f!=='visitor')a._flags[f]=false;return;}
+    a._flags.nights=sensitiveSafe(a._night,k)&&[a._day,a._overnight,a._unknownNight].every(x=>privateSafeCount(x.n,k));
+    for(let i=0;i<6;i++)a._flags['e'+i]=sensitiveSafe(a._expenses[i],k);
+    a._flags.direct=sensitiveSafe(a._direct,k)&&a._expenses.every(x=>privateSafeCount(x.n-a._direct.n,k));
+    a._flags.package=[a._package,a._inclusive,a._inclusiveDirect,a._inclusivePackage].every(x=>sensitiveSafe(x,k))&&
+      [a._reference,a._unknownReference,a._eligible,a._estimated,a._unknownPackage].every(x=>privateSafeCount(x.n,k))&&
+      privateSafeCount(a._direct.n-a._inclusive.n,k)&&privateSafeCount(a._package.n-a._inclusive.n,k);
+  }
+  function statsFor(a,flag){
+    if(flag==='visitor')return [a._visitor];
+    if(flag==='nights')return [a._night,a._day,a._overnight,a._unknownNight];
+    if(/^e[0-5]$/.test(flag))return [a._expenses[+flag[1]]];
+    if(flag==='direct')return [a._direct];
+    if(flag==='package')return [a._package,a._inclusive,a._reference,a._unknownReference,a._eligible,a._estimated,a._unknownPackage,
+      a._inclusiveDirect,a._inclusivePackage];
+    return [];
+  }
+  /* A released parent must not isolate a withheld child. Monetary sums also
+     require a sufficiently broad residual contributor pool. */
+  function protectPartition(parent,children,flag,k,hide){
+    if(!parent||!parent._flags[flag]||!children.length)return false;
+    let changed=false;
+    const parts=statsFor(parent,flag).length;
+    for(let part=0;part<parts;part++){
+      for(let guard=0;guard<children.length+1;guard++){
+        const hidden=children.filter(c=>!c._flags[flag]&&(statsFor(c,flag)[part]?.n||0)>0);
+        if(!hidden.length)break;
+        const residual=mergeInternal(hidden.map(c=>statsFor(c,flag)[part]));
+        if((hidden.length>=2||residual.wx===0)&&sensitiveSafe(residual,k))break;
+        const available=children.filter(c=>c._flags[flag]&&(statsFor(c,flag)[part]?.n||0)>0).sort((a,b)=>{
+          const x=statsFor(a,flag)[part],y=statsFor(b,flag)[part];
+          return x.n-y.n||a.nat-b.nat;
+        });
+        if(!available.length){if(parent._flags[flag]){hide(parent,flag);changed=true;}break;}
+        hide(available[0],flag);changed=true;
+      }
+    }
+    return changed;
+  }
+  function sameSample(a,b){return a.n===b.n&&Math.abs(a.w-b.w)<=1e-8*Math.max(1,a.w,b.w)&&Math.abs(a.w2-b.w2)<=1e-8*Math.max(1,a.w2,b.w2);}
+  function enforceRelations(a,hide){
+    let changed=false;
+    if(!a._flags.visitor){for(const f of FLAGS)if(a._flags[f]){hide(a,f);changed=true;}return changed;}
+    if(a.pref===0)return changed;
+    if(a._flags.direct&&a._expenses.some((s,i)=>!a._flags['e'+i])){hide(a,'direct');changed=true;}
+    /* When all six components have the same valid sample, their sum would
+       reconstruct a withheld direct total. Mask a contributing component. */
+    if(!a._flags.direct&&a._direct.n>0&&a._expenses.every((s,i)=>a._flags['e'+i]&&sameSample(s,a._direct))){
+      let index=-1,max=-1;for(let i=0;i<6;i++)if(a._expenses[i].wx>max){max=a._expenses[i].wx;index=i;}
+      if(index>=0){hide(a,'e'+index);changed=true;}
+    }
+    if(!a._flags.direct&&a._flags.package){hide(a,'package');changed=true;}
+    return changed;
+  }
+  function publicCell(a){
+    const f=a._flags,visible=f.visitor;
+    const cell={nat:a.nat,pref:a.pref,...(a.repeat===undefined?{}:{repeat:a.repeat}),visitor:visible?copyCount(a._visitor):null,
+      nights:visible&&f.nights?{n:a._night.n,w:a._night.w,wx:a._night.wx,overnightN:a._overnight.n,overnightW:a._overnight.w}:null,
+      expenses:a._expenses.map((s,i)=>visible&&f['e'+i]?copySpend(s):null),direct:visible&&f.direct?copySpend(a._direct):null,
+      package:visible&&f.package?copySpend(a._package):null,inclusive:visible&&f.package?copySpend(a._inclusive):null,
+      packageCoverage:visible&&f.package?{referenceVisitor:copyCount(a._reference),unknownVisitor:copyCount(a._unknownReference),eligible:copyCount(a._eligible),estimated:copyCount(a._estimated),unknown:copyCount(a._unknownPackage),inclusiveDirectWX:a._inclusiveDirectWX,inclusivePackageWX:a._inclusivePackageWX}:null};
+    return cell;
+  }
+  function engineFor(options){
+    if(options.engine)return options.engine;
+    if(root&&root.FlowEngine)return root.FlowEngine;
+    if(typeof require==='function'){try{return require('./engine.js');}catch(_){}}
+    throw new Error('変換には FlowEngine（engine.js）が必要です。公開データの閲覧には不要です。');
+  }
+  function aggregateQuarter(dataset,options={}){
+    const E=engineFor(options);E.validateDataset(dataset);
+    if(dataset.periods.length!==1)throw new Error('集計は全国の1四半期ずつ実行してください。同じ四半期の重複を除いてください。');
+    const meta=dataset.periods[0],period={id:meta.id,label:meta.label||meta.id,year:+meta.id.slice(0,4),quarter:+meta.id.slice(-1)};
+    if(dataset.records.some(r=>r.q!==period.id))throw new Error('入力に異なる四半期が混在しています。');
+    const k=options.minN??options.threshold??10;
+    if(!Number.isInteger(k)||k<10)throw new Error('公開基準は10件以上の整数を指定してください。');
+    if(dataset.records.length<k)throw new Error('公開基準を下回る回答数です。全国の1四半期分の個票CSVを指定してください。');
+    const onProgress=typeof options.onProgress==='function'?options.onProgress:()=>{};
+    onProgress({stage:'package-model',fraction:0});E.preparePackageModel(dataset);
+    const base=new Map(),repeats=new Map(),flows=new Map();
+    const cellKey=(nat,pref)=>nat+'|'+pref,repeatKey=(nat,pref,rep)=>nat+'|'+pref+'|'+rep;
+    const getBase=(nat,pref)=>{const key=cellKey(nat,pref);if(!base.has(key))base.set(key,makeCell(nat,pref));return base.get(key);};
+    const getRepeat=(nat,pref,rep)=>{const key=repeatKey(nat,pref,rep);if(!repeats.has(key))repeats.set(key,makeCell(nat,pref,rep));return repeats.get(key);};
+    let processed=0;
+    for(const r of dataset.records){
+      const nat=Number.isInteger(r.nat)&&r.nat>=1&&r.nat<=24?r.nat:25,rep=Number.isInteger(r.repeat)&&r.repeat>=1&&r.repeat<=8?r.repeat:0;
+      const seq=[];for(const s of r.stops){const p=Number.isInteger(s[0])&&s[0]>=1&&s[0]<=47?s[0]:0;if(!p||seq.at(-1)!==p)seq.push(p);}
+      const prefs=[...new Set(seq.filter(p=>p>0))],visits=new Map(r.visits.map(v=>[+v[0],v]));
+      for(const n of [0,nat]){
+        addCell(getBase(n,0),r,null,E);addCell(getRepeat(n,0,rep),r,null,E);
+        for(const p of prefs){
+          const v=visits.get(p);addCell(getBase(n,p),r,v,E);addCell(getRepeat(n,p,rep),r,v,E);
+          const at=seq.indexOf(p),previous=at===0?'entry':seq[at-1],next=at===seq.length-1?'exit':seq[at+1],key=JSON.stringify([n,p,previous,next]);
+          if(!flows.has(key))flows.set(key,makeFlow(n,p,previous,next));addCount(flows.get(key)._visitor,positive(r.w));
+        }
+      }
+      if(++processed%5000===0)onProgress({stage:'aggregate',fraction:0.05+0.55*processed/dataset.records.length});
+    }
+    onProgress({stage:'publication-controls',fraction:0.6});
+    const baseRows=[...base.values()],repeatRows=[...repeats.values()],flowRows=[...flows.values()];
+    for(const a of [...baseRows,...repeatRows])primary(a,k);
+    const hide=(a,f)=>{a._flags[f]=false;};
+    const basesByPref=new Map();for(const a of baseRows){if(!basesByPref.has(a.pref))basesByPref.set(a.pref,[]);basesByPref.get(a.pref).push(a);}
+    const repeatBlocks=new Map();for(const a of repeatRows){const key=cellKey(a.nat,a.pref);if(!repeatBlocks.has(key))repeatBlocks.set(key,[]);repeatBlocks.get(key).push(a);}
+    /* Protect base country partitions and algebraic component relationships.
+       Every pass can only remove releases; it cannot introduce a value. */
+    for(let pass=0;pass<200;pass++){
+      let changed=false;
+      for(const rows of basesByPref.values()){
+        const parent=rows.find(a=>a.nat===0),children=rows.filter(a=>a.nat!==0);
+        for(const f of FLAGS)if(protectPartition(parent,children,f,k,hide))changed=true;
+      }
+      for(const a of baseRows)if(enforceRelations(a,hide))changed=true;
+      if(!changed)break;
+      if(pass===199)throw new Error('公開指標の相補抑制が収束しませんでした。');
+    }
+    function hideRepeat(a,f){const block=repeatBlocks.get(cellKey(a.nat,a.pref))||[];for(const child of block){child._flags[f]=false;if(f==='visitor')for(const flag of FLAGS)child._flags[flag]=false;}}
+    for(const [key,rows] of repeatBlocks){
+      const parent=base.get(key);
+      const countOK=parent&&parent._flags.visitor&&rows.every(a=>privateSafeCount(a._visitor.n,k));
+      if(!countOK){for(const a of rows)for(const f of FLAGS)a._flags[f]=false;continue;}
+      for(const f of FLAGS){if(f==='visitor')continue;if(!parent._flags[f]||rows.some(a=>!a._flags[f]))for(const a of rows)a._flags[f]=false;}
+    }
+    const repeatsByPrefCode=new Map();for(const a of repeatRows){const key=a.pref+'|'+a.repeat;if(!repeatsByPrefCode.has(key))repeatsByPrefCode.set(key,[]);repeatsByPrefCode.get(key).push(a);}
+    for(let pass=0;pass<200;pass++){
+      let changed=false;
+      for(const rows of repeatsByPrefCode.values()){
+        const parent=rows.find(a=>a.nat===0),children=rows.filter(a=>a.nat!==0);
+        for(const f of FLAGS)if(protectPartition(parent,children,f,k,hideRepeat))changed=true;
+      }
+      for(const a of repeatRows)if(enforceRelations(a,hideRepeat))changed=true;
+      if(!changed)break;
+      if(pass===199)throw new Error('訪日回数別の相補抑制が収束しませんでした。');
+    }
+    const flowBlocks=new Map(),flowCountryPartitions=new Map();
+    for(const a of flowRows){
+      a._flags.visitor=a._visitor.n>=k&&!!base.get(cellKey(a.nat,a.pref))?._flags.visitor;
+      const block=cellKey(a.nat,a.pref);if(!flowBlocks.has(block))flowBlocks.set(block,[]);flowBlocks.get(block).push(a);
+      const countryPart=JSON.stringify([a.pref,a.previous,a.next]);if(!flowCountryPartitions.has(countryPart))flowCountryPartitions.set(countryPart,[]);flowCountryPartitions.get(countryPart).push(a);
+    }
+    for(let pass=0;pass<300;pass++){
+      let changed=false;
+      for(const rows of flowCountryPartitions.values()){
+        const parent=rows.find(a=>a.nat===0),children=rows.filter(a=>a.nat!==0);
+        if(protectPartition(parent,children,'visitor',k,hide))changed=true;
+      }
+      for(const [key,rows] of flowBlocks){
+        const original=base.get(key);if(!original?._flags.visitor)continue;
+        /* A synthetic marginal prevents a flow control from suppressing the
+           already-protected public summary. If necessary all routes hide. */
+        const parent={_visitor:original._visitor,_flags:{visitor:true}};
+        const routeHide=(a,f)=>{if(a===parent){for(const r of rows)r._flags.visitor=false;}else a._flags[f]=false;};
+        if(protectPartition(parent,rows,'visitor',k,routeHide))changed=true;
+      }
+      if(!changed)break;
+      if(pass===299)throw new Error('経路セルの相補抑制が収束しませんでした。');
+    }
+    const order=(a,b)=>a.pref-b.pref||a.nat-b.nat||(a.repeat||0)-(b.repeat||0);
+    const repeatUnavailable=[];for(const [key,rows] of repeatBlocks)if(rows.some(a=>!a._flags.visitor)){const a=rows[0];repeatUnavailable.push({nat:a.nat,pref:a.pref});}
+    const publicFlows=flowRows.filter(a=>a._flags.visitor).sort((a,b)=>order(a,b)||String(a.previous).localeCompare(String(b.previous))||String(a.next).localeCompare(String(b.next))).map(a=>({nat:a.nat,pref:a.pref,previous:a.previous,next:a.next,visitor:copyCount(a._visitor)}));
+    const flowCoverage=[];for(const [key,rows] of flowBlocks){const parent=base.get(key);if(!parent?._flags.visitor)continue;const published=mergeInternal(rows.filter(a=>a._flags.visitor).map(a=>a._visitor));flowCoverage.push({nat:parent.nat,pref:parent.pref,total:copyCount(parent._visitor),published:copyCount(published),complete:published.n===parent._visitor.n});}
+    const result={schema:VERSION,period,source:{label:'観光庁「インバウンド消費動向調査」個票データを基に独自集計（B1地域調査）',processedBy:String(options.processedBy||'INBOUND TRAVEL FLOW 集計変換ツール'),generatedAt:new Date().toISOString()},threshold:k,unavailableCountries:period.id<'2026Q1'?[22,23,24]:[],
+      countryNames:{0:'全市場',...E.NATS,25:'国籍不明'},cells:baseRows.sort(order).map(publicCell),repeatCells:repeatRows.filter(a=>a._flags.visitor).sort(order).map(publicCell),repeatUnavailable:repeatUnavailable.sort(order),flows:publicFlows,flowCoverage:flowCoverage.sort(order),
+      coverage:{sourceResponses:base.get('0|0')?._flags.visitor?base.get('0|0')._visitor.n:null,summaryCells:baseRows.length,publishedVisitorCells:baseRows.filter(a=>a._flags.visitor).length,repeatBlocks:repeatBlocks.size,publishedRepeatBlocks:repeatBlocks.size-repeatUnavailable.length,routeCells:flowRows.length,publishedRouteCells:publicFlows.length},
+      definitions:{visit:'第1～13訪問地を対象。入出国欄だけに記録された県は除外（番号付き訪問地内の空海港の県は含む）。県間合計は重複を含む。',flow:'連続する同一県を統合し、最初の対象県訪問の直前・直後を共同集計。入出国空海港名は公開しない。',repeat:'調査票の8区分。少数区分を含むブロックは全内訳を非公開。周遊には適用できない。',weights:'人数・泊数は第一相、消費は県別第二相ウェイト。費目の比推定補正はCSV変換時に一度適用。',referenceSize:'県の第一相推計来訪者数×同県の第二相加重平均。全国支出として県の平均を足さない。',package:'パッケージ県内配分は独自推計。共通標本で配分込み支出を算出。未算定は0円にしない。',privacy:'回答単位データは収録しない。10件以上（または指定閾値）、相補抑制、正の支出寄与者3件以上、加重支出の最大寄与90%以下を用いる独自公開基準。匿名性や利用条件適合の法的保証ではない。複数表・外部情報・更新差分を含む公開全体の確認が必要。',suppression:'nullは非公開、0件は該当なし。指標ごとに相補抑制。欠けたセルを含む厳格合計は非公開。',scope:'旅行目的・手配方法・入出国空海港・滞在日数・同時訪問県の自由な組合せ、完全旅程、個別回答の抽出は公開版で提供しない。'}};
+    validateQuarter(result);onProgress({stage:'done',fraction:1});return result;
+  }
+  function zeroCell(nat=0,pref=13,repeat){
+    return {nat,pref,...(repeat===undefined?{}:{repeat}),visitor:count(),nights:pref?{n:0,w:0,wx:0,overnightN:0,overnightW:0}:null,
+      expenses:Array.from({length:6},()=>pref?{n:0,w:0,w2:0,wx:0}:null),direct:pref?{n:0,w:0,w2:0,wx:0}:null,package:pref?{n:0,w:0,w2:0,wx:0}:null,inclusive:pref?{n:0,w:0,w2:0,wx:0}:null,
+      packageCoverage:pref?{referenceVisitor:count(),unknownVisitor:count(),eligible:count(),estimated:count(),unknown:count(),inclusiveDirectWX:0,inclusivePackageWX:0}:null};
+  }
+  function hiddenCell(nat,pref,repeat){const a=zeroCell(nat,pref,repeat);a.visitor=null;a.nights=null;a.expenses=Array(6).fill(null);a.direct=a.package=a.inclusive=a.packageCoverage=null;return a;}
+  function combineStats(values,options={}){
+    if(!Array.isArray(values))throw new Error('集計値の配列を指定してください。');
+    if(!options.allowPartial&&values.some(v=>v===null||v===undefined))return null;
+    const out={n:0,w:0,w2:0},present=values.filter(v=>v!==null&&v!==undefined);
+    if(!present.length&&values.length)return null;
+    for(const s of present)for(const [key,value] of Object.entries(s)){if(key.startsWith('_'))continue;if(finite(value))out[key]=(out[key]||0)+value;}
+    return out;
+  }
+  function combineCells(cells,options={}){
+    const rows=Array.isArray(cells)?cells:[],out={visitor:combineStats(rows.map(c=>c.visitor),options),nights:combineStats(rows.map(c=>c.nights),options),expenses:Array.from({length:6},(_,i)=>combineStats(rows.map(c=>c.expenses?.[i]??null),options)),direct:combineStats(rows.map(c=>c.direct),options),package:combineStats(rows.map(c=>c.package),options),inclusive:combineStats(rows.map(c=>c.inclusive),options),packageCoverage:null,cellCount:rows.length};
+    const pc=rows.map(c=>c.packageCoverage),usable=pc.filter(Boolean);
+    if(usable.length&&(options.allowPartial||usable.length===pc.length)){
+      out.packageCoverage={};for(const key of ['referenceVisitor','unknownVisitor','eligible','estimated','unknown'])out.packageCoverage[key]=combineStats(usable.map(x=>x[key]),options);
+      out.packageCoverage.inclusiveDirectWX=sum(usable.map(x=>x.inclusiveDirectWX));out.packageCoverage.inclusivePackageWX=sum(usable.map(x=>x.inclusivePackageWX));
+    }
+    if(options.allowPartial){
+      const population=filter=>{const selected=rows.filter(filter);return selected.some(c=>!c.visitor)?null:sum(selected.map(c=>c.visitor.w));};
+      out.referencePopulations={expenses:Array.from({length:6},(_,i)=>population(c=>c.expenses?.[i]!==null)),direct:population(c=>c.direct!==null)};
+    }
+    out.partial=rows.some(c=>!c.visitor||!c.nights||c.expenses.some(s=>!s)||!c.direct||!c.package||!c.inclusive);return out;
+  }
+  function quartersArray(input){const a=Array.isArray(input)?input:[input];return a.filter(Boolean);}
+  function quarterIndex(q){
+    if(quarterIndexes.has(q))return quarterIndexes.get(q);
+    const cells=new Map(q.cells.map(c=>[c.nat+'|'+c.pref,c])),repeats=new Map(q.repeatCells.map(c=>[c.nat+'|'+c.pref+'|'+c.repeat,c])),unavailable=new Set(q.repeatUnavailable.map(c=>c.nat+'|'+c.pref)),flows=new Map(),coverage=new Map(q.flowCoverage.map(c=>[c.nat+'|'+c.pref,c]));
+    for(const f of q.flows){const key=f.nat+'|'+f.pref;if(!flows.has(key))flows.set(key,[]);flows.get(key).push(f);}
+    const index={cells,repeats,unavailable,flows,coverage};quarterIndexes.set(q,index);return index;
+  }
+  function selectedCountries(options){const selected=Array.isArray(options.countries)&&options.countries.length?[...new Set(options.countries.map(Number))]:[0];return selected.includes(0)?[0]:selected;}
+  function selectCells(input,options={}){
+    const periods=new Set(options.periods||[]),quarters=quartersArray(input).filter(q=>!periods.size||periods.has(q.period.id)),pref=options.pref===undefined?13:(+options.pref||0);
+    const countries=selectedCountries(options),repeats=Array.isArray(options.repeatCodes)&&options.repeatCodes.length?[...new Set(options.repeatCodes.map(Number))]:null;
+    const selected=[],unavailableBlocks=[];
+    for(const q of quarters){
+      const cached=quarterIndex(q),index=cached.cells,ri=cached.repeats,ru=cached.unavailable;
+      for(const nat of countries){const key=nat+'|'+pref;
+        if((q.unavailableCountries||(q.period.id<'2026Q1'?[22,23,24]:[])).includes(nat)){unavailableBlocks.push({period:q.period.id,nat,pref,reason:'country_not_separately_available'});if(repeats)for(const repeat of repeats)selected.push(hiddenCell(nat,pref,repeat));else selected.push(hiddenCell(nat,pref));continue;}
+        if(!repeats){selected.push(index.get(key)||zeroCell(nat,pref));continue;}
+        if(ru.has(key)){unavailableBlocks.push({period:q.period.id,nat,pref});for(const repeat of repeats)selected.push(hiddenCell(nat,pref,repeat));}
+        else for(const repeat of repeats)selected.push(ri.get(key+'|'+repeat)||zeroCell(nat,pref,repeat));
+      }
+    }
+    const combined=combineCells(selected),availableCombined=combineCells(selected,{allowPartial:true}),availableCells=selected.filter(c=>c.visitor!==null).length;
+    return {cells:selected,combined,availableCombined,complete:availableCells===selected.length,expectedCells:selected.length,availableCells,unavailableBlocks,periods:quarters.map(q=>q.period.id)};
+  }
+  function summarizeCell(cell){
+    if(!cell)return null;
+    const v=cell.visitor,n=cell.nights,pc=cell.packageCoverage;
+    const stat=(s,population)=>s?{n:s.n,nEff:neff(s),weight:s.w,total:s.wx??0,mean:ratio(s.wx||0,s.w),referenceSize:population===null||population===undefined?null:(ratio(s.wx||0,s.w)===null?null:population*ratio(s.wx||0,s.w))}:null;
+    const out={n:v?v.n:null,visitorWeight:v?v.w:null,nEff:v?neff(v):null,avgNights:n?ratio(n.wx,n.w):null,overnightRate:n?ratio(n.overnightW,n.w):null,expenses:cell.expenses.map((s,i)=>stat(s,cell.referencePopulations?cell.referencePopulations.expenses[i]:(v?.w??null))),direct:stat(cell.direct,cell.referencePopulations?cell.referencePopulations.direct:(v?.w??null)),package:stat(cell.package,pc?.referenceVisitor?.w??null),inclusive:stat(cell.inclusive,pc?.referenceVisitor?.w??null),packageCoverage:pc?{eligibleN:pc.eligible.n,estimatedN:pc.estimated.n,unknownN:pc.unknown.n,coverage:ratio(pc.estimated.n,pc.eligible.n),weightedCoverage:ratio(pc.estimated.w,pc.eligible.w),referenceVisitorN:pc.referenceVisitor.n,referenceVisitorWeight:pc.referenceVisitor.w,unknownVisitorN:pc.unknownVisitor.n,unknownVisitorWeight:pc.unknownVisitor.w,partialReferenceSize:pc.unknownVisitor.n>0}:null};
+    if(out.inclusive&&pc){out.inclusive.directMean=ratio(pc.inclusiveDirectWX,cell.inclusive.w);out.inclusive.packageMean=ratio(pc.inclusivePackageWX,cell.inclusive.w);}
+    return out;
+  }
+  function selectFlows(input,options={}){
+    const periods=new Set(options.periods||[]),quarters=quartersArray(input).filter(q=>!periods.size||periods.has(q.period.id)),pref=+options.pref||13,countries=selectedCountries(options);
+    const previous=new Set((options.previous||[]).map(String)),next=new Set((options.next||[]).map(String)),map=new Map(),parents=[];let complete=true;
+    for(const q of quarters)for(const nat of countries){
+      if((q.unavailableCountries||(q.period.id<'2026Q1'?[22,23,24]:[])).includes(nat)){parents.push(null);complete=false;continue;}
+      const cached=quarterIndex(q),key=nat+'|'+pref,parent=cached.cells.get(key),coverage=cached.coverage.get(key);
+      parents.push(parent?parent.visitor:count());if(parent&&!parent.visitor)complete=false;if(coverage&&!coverage.complete)complete=false;
+      for(const f of cached.flows.get(key)||[]){const key=JSON.stringify([f.previous,f.next]);if(!map.has(key))map.set(key,{previous:f.previous,next:f.next,parts:[]});map.get(key).parts.push(f.visitor);}
+    }
+    const all=[...map.values()].map(f=>({previous:f.previous,next:f.next,visitor:combineStats(f.parts)})),published=combineStats(all.map(f=>f.visitor)),total=combineStats(parents),flows=all.filter(f=>(!previous.size||previous.has(String(f.previous)))&&(!next.size||next.has(String(f.next)))).sort((a,b)=>b.visitor.w-a.visitor.w),selected=combineStats(flows.map(f=>f.visitor));
+    return {flows,total,published,selected,complete,coverageRate:total?ratio(published.w,total.w):null,repeatSupported:false};
+  }
+  function validateQuarter(q){
+    if(!q||q.schema!==VERSION||!q.period||!/^20\d{2}Q[1-4]$/.test(q.period.id)||!Number.isInteger(q.threshold)||q.threshold<10)throw new Error('公開集計データの形式・期間・公開基準が不正です。');
+    for(const key of ['cells','repeatCells','repeatUnavailable','flows','flowCoverage'])if(!Array.isArray(q[key]))throw new Error('公開集計データに '+key+' がありません。');
+    const forbidden=new Set(['records','respondents','microdata','rawrows','stops','visits','pkg','serial','surveyid','respondentid']);
+    function inspect(value){if(value&&typeof value==='object')for(const [key,v] of Object.entries(value)){if(forbidden.has(key.toLowerCase()))throw new Error('公開データに回答単位の項目が含まれています：'+key);if(typeof v==='number'&&!Number.isFinite(v))throw new Error('公開集計値が有限数ではありません。');if(v&&typeof v==='object')inspect(v);}}
+    inspect(q);
+    function checkStat(s,monetary){if(s===null)return;if(!s||!Number.isInteger(s.n)||s.n<0||!finite(s.w)||s.w<0||!finite(s.w2)||s.w2<0||(s.n>0&&s.n<q.threshold)||(monetary&&(!finite(s.wx)||s.wx<0)))throw new Error('公開集計値の標本数・ウェイト・金額が不正です。');}
+    function checkDim(c){if(!Number.isInteger(c.nat)||c.nat<0||c.nat>25||!Number.isInteger(c.pref)||c.pref<0||c.pref>47)throw new Error('公開集計の国籍・都道府県が不正です。');}
+    const seen=new Set();for(const c of q.cells){checkDim(c);const key=c.nat+'|'+c.pref;if(seen.has(key))throw new Error('公開集計のセルが重複しています。');seen.add(key);}
+    for(const c of [...q.cells,...q.repeatCells]){
+      checkDim(c);checkStat(c.visitor,false);if(!Array.isArray(c.expenses)||c.expenses.length!==6)throw new Error('消費費目の数が不正です。');for(const s of [...c.expenses,c.direct,c.package,c.inclusive])checkStat(s,true);
+      if(c.nights){const n=c.nights;if(!Number.isInteger(n.n)||n.n<0||(n.n>0&&n.n<q.threshold)||!finite(n.w)||!finite(n.wx)||n.w<0||n.wx<0||!Number.isInteger(n.overnightN)||n.overnightN<0||(n.overnightN>0&&n.overnightN<q.threshold)||!finite(n.overnightW)||n.overnightW<0)throw new Error('宿泊集計の形式が不正です。');}
+      if(c.packageCoverage)for(const field of ['referenceVisitor','unknownVisitor','eligible','estimated','unknown'])checkStat(c.packageCoverage[field],false);
+      if(c.repeat!==undefined&&(!Number.isInteger(c.repeat)||c.repeat<0||c.repeat>8))throw new Error('訪日回数区分が不正です。');
+    }
+    for(const f of q.flows){checkDim(f);checkStat(f.visitor,false);for(const key of ['previous','next'])if(!['entry','exit'].includes(f[key])&&(!Number.isInteger(f[key])||f[key]<0||f[key]>47))throw new Error('周遊前後の区分が不正です。');}
+    for(const f of q.flowCoverage){checkDim(f);checkStat(f.total,false);checkStat(f.published,false);}
+    return q;
+  }
+  return {VERSION,aggregateQuarter,aggregatePeriod:aggregateQuarter,validateQuarter,combineStats,combineCells,selectCells,summarizeCell,selectFlows,zeroCell};
+});
+</script><script>/* Public aggregate delivery. Only same-site, manifest-listed aggregate files
+ * are accepted. A failed quarter never becomes a silently incomplete year. */
+(function(root){
+ 'use strict';
+ const MANIFEST='inbound-public-manifest-v1', DATA='inbound-public-aggregate-v1';
+ function assert(ok,message){if(!ok)throw new Error(message);}
+ function validateManifest(m){
+  assert(m&&m.schema===MANIFEST&&m.dataSchema===DATA,'公開データ一覧の形式が対応していません。manifest.json を確認してください。');
+  assert(Number.isInteger(m.threshold)&&m.threshold>=10,'公開基準が不正です。');
+  assert(Array.isArray(m.periods)&&m.periods.length>0&&m.periods.length<=200,'公開データ一覧に有効な期間がありません。');
+  const ids=new Set();
+  for(const p of m.periods){
+   assert(p&&/^20\d{2}Q[1-4]$/.test(p.id)&&!ids.has(p.id),'期間の重複または形式の誤りがあります。');ids.add(p.id);
+   assert(typeof p.path==='string'&&/^(?:\.\/)?20\d{2}Q[1-4]\.json(?:\.gz)?$/.test(p.path),'データの参照先が不正です。');
+   assert(p.path.replace(/^\.\//,'').split('.')[0]===p.id,'期間とファイル名が一致しません。');
+   assert(/^[0-9a-f]{64}$/i.test(p.sha256||'')&&/^[0-9a-f]{64}$/i.test(p.jsonSha256||''),'データの照合情報がありません。変換ツールで再生成してください。');
+   assert(Number.isSafeInteger(p.bytes)&&p.bytes>0&&p.bytes<=25*1024*1024,'データファイルのサイズ情報が不正です。');
+  }
+  return m;
+ }
+ async function digest(bytes,cryptoApi){
+  const c=cryptoApi||root.crypto;assert(c&&c.subtle,'データ照合機能を利用できません。HTTPSのサイトを最新版のChromeまたはEdgeで開いてください。');
+  const out=await c.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(out),x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ async function decode(bytes){
+  let u=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
+  if(u[0]===31&&u[1]===139){
+   assert(typeof DecompressionStream!=='undefined','圧縮データを展開できません。最新版のChromeまたはEdgeで開いてください。');
+   u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  }
+  assert(u.byteLength<=160*1024*1024,'公開データが想定より大きいため読み込みを中止しました。');
+  return {bytes:u,text:new TextDecoder('utf-8',{fatal:true}).decode(u)};
+ }
+ function validateQuarter(d,expected,minN){
+  const a=root.FlowPublicAggregate;assert(a&&a.validateQuarter,'集計データの検証機能がありません。');
+  a.validateQuarter(d);
+  assert(d.schema===DATA&&d.period.id===expected,'期間またはデータ形式が一致しません。');
+  assert(d.threshold===minN,'公開データ一覧と集計データの公開基準が一致しません。');
+  assert(!Object.prototype.hasOwnProperty.call(d,'records'),'回答単位のデータは公開版で読み込めません。');
+  return d;
+ }
+ async function load(manifestURL,options={}){
+  const fetcher=options.fetch||root.fetch.bind(root),progress=options.onProgress||(()=>{});
+  const base=new URL(manifestURL,options.baseURL||root.location?.href||'https://invalid.local/');
+  assert(['https:','http:'].includes(base.protocol),'ローカルファイルからは自動取得できません。GitHub PagesのURLを開くか、集計JSONを選択してください。');
+  progress({phase:'manifest',done:0,total:0,label:'公開データ一覧を確認しています…'});
+  const res=await fetcher(base.href,{cache:'no-store',credentials:'same-origin',signal:options.signal});
+  assert(res.ok,'公開データ一覧を取得できません（HTTP '+res.status+'）。data/manifest.json の配置を確認してください。');
+  const m=validateManifest(await res.json()),quarters=[],folder=new URL('./',base);
+  for(const p of m.periods){
+   progress({phase:'data',done:quarters.length,total:m.periods.length,label:p.label+'の集計データを読み込んでいます…'});
+   const u=new URL(p.path,base);assert(u.origin===base.origin&&u.pathname.startsWith(folder.pathname),'同じサイトのdataフォルダ以外は参照できません。');
+   u.searchParams.set('v',p.sha256.slice(0,16));
+   const response=await fetcher(u.href,{cache:'force-cache',credentials:'same-origin',signal:options.signal});
+   assert(response.ok,p.id+'を取得できません（HTTP '+response.status+'）。全期間の読み込みを中止しました。');
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   assert(bytes.length<=160*1024*1024,p.id+'のファイルサイズが想定を超えています。');
+   const isGzip=bytes[0]===31&&bytes[1]===139;
+   if(isGzip){assert(bytes.length===p.bytes,p.id+'のファイルサイズが一致しません。');assert((await digest(bytes,options.crypto))===p.sha256.toLowerCase(),p.id+'のファイルがデータ一覧と一致しません。manifestと各期ファイルを同時に更新してください。');}
+   const decoded=await decode(bytes);
+   assert((await digest(decoded.bytes,options.crypto))===p.jsonSha256.toLowerCase(),p.id+'の集計内容を照合できません。データを再配置してください。');
+   let data;try{data=JSON.parse(decoded.text);}catch(e){throw Error(p.id+'をJSONとして読み込めません。');}
+   quarters.push(validateQuarter(data,p.id,m.threshold));
+  }
+  progress({phase:'complete',done:quarters.length,total:quarters.length,label:'集計データの準備ができました。'});
+  return {manifest:m,quarters,mode:'hosted'};
+ }
+ async function loadFiles(files,options={}){
+  const quarters=[],ids=new Set();let threshold=null;
+  for(const file of Array.from(files)){
+   if(file.name==='manifest.json')continue;
+   const decoded=await decode(await file.arrayBuffer());let d;
+   try{d=JSON.parse(decoded.text);}catch(e){throw Error(file.name+'は集計JSONではありません。');}
+   assert(d?.schema===DATA,'公開版では集計JSONのみ読み込めます。個票CSVはローカル分析版を利用してください。');
+   assert(!ids.has(d.period?.id),'同じ四半期が重複しています。');ids.add(d.period?.id);
+   if(threshold===null)threshold=d.threshold;assert(threshold===d.threshold,'公開基準が異なるファイルは同時に読み込めません。');
+   quarters.push(validateQuarter(d,d.period?.id,threshold));options.onProgress?.({done:quarters.length,total:files.length,label:file.name});
+  }
+  assert(quarters.length>0,'少なくとも1つの四半期集計ファイルを選択してください。');quarters.sort((a,b)=>a.period.id.localeCompare(b.period.id));
+  return {manifest:{schema:MANIFEST,dataSchema:DATA,threshold,source:'観光庁「インバウンド消費動向調査」個票データ',periods:quarters.map(q=>q.period)},quarters,mode:'local-aggregate'};
+ }
+ const api={MANIFEST,DATA,validateManifest,validateQuarter,digest,decode,load,loadFiles};root.FlowPublicLoader=api;
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>/* FlowCharts 1.0 — self-contained SVG charts, no network or external dependencies.
+ * Each function clears and renders into an HTMLElement (or its selector) and
+ * returns the SVG element. All user-controlled labels are text nodes.
+ * Sankey ribbons are derived from complete, observed cohorts, never from a
+ * product of independently aggregated left/right shares.
+ */
+(function (global) {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var COLORS = ['#287fa3', '#ba9143', '#4a9c9a', '#7f83b4', '#b77364', '#7b9c58', '#47748c', '#c4a05e', '#8b79a4', '#73979b'];
+  var TEXT = '#193c50', MUTED = '#667e8d', GRID = '#e4edf1';
+  var uid = 0;
+  var JA = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1});
+  function number(v) { v = Number(v); return Number.isFinite(v) ? v : 0; }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function label(v) { return v == null ? '' : String(typeof v === 'object' ? (v.label == null ? v.id : v.label) : v); }
+  function fmt(v, f) { try { return f ? String(f(v)) : JA.format(v); } catch (_) { return JA.format(v); } }
+  function node(tag, attrs, content) {
+    var el = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (attrs[k] == null) return;
+      if (k === 'xmlns') el.setAttributeNS('http://www.w3.org/2000/xmlns/', k, String(attrs[k]));
+      else el.setAttribute(k, String(attrs[k]));
+    });
+    if (content != null) el.textContent = String(content);
+    return el;
+  }
+  function append(parent, tag, attrs, content) { var n = node(tag, attrs, content); parent.appendChild(n); return n; }
+  function resolve(container) {
+    if (typeof container === 'string') container = document.querySelector(container);
+    if (!container || !container.appendChild) throw new TypeError('FlowCharts requires a chart container.');
+    container.replaceChildren();
+    return container;
+  }
+  function canvas(container, width, height, title, desc) {
+    container = resolve(container);
+    var key = 'fc-' + (++uid), svg = node('svg', {
+      xmlns: NS, viewBox: '0 0 ' + width + ' ' + height,
+      width: '100%', role: 'group', 'aria-labelledby': key + '-title ' + key + '-desc',
+      'class': 'flow-chart', 'data-chart-title': title,
+      style: 'display:block;overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;background:#fff'
+    });
+    append(svg, 'title', {id: key + '-title'}, title);
+    append(svg, 'desc', {id: key + '-desc'}, desc || title);
+    append(svg, 'style', {}, '.fc-clickable{cursor:pointer;outline:none}.fc-clickable:focus .fc-node-box,.fc-clickable:hover .fc-node-box{stroke:#193c50;stroke-width:2.5}.fc-clickable:focus .fc-point,.fc-clickable:hover .fc-point{stroke:#193c50;stroke-width:2.5}.fc-clickable:focus .fc-matrix-box,.fc-clickable:hover .fc-matrix-box{stroke:#ba9143;stroke-width:3}.fc-ribbon{transition:opacity .12s}.fc-ribbon:hover{opacity:.84}.node-active .fc-node-box{stroke:#193c50;stroke-width:2.5}.fc-clickable:focus .fc-bar-bg,.fc-clickable:hover .fc-bar-bg{fill:#edf5f8}');
+    append(svg, 'rect', {x:0,y:0,width:width,height:height,fill:'#ffffff','class':'fc-background'});
+    container.appendChild(svg);
+    return svg;
+  }
+  function empty(container, message, title) {
+    var svg = canvas(container, 720, 160, title || 'データなし', message || '該当するデータがありません。');
+    append(svg, 'rect', {x: 1, y: 1, width: 718, height: 158, rx: 12, fill: '#f7fafb', stroke: GRID});
+    append(svg, 'text', {x: 360, y: 77, 'text-anchor': 'middle', fill: MUTED, 'font-size': 14}, message || '該当するデータがありません。');
+    return svg;
+  }
+  function interactive(el, text, callback) {
+    el.classList.add('fc-clickable');
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', text);
+    if (callback) {
+      el.addEventListener('click', function (e) { callback(e); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); callback(e); }
+      });
+    }
+  }
+  function tip(el, text) { append(el, 'title', {}, text); }
+  function shortText(s, length) { s = label(s); return s.length > length ? s.slice(0, length - 1) + '…' : s; }
+  function selectedAt(selected, stage, id) {
+    var a = selected && selected[stage];
+    return Array.isArray(a) ? a.map(String).indexOf(String(id)) >= 0 : a instanceof Set ? (a.has(id) || a.has(String(id))) : a != null && String(a) === String(id);
+  }
+
+  function sankey(container, options) {
+    var o = options || {}, raw = Array.isArray(o.paths) ? o.paths : [];
+    var stageCount = Math.max((o.stageLabels || []).length, raw.reduce(function (m, p) { return Math.max(m, Array.isArray(p.nodes) ? p.nodes.length : 0); }, 0));
+    var byPath = new Map();
+    raw.forEach(function (p) {
+      var v = number(p.value);
+      if (!(v > 0) || !Array.isArray(p.nodes) || !p.nodes.length) return;
+      var ns = Array.from({length: stageCount}, function (_, i) {
+        var n = p.nodes[i];
+        if (n == null) return {id: '__missing_' + i, label: '記録なし'};
+        return typeof n === 'object' ? {id: String(n.id == null ? n.label : n.id), label: label(n)} : {id: String(n), label: String(n)};
+      });
+      var key = JSON.stringify(ns.map(function (n) { return n.id; }));
+      var found = byPath.get(key);
+      if (!found) { found = {key: key, nodes: ns, value: 0, n: 0, hasN: false}; byPath.set(key, found); }
+      found.value += v;
+      if (p.n != null && Number.isFinite(Number(p.n))) { found.n += number(p.n); found.hasN = true; }
+    });
+    var paths = Array.from(byPath.values());
+    if (!paths.length || !stageCount) return empty(container, '条件に合う周遊データがありません。', '周遊フロー');
+    paths.sort(function (a, b) { return b.value - a.value || a.key.localeCompare(b.key, 'ja'); });
+    var total = paths.reduce(function (a, p) { return a + p.value; }, 0);
+    var stages = Array.from({length: stageCount}, function () { return new Map(); });
+    paths.forEach(function (p, pi) {
+      p.index = pi; p.slots = [];
+      p.nodes.forEach(function (n, i) {
+        var found = stages[i].get(n.id);
+        if (!found) { found = {id: n.id, label: n.label, value: 0, n: 0, hasN: false, paths: [], stage: i}; stages[i].set(n.id, found); }
+        found.value += p.value; found.n += p.n; found.hasN = found.hasN || p.hasN; found.paths.push(p);
+      });
+    });
+    var lists = stages.map(function (m) { return Array.from(m.values()).sort(function (a,b) { return b.value-a.value || a.label.localeCompare(b.label, 'ja'); }); });
+    var maxNodes = Math.max.apply(null, lists.map(function (s) { return s.length; }));
+    var width = Math.max(640, number(o.width) || (stageCount <= 3 ? 940 : stageCount * 190));
+    var height = Math.max(number(o.height) || 420, maxNodes * 60 + 102);
+    var sideGutter = Math.min(200, width * .23);
+    var margin = {left: stageCount > 1 ? sideGutter : width / 2, right: sideGutter, top: 64, bottom: 42};
+    var innerHeight = height - margin.top - margin.bottom, gap = maxNodes > 10 ? 30 : 34;
+    var scale = Math.max(1, innerHeight - (maxNodes - 1) * gap) / total;
+    var nodeWidth = 18, step = stageCount > 1 ? (width - margin.left - margin.right) / (stageCount - 1) : 0;
+    var svg = canvas(container, width, height, o.title || '周遊フロー', o.description || '各帯は同じ回答者の訪問地の組み合わせに基づきます。都道府県をクリック、または Tab と Enter で絞り込めます。割合の分母は画面の集計条件をご確認ください。');
+    var ribbonLayer = append(svg, 'g', {'class': 'fc-ribbons'});
+    var nodeLayer = append(svg, 'g', {'class': 'fc-nodes'});
+    var originColors = new Map();
+    lists[0].forEach(function (n, i) { originColors.set(n.id, COLORS[i % COLORS.length]); });
+    lists.forEach(function (list, si) {
+      var occupied = total * scale + (list.length - 1) * gap;
+      var y = margin.top + (innerHeight - occupied) / 2;
+      list.forEach(function (n) { n.x = margin.left + step * si; n.y = y; n.h = n.value * scale; y += n.h + gap; });
+      append(svg, 'text', {x: margin.left + step * si, y: 24, 'text-anchor': 'middle', fill: MUTED, 'font-size': 12, 'font-weight': 600}, (o.stageLabels || [])[si] || ('訪問地 ' + (si + 1)));
+    });
+    lists.forEach(function (list, si) {
+      list.forEach(function (n) {
+        var ordered = n.paths.slice().sort(function (a, b) {
+          var ap = si > 0 ? stages[si-1].get(a.nodes[si-1].id).y : 0;
+          var bp = si > 0 ? stages[si-1].get(b.nodes[si-1].id).y : 0;
+          if (ap !== bp) return ap - bp;
+          var an = si < stageCount-1 ? stages[si+1].get(a.nodes[si+1].id).y : 0;
+          var bn = si < stageCount-1 ? stages[si+1].get(b.nodes[si+1].id).y : 0;
+          return an - bn || a.index - b.index;
+        });
+        var cursor = n.y;
+        ordered.forEach(function (p) { p.slots[si] = {x: n.x, y: cursor, h: p.value * scale}; cursor += p.value * scale; });
+      });
+    });
+    paths.forEach(function (p) {
+      var ribbonGroup = append(ribbonLayer, 'g', {'class': 'fc-ribbon', opacity: .36, 'data-route': p.key});
+      tip(ribbonGroup, p.nodes.map(function (n) { return n.label; }).join(o.pathSeparator == null ? ' → ' : String(o.pathSeparator)) + '\n' + fmt(p.value, o.formatValue) + (p.hasN ? '\n実標本数 ' + fmt(p.n) + ' 件' : ''));
+      for (var i = 0; i < stageCount - 1; i++) {
+        var s = p.slots[i], t = p.slots[i+1], x1 = s.x + nodeWidth/2, x2 = t.x - nodeWidth/2, mid = (x1+x2)/2;
+        var d = 'M' + x1 + ',' + s.y + 'C' + mid + ',' + s.y + ' ' + mid + ',' + t.y + ' ' + x2 + ',' + t.y +
+          'L' + x2 + ',' + (t.y+t.h) + 'C' + mid + ',' + (t.y+t.h) + ' ' + mid + ',' + (s.y+s.h) + ' ' + x1 + ',' + (s.y+s.h) + 'Z';
+        append(ribbonGroup, 'path', {d: d, fill: originColors.get(p.nodes[0].id), stroke: 'none', 'data-value': p.value});
+      }
+    });
+    lists.forEach(function (list, si) {
+      list.forEach(function (n) {
+        var active = selectedAt(o.selected, si, n.id);
+        var g = append(nodeLayer, 'g', {'class': active ? 'fc-node node-active' : 'fc-node', 'data-stage': si, 'data-node': n.id, 'data-value': n.value});
+        var c = si === 0 ? originColors.get(n.id) : si === stageCount-1 ? '#ba9143' : '#287fa3';
+        var hitH = Math.max(18, n.h), hitY = n.y - (hitH-n.h)/2;
+        append(g, 'rect', {x: n.x-nodeWidth/2-4, y: hitY-2, width: nodeWidth+8, height: hitH+4, fill: 'transparent'});
+        append(g, 'rect', {'class': 'fc-node-box', x: n.x-nodeWidth/2, y: n.y, width: nodeWidth, height: Math.max(.6,n.h), rx: 3, fill: c, stroke: active ? TEXT : '#ffffff', 'stroke-width': active ? 2.5 : 1});
+        var side = si === 0 ? -1 : si === stageCount-1 ? 1 : 0;
+        var tx = n.x + side * (nodeWidth/2+12), ty = n.y+n.h/2-4, anchor = side === -1 ? 'end' : side === 1 ? 'start' : 'middle';
+        if (!side) { ty = n.y-17; }
+        if (!side && n.h < 28) {
+          tx = n.x + nodeWidth/2 + 9; ty = n.y+n.h/2-4; anchor = 'start';
+        }
+        var text = append(g, 'text', {x:tx, y:ty, 'text-anchor':anchor, fill:TEXT, 'font-size':13, 'font-weight': active ? 700 : 600, 'paint-order':'stroke', stroke:'#fff','stroke-width':4,'stroke-linejoin':'round'});
+        var availableChars = side ? Math.max(7, Math.floor((sideGutter - 25) / 13)) : list.length === 1 ? 18 : Math.max(5, Math.floor((step - nodeWidth - 18) / 13));
+        append(text, 'tspan', {x:tx}, shortText(n.label, availableChars));
+        append(text, 'tspan', {x:tx, dy:17, 'font-size':12, 'font-weight':400, fill:MUTED}, fmt(n.value,o.formatValue));
+        var shareBase = number(o.denominator) > 0 ? number(o.denominator) : total;
+        var shareText = o.formatShare ? String(o.formatShare(n.value, shareBase, n)) : fmt(n.value/shareBase*100) + '%';
+        var title = n.label + '\n' + fmt(n.value,o.formatValue) + '（' + (o.denominatorLabel || '表示全体') + 'の ' + shareText + '）' + (n.hasN && o.showSampleSize !== false ? '\n実標本数 ' + fmt(n.n, o.formatSampleSize) + ' 件' : '');
+        tip(g, title);
+        if (o.onNodeClick) interactive(g, title.replace(/\n/g, ' ') + '。クリックして絞り込み。', function (event) { o.onNodeClick(si, n.id, event); });
+        g.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    });
+    append(svg, 'text', {x:width/2, y:height-8, 'text-anchor':'middle', fill:MUTED, 'font-size':11}, o.footnote || '訪問地をクリックして対象者を絞り込み。帯にカーソルを重ねると、その組み合わせの値を表示します。');
+    return svg;
+  }
+
+  function bar(container, options) {
+    var o=options||{}, items=(o.items||[]).filter(function(d){return d && Number.isFinite(Number(d.value));});
+    if (!items.length) return empty(container, '条件に合う集計結果がありません。', o.title||'ランキング');
+    var w=Math.max(600,number(o.width)||940), row=o.rowHeight||53, top=14, h=top+items.length*row+22;
+    var labelW=Math.min(w*.34,number(o.labelWidth)||238), right=126, plotX=labelW+10, plotW=w-plotX-right;
+    var min=Math.min.apply(null,[0].concat(items.map(function(d){return number(d.value);}))), max=Math.max.apply(null,[0].concat(items.map(function(d){return number(d.value);}))), range=max-min||1;
+    var x=function(v){return plotX+(v-min)/range*plotW;};
+    var svg=canvas(container,w,h,o.title||'ランキング','項目別の値を棒の長さで比較します。');
+    if(min<0) append(svg,'line',{x1:x(0),x2:x(0),y1:top,y2:h-10,stroke:'#b8cad3','stroke-width':1});
+    items.forEach(function(d,i){
+      var y=top+i*row, v=number(d.value), g=append(svg,'g',{'data-item':d.id==null?i:d.id});
+      append(g,'rect',{'class':'fc-bar-bg',x:0,y:y-3,width:w,height:row-2,rx:6,fill:'#fff'});
+      append(g,'text',{x:8,y:y+16,fill:TEXT,'font-size':13,'font-weight':600},shortText(d.label,Math.max(10,Math.floor(labelW/13))));
+      if(d.sub) append(g,'text',{x:8,y:y+33,fill:MUTED,'font-size':10.5},shortText(d.sub,Math.max(12,Math.floor(labelW/10.5))));
+      append(g,'rect',{x:plotX,y:y+3,width:plotW,height:23,rx:4,fill:'#f0f5f7'});
+      append(g,'rect',{x:Math.min(x(0),x(v)),y:y+3,width:Math.max(v?1:0,Math.abs(x(v)-x(0))),height:23,rx:4,fill:d.color||COLORS[0]});
+      append(g,'text',{x:w-8,y:y+20,'text-anchor':'end',fill:TEXT,'font-size':13,'font-weight':600},fmt(v,o.formatValue));
+      var title=label(d.label)+'：'+fmt(v,o.formatValue)+(d.sub?'\n'+d.sub:'');tip(g,title);
+      if(o.onClick) interactive(g,title+'。クリックして選択。',function(e){o.onClick(d.id==null?i:d.id,d,i,e);});
+    });
+    return svg;
+  }
+
+  function matrix(container, options) {
+    var o=options||{}, rows=o.rows||[], cols=o.cols||[], values=o.values||[];
+    if(!rows.length||!cols.length) return empty(container,'条件に合う組み合わせがありません。',o.title||'訪問地の組み合わせ');
+    var rowW=number(o.rowLabelWidth)||120, cw=Math.max(58,Math.min(100,((number(o.width)||940)-rowW)/cols.length)), ch=45, top=cols.length>12?105:64;
+    var w=rowW+cols.length*cw+18,h=top+rows.length*ch+32;
+    var get=function(i,j){var d=values[i]&&values[i][j];return typeof d==='object'&&d!==null?number(d.value):number(d);};
+    var max=rows.reduce(function(m,_,i){return Math.max(m,cols.reduce(function(n,__,j){return Math.max(n,get(i,j));},0));},0)||1;
+    var svg=canvas(container,w,h,o.title||'訪問地の組み合わせ','行と列の訪問地の組み合わせ別集計です。値が大きいほど濃い青になります。');
+    cols.forEach(function(c,j){
+      var tx=rowW+j*cw+cw/2,ty=top-15;
+      append(svg,'text',{x:tx,y:ty,'text-anchor':cols.length>12?'start':'middle',transform:cols.length>12?'rotate(-42 '+tx+' '+ty+')':null,fill:MUTED,'font-size':12,'font-weight':600},shortText(label(c),9));
+    });
+    rows.forEach(function(r,i){
+      append(svg,'text',{x:rowW-13,y:top+i*ch+ch/2+4,'text-anchor':'end',fill:TEXT,'font-size':12,'font-weight':600},shortText(label(r),10));
+      cols.forEach(function(c,j){
+        var v=get(i,j),p=Math.sqrt(Math.max(0,v)/max),rgb=[239+(40-239)*p,247+(127-247)*p,250+(163-250)*p].map(Math.round),x=rowW+j*cw,y=top+i*ch;
+        var g=append(svg,'g',{'data-row':i,'data-col':j,'data-value':v});
+        append(g,'rect',{'class':'fc-matrix-box',x:x+2,y:y+2,width:cw-4,height:ch-4,rx:5,fill:v?'rgb('+rgb.join(',')+')':'#f4f7f8',stroke:'#fff','stroke-width':1});
+        append(g,'text',{x:x+cw/2,y:y+ch/2+4,'text-anchor':'middle',fill:p>.68?'#fff':TEXT,'font-size':12,'font-weight':v===max?700:500},fmt(v,o.formatValue));
+        var title=label(r)+' × '+label(c)+'：'+fmt(v,o.formatValue),d=values[i]&&values[i][j];
+        if(d&&typeof d==='object'&&d.n!=null)title+='\n実標本数 '+fmt(d.n)+' 件';
+        tip(g,title);
+        if(o.onCellClick)interactive(g,title+'。クリックして絞り込み。',function(e){o.onCellClick(i,j,v,e);});
+      });
+    });
+    append(svg,'text',{x:rowW,y:h-5,fill:MUTED,'font-size':11},o.footnote||'色の濃さは、この表の中の値の大小を示します。');
+    return svg;
+  }
+
+  function niceStep(max,n){var r=max/(n||5);if(!(r>0))return 1;var e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f>5?10:f>2?5:f>1?2:1)*e;}
+  function scatter(container, options) {
+    var o=options||{},items=(o.items||[]).filter(function(d){return d&&Number.isFinite(Number(d.x))&&Number.isFinite(Number(d.y));});
+    if(!items.length)return empty(container,'条件に合う地域がありません。',o.title||'市場規模と周遊率');
+    var w=Math.max(600,number(o.width)||940),h=Math.max(360,number(o.height)||470),m={l:80,r:32,t:28,b:65},pw=w-m.l-m.r,ph=h-m.t-m.b;
+    var rawMinX=Math.min.apply(null,[0].concat(items.map(function(d){return number(d.x);}))),rawMaxX=Math.max.apply(null,[0].concat(items.map(function(d){return number(d.x);}))),rawMinY=Math.min.apply(null,[0].concat(items.map(function(d){return number(d.y);}))),rawMaxY=Math.max.apply(null,[0].concat(items.map(function(d){return number(d.y);}))); 
+    var sx=niceStep(rawMaxX-rawMinX||1,5),sy=niceStep(rawMaxY-rawMinY||1,5),minX=Math.floor(rawMinX/sx)*sx,maxX=Math.ceil(rawMaxX/sx)*sx||sx,minY=Math.floor(rawMinY/sy)*sy,maxY=Math.ceil(rawMaxY/sy)*sy||sy;
+    if(maxX===minX)maxX+=sx;if(maxY===minY)maxY+=sy;
+    var x=function(v){return m.l+(number(v)-minX)/(maxX-minX)*pw;},y=function(v){return m.t+ph-(number(v)-minY)/(maxY-minY)*ph;};
+    var svg=canvas(container,w,h,o.title||'市場規模と周遊率',o.description||'横軸と縦軸の二つの指標で各地域を比較します。点を選択すると地域を確認できます。');
+    for(var xv=minX;xv<=maxX+sx*.01;xv+=sx){append(svg,'line',{x1:x(xv),x2:x(xv),y1:m.t,y2:m.t+ph,stroke:GRID});append(svg,'text',{x:x(xv),y:m.t+ph+22,'text-anchor':'middle',fill:MUTED,'font-size':11},fmt(xv,o.formatX));}
+    for(var yv=minY;yv<=maxY+sy*.01;yv+=sy){append(svg,'line',{x1:m.l,x2:w-m.r,y1:y(yv),y2:y(yv),stroke:GRID});append(svg,'text',{x:m.l-12,y:y(yv)+4,'text-anchor':'end',fill:MUTED,'font-size':11},fmt(yv,o.formatY));}
+    if(Number.isFinite(o.referenceX))append(svg,'line',{x1:x(o.referenceX),x2:x(o.referenceX),y1:m.t,y2:m.t+ph,stroke:'#ba9143','stroke-dasharray':'5 5'});
+    if(Number.isFinite(o.referenceY))append(svg,'line',{x1:m.l,x2:w-m.r,y1:y(o.referenceY),y2:y(o.referenceY),stroke:'#ba9143','stroke-dasharray':'5 5'});
+    append(svg,'line',{x1:m.l,x2:w-m.r,y1:m.t+ph,y2:m.t+ph,stroke:'#a8bdc8'});append(svg,'line',{x1:m.l,x2:m.l,y1:m.t,y2:m.t+ph,stroke:'#a8bdc8'});
+    append(svg,'text',{x:m.l+pw/2,y:h-12,'text-anchor':'middle',fill:TEXT,'font-size':12},o.xLabel||'規模');
+    append(svg,'text',{x:18,y:m.t+ph/2,'text-anchor':'middle',transform:'rotate(-90 18 '+(m.t+ph/2)+')',fill:TEXT,'font-size':12},o.yLabel||'割合');
+    var maxSize=Math.max.apply(null,[1].concat(items.map(function(d){return number(d.size);}))),occupied=[];
+    items.slice().sort(function(a,b){return number(b.size)-number(a.size);}).forEach(function(d,i){
+      var px=x(d.x),py=y(d.y),r=d.size!=null?5+Math.sqrt(Math.max(0,number(d.size))/maxSize)*11:6;
+      var g=append(svg,'g',{'data-item':d.id==null?i:d.id,'data-x':d.x,'data-y':d.y});
+      append(g,'circle',{'class':'fc-point',cx:px,cy:py,r:r,fill:d.color||COLORS[0],'fill-opacity':.73,stroke:'#fff','stroke-width':1.5});
+      var txt=shortText(d.label,13),lw=txt.length*11,choices=[{dx:r+5,dy:-7},{dx:r+5,dy:15},{dx:-r-5-lw,dy:-7},{dx:-r-5-lw,dy:15},{dx:-lw/2,dy:-r-9}],choice=choices[0];
+      for(var k=0;k<choices.length;k++){var c=choices[k],bx=clamp(px+c.dx,m.l+2,w-m.r-lw),by=clamp(py+c.dy,m.t+12,m.t+ph-3);if(!occupied.some(function(q){return bx<q.x+q.w&&bx+lw>q.x&&by-11<q.y+q.h&&by>q.y;})){choice={dx:bx-px,dy:by-py};break;}}
+      var tx=clamp(px+choice.dx,m.l+2,w-m.r-lw),ty=clamp(py+choice.dy,m.t+12,m.t+ph-3);occupied.push({x:tx,y:ty-11,w:lw,h:14});
+      append(g,'text',{x:tx,y:ty,fill:TEXT,'font-size':11,'paint-order':'stroke',stroke:'#fff','stroke-width':3,'stroke-linejoin':'round'},txt);
+      var title=label(d.label)+'\n'+(o.xLabel||'X')+'：'+fmt(d.x,o.formatX)+'\n'+(o.yLabel||'Y')+'：'+fmt(d.y,o.formatY)+(d.sub?'\n'+d.sub:'');tip(g,title);
+      if(o.onClick)interactive(g,title.replace(/\n/g,' ')+'。クリックして選択。',function(e){o.onClick(d.id==null?i:d.id,d,e);});
+    });
+    return svg;
+  }
+
+  // Regional tile layout is deliberately schematic. It must not be interpreted
+  // as a map of measured movement routes or geographic prefecture boundaries.
+  var PREFS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+  var REGIONS = [{name:'北海道・東北',ids:[1,2,3,4,5,6,7]},{name:'関東',ids:[8,9,10,11,12,13,14]},{name:'北陸・甲信越',ids:[15,16,17,18,19,20]},{name:'東海',ids:[21,22,23,24]},{name:'近畿',ids:[25,26,27,28,29,30]},{name:'中国',ids:[31,32,33,34,35]},{name:'四国',ids:[36,37,38,39]},{name:'九州・沖縄',ids:[40,41,42,43,44,45,46,47]}];
+  function tiles(container, options){
+    var o=options||{},data=new Map(),items=o.items||[];items.forEach(function(d){data.set(String(Number(d.id)),d);});
+    var selected=new Set((o.selected||[]).map(function(v){return String(Number(v));})),max=Math.max.apply(null,[1].concat(items.map(function(d){return number(d.value);}))),w=Math.max(752,number(o.width)||940),left=140,cw=(w-left-16)/8,ch=62,top=20,h=REGIONS.length*(ch+12)+46;
+    var svg=canvas(container,w,h,o.title||'都道府県別タイル表示','都道府県を地域別に配置した模式図です。地理的な位置関係や実際の移動経路を示す地図ではありません。');
+    REGIONS.forEach(function(region,ri){var yy=top+ri*(ch+12);append(svg,'text',{x:7,y:yy+33,fill:MUTED,'font-size':12,'font-weight':600},region.name);region.ids.forEach(function(id,ci){
+      var d=data.get(String(id)),v=d?number(d.value):0,p=Math.sqrt(Math.max(0,v)/max),x=left+ci*cw,active=selected.has(String(id));
+      var g=append(svg,'g',{'class':active?'node-active':'','data-pref':id});
+      append(g,'rect',{'class':'fc-node-box',x:x,y:yy,width:cw-7,height:ch,rx:7,fill:active?'#ba9143':v?'rgb('+[239+(40-239)*p,247+(127-247)*p,250+(163-250)*p].map(Math.round).join(',')+')':'#f4f7f8',stroke:active?TEXT:'#e5edf1','stroke-width':active?2:1});
+      var color=active||p>.68?'#fff':TEXT;append(g,'text',{x:x+(cw-7)/2,y:yy+23,'text-anchor':'middle',fill:color,'font-size':12,'font-weight':600},PREFS[id-1]);append(g,'text',{x:x+(cw-7)/2,y:yy+44,'text-anchor':'middle',fill:color,'font-size':11},d?fmt(v,o.formatValue):'—');
+      tip(g,PREFS[id-1]+'：'+(d?fmt(v,o.formatValue):'データなし'));if(o.onClick)interactive(g,PREFS[id-1]+'。クリックして選択。',function(e){o.onClick(String(id),d,e);});
+    });});
+    append(svg,'text',{x:left,y:h-7,fill:MUTED,'font-size':11},'地域別の模式的な配置です。地理境界や移動経路を表すものではありません。');return svg;
+  }
+
+  function geographic(container, options) {
+    var o=options||{},w=Math.max(640,number(o.width)||940),h=Math.max(440,number(o.height)||640),top=22,bottom=68;
+    var selected=new Set((o.selected||[]).map(function(c){return String(Number(c));})),data=new Map(),records=new Map();
+    (o.items||[]).forEach(function(d){data.set(String(Number(d.id)),d);});
+    JAPAN_GEO.forEach(function(p){records.set(String(p[0]),p);});
+    var values=(o.items||[]).map(function(d){return number(d.value);}),max=Math.max.apply(null,[0].concat(values))||1;
+    var bounds={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity};
+    var focus=o.focus&&o.focus.length?new Set(o.focus.map(function(v){return String(Number(v));})):null;
+    if(!focus&&o.fitLinks&&o.links&&o.links.length)focus=new Set(o.links.flatMap(function(l){return[String(Number(l.from)),String(Number(l.to))];}));
+    function ringArea(r){var a=0;for(var i=1;i<r.length;i++)a+=r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1];return Math.abs(a);}
+    JAPAN_GEO.forEach(function(p){if(focus&&!focus.has(String(p[0])))return;var rings=focus?[p[2].reduce(function(a,b){return ringArea(a)>ringArea(b)?a:b;})]:p[2];rings.forEach(function(r){r.forEach(function(c){var x=c[0]*Math.cos(36*Math.PI/180),y=-c[1];bounds.minX=Math.min(bounds.minX,x);bounds.maxX=Math.max(bounds.maxX,x);bounds.minY=Math.min(bounds.minY,y);bounds.maxY=Math.max(bounds.maxY,y);});});});
+    if(!Number.isFinite(bounds.minX))return empty(container,'地図の表示範囲を確認してください。','周遊マップ');
+    var scale=Math.min((w-90)/(bounds.maxX-bounds.minX||1),(h-top-bottom)/(bounds.maxY-bounds.minY||1))*.94;
+    var xoff=(w-(bounds.maxX-bounds.minX)*scale)/2,yoff=top+(h-top-bottom-(bounds.maxY-bounds.minY)*scale)/2;
+    function project(c){return [xoff+(c[0]*Math.cos(36*Math.PI/180)-bounds.minX)*scale,yoff+(-c[1]-bounds.minY)*scale];}
+    var svg=canvas(container,w,h,o.title||'周遊マップ',o.description||'都道府県の位置関係と、回答から集計した連続訪問を示します。矢印は県内の代表点を結んだもので、実際に通行した道路や鉄道路線を示しません。');
+    var key='fc-map-'+(++uid),defs=append(svg,'defs',{}),clip=append(defs,'clipPath',{id:key+'-clip'});
+    append(clip,'rect',{x:1,y:1,width:w-2,height:h-bottom+22,rx:10});
+    var grad=append(defs,'linearGradient',{id:key+'-grad',x1:'0%',x2:'100%',y1:'0%',y2:'0%'});append(grad,'stop',{offset:'0%','stop-color':'#eef6f9'});append(grad,'stop',{offset:'100%','stop-color':'#287fa3'});
+    append(svg,'rect',{x:1,y:1,width:w-2,height:h-bottom+22,rx:12,fill:'#f7fafb',stroke:'#e4edf1'});
+    var map=append(svg,'g',{'clip-path':'url(#'+key+'-clip)'}),land=append(map,'g',{'class':'fc-map-land'}),arrows=append(map,'g',{'class':'fc-map-links'}),labels=append(map,'g',{'class':'fc-map-labels'});
+    JAPAN_GEO.forEach(function(p){
+      var id=String(p[0]),d=data.get(id),v=d?number(d.value):null,active=selected.has(id),intensity=v==null?0:Math.sqrt(clamp(v/max,0,1));
+      var fill=active?'#ba9143':v==null?'#e5edf1':v===0?'#f8fbfc':'rgb('+[239+(40-239)*intensity,247+(127-247)*intensity,250+(163-250)*intensity].map(Math.round).join(',')+')';
+      var path=p[2].map(function(r){return r.map(function(c,i){var pp=project(c);return(i?'L':'M')+pp[0].toFixed(2)+','+pp[1].toFixed(2);}).join('')+'Z';}).join('');
+      var g=append(land,'g',{'data-pref':id,'class':active?'node-active':''});
+      append(g,'path',{'class':'fc-node-box',d:path,fill:fill,stroke:active?'#876322':'#fff','stroke-width':active?1.3:.85,'stroke-linejoin':'round','fill-rule':'evenodd'});
+      tip(g,PREFS[p[0]-1]+'\n'+(d?fmt(v,o.formatValue):'集計値なし')+(d&&d.sub?'\n'+d.sub:''));
+      if(o.onClick)interactive(g,PREFS[p[0]-1]+' '+(d?fmt(v,o.formatValue):'集計値なし')+'。クリックして選択。',function(e){o.onClick(id,d,e);});
+    });
+    var links=(o.links||[]).filter(function(l){return number(l.value)>0&&String(Number(l.from))!==String(Number(l.to))&&records.has(String(Number(l.from)))&&records.has(String(Number(l.to)));}).slice();
+    links.sort(function(a,b){return number(a.value)-number(b.value);});
+    var maxLink=Math.max.apply(null,[1].concat(links.map(function(l){return number(l.value);}))),connected=new Set();
+    links.forEach(function(l,i){
+      var from=String(Number(l.from)),to=String(Number(l.to)),a=project(records.get(from)[1]),b=project(records.get(to)[1]),dx=b[0]-a[0],dy=b[1]-a[1],distance=Math.sqrt(dx*dx+dy*dy),bend=.18;
+      if(!distance)return;var ux=dx/distance,uy=dy/distance,start=[a[0]+ux*5,a[1]+uy*5],end=[b[0]-ux*7,b[1]-uy*7],cx=(a[0]+b[0])/2-dy*bend,cy=(a[1]+b[1])/2+dx*bend;
+      var color=l.color||'#287fa3',markerId=key+'-arrow-'+i,marker=append(defs,'marker',{id:markerId,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,markerUnits:'userSpaceOnUse',orient:'auto'});
+      append(marker,'path',{d:'M0 0L8 4L0 8Z',fill:color});
+      var g=append(arrows,'g',{'data-from':from,'data-to':to,'data-value':l.value});
+      append(g,'path',{d:'M'+start.join(',')+'Q'+cx+','+cy+' '+end.join(','),fill:'none',stroke:color,'stroke-width':1+6*number(l.value)/maxLink,'stroke-opacity':.66,'marker-end':'url(#'+markerId+')','stroke-linecap':'round'});
+      tip(g,PREFS[Number(from)-1]+' → '+PREFS[Number(to)-1]+'\n'+fmt(l.value,o.formatValue)+(l.n!=null?'\n実標本数 '+fmt(l.n)+' 件':'')+'\n県内の代表点を結んだ模式的な矢印です。実際の交通経路ではありません。');
+      if(o.onLinkClick)interactive(g,PREFS[Number(from)-1]+'から'+PREFS[Number(to)-1]+' '+fmt(l.value,o.formatValue),function(e){o.onLinkClick(from,to,l,e);});
+      connected.add(from);connected.add(to);
+    });
+    var ranked=(o.items||[]).slice().sort(function(a,b){return number(b.value)-number(a.value);}).slice(0,8),labelIds=new Set(Array.from(selected).concat(Array.from(connected),ranked.map(function(d){return String(Number(d.id));}))),occupied=[];
+    if(o.showLabels===false)labelIds.clear();
+    labelIds.forEach(function(id){var p=records.get(id);if(!p)return;var a=project(p[1]);if(a[0]<12||a[0]>w-12||a[1]<12||a[1]>h-bottom+15)return;var active=selected.has(id),text=PREFS[Number(id)-1],lw=text.length*11;
+      append(labels,'circle',{cx:a[0],cy:a[1],r:active?4:2.5,fill:active?'#876322':'#193c50',stroke:'#fff','stroke-width':1});
+      var candidates=[{x:a[0]+8,y:a[1]-6},{x:a[0]+8,y:a[1]+16},{x:a[0]-lw-8,y:a[1]-6},{x:a[0]-lw-8,y:a[1]+16},{x:a[0]+8,y:a[1]-22},{x:a[0]-lw-8,y:a[1]+30}],pos=null;
+      for(var i=0;i<candidates.length;i++){var c=candidates[i];if(c.x<5||c.x+lw>w-5||c.y<13||c.y>h-bottom+12)continue;if(!occupied.some(function(q){return c.x<q.x+q.w&&c.x+lw>q.x&&c.y-11<q.y+q.h&&c.y>q.y;})){pos=c;break;}}
+      if(pos){occupied.push({x:pos.x,y:pos.y-11,w:lw,h:14});append(labels,'text',{x:pos.x,y:pos.y,fill:active?'#876322':TEXT,'font-size':11,'font-weight':active?700:500,'paint-order':'stroke',stroke:'#fff','stroke-width':3.5,'stroke-linejoin':'round'},text);}
+    });
+    append(svg,'rect',{x:22,y:h-38,width:104,height:8,rx:3,fill:'url(#'+key+'-grad)'});
+    append(svg,'text',{x:22,y:h-45,fill:MUTED,'font-size':10},'少');append(svg,'text',{x:126,y:h-45,'text-anchor':'end',fill:MUTED,'font-size':10},fmt(max,o.formatValue));
+    append(svg,'rect',{x:146,y:h-40,width:12,height:12,rx:2,fill:'#ba9143'});append(svg,'text',{x:165,y:h-30,fill:MUTED,'font-size':10},'選択県');
+    append(svg,'text',{x:w-16,y:h-31,'text-anchor':'end',fill:MUTED,'font-size':10},'地図：Natural Earth（パブリックドメイン）を簡略化');
+    append(svg,'text',{x:22,y:h-10,fill:MUTED,'font-size':11},o.footnote||'矢印は県内の代表点を接続。実際の道路・鉄道路線や通過地点を示すものではありません。');
+    return svg;
+  }
+
+  /* Natural Earth 1:10m admin-1 geometry, public domain. Japan 47 prefectures.
+   * Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson
+   * Terms: https://www.naturalearthdata.com/about/terms-of-use/
+   * Downloaded 2026-12-08; simplified to 0.015 degrees for overview display.
+   */
+  var JAPAN_GEO=[[1,[142.576,43.3785],[[[143.896,44.158],[143.976,44.148],[143.814,44.168],[143.896,44.158]],[[145.767,43.387],[145.825,43.374],[145.684,43.31],[145.629,43.31],[145.572,43.257],[145.531,43.169],[145.303,43.173],[145.138,43.128],[145.123,43.088],[145.168,43.079],[145.076,43.034],[145.003,43.045],[145.028,43.009],[145.014,42.989],[144.9,42.979],[144.842,43.007],[144.84,43.04],[144.799,43.047],[144.736,42.979],[144.783,42.935],[144.742,42.924],[144.599,42.949],[144.465,42.937],[144.323,43.003],[144.042,42.927],[143.886,42.844],[143.575,42.603],[143.349,42.319],[143.325,42.23],[143.331,42.107],[143.242,41.928],[143.115,42.028],[142.96,42.105],[142.46,42.271],[142.281,42.367],[142.168,42.46],[142.063,42.471],[141.817,42.6],[141.636,42.616],[141.428,42.564],[141.092,42.392],[140.977,42.3],[140.932,42.329],[140.987,42.34],[140.918,42.373],[140.901,42.421],[140.734,42.564],[140.501,42.579],[140.417,42.538],[140.325,42.433],[140.289,42.35],[140.292,42.26],[140.549,42.106],[140.714,42.133],[140.974,41.914],[141.107,41.872],[141.2,41.799],[141.006,41.712],[140.824,41.771],[140.708,41.746],[140.727,41.811],[140.66,41.827],[140.604,41.736],[140.453,41.681],[140.432,41.531],[140.275,41.482],[140.209,41.401],[140.038,41.443],[139.98,41.582],[140.083,41.801],[140.127,41.814],[140.145,41.983],[140.028,42.106],[139.928,42.139],[139.884,42.195],[139.798,42.236],[139.768,42.311],[139.837,42.424],[139.833,42.589],[139.877,42.663],[140.038,42.686],[140.2,42.814],[140.282,42.757],[140.377,42.894],[140.521,42.996],[140.487,43.083],[140.338,43.211],[140.329,43.251],[140.36,43.325],[140.434,43.328],[140.487,43.372],[140.796,43.196],[141.011,43.229],[141.022,43.175],[141.169,43.141],[141.304,43.197],[141.423,43.318],[141.44,43.408],[141.36,43.524],[141.391,43.579],[141.337,43.713],[141.385,43.791],[141.528,43.841],[141.641,43.938],[141.67,44.067],[141.655,44.277],[141.747,44.424],[141.796,44.642],[141.754,44.885],[141.586,45.164],[141.584,45.251],[141.649,45.341],[141.648,45.437],[141.677,45.444],[141.692,45.402],[141.823,45.423],[141.875,45.448],[141.879,45.484],[141.919,45.516],[141.96,45.51],[142.057,45.402],[142.221,45.3],[142.539,45.018],[142.631,44.884],[142.981,44.586],[143.351,44.381],[143.405,44.317],[143.777,44.189],[143.68,44.182],[143.728,44.113],[143.938,44.096],[143.999,44.134],[144.119,44.129],[144.172,44.106],[144.127,44.08],[144.105,44.032],[144.153,44.02],[144.215,44.111],[144.243,44.119],[144.278,44.037],[144.379,43.956],[144.74,43.915],[144.831,43.942],[145.049,44.122],[145.202,44.206],[145.341,44.346],[145.372,44.249],[145.291,44.154],[145.26,44.069],[145.144,43.953],[145.071,43.775],[145.116,43.687],[145.219,43.59],[145.312,43.367],[145.394,43.305],[145.27,43.346],[145.258,43.327],[145.315,43.303],[145.322,43.276],[145.517,43.229],[145.497,43.271],[145.582,43.336],[145.662,43.38],[145.767,43.387]],[[139.549,42.243],[139.564,42.232],[139.521,42.175],[139.509,42.101],[139.446,42.055],[139.411,42.154],[139.424,42.192],[139.549,42.243]],[[145.312,43.593],[145.363,43.555],[145.284,43.518],[145.277,43.538],[145.332,43.565],[145.202,43.614],[145.312,43.593]],[[144.448,43.942],[144.455,43.942],[144.449,43.942],[144.448,43.942]],[[141.327,45.172],[141.31,45.125],[141.251,45.099],[141.15,45.147],[141.132,45.21],[141.203,45.249],[141.327,45.172]],[[141.053,45.45],[141.074,45.425],[141.036,45.265],[140.999,45.35],[141.001,45.419],[140.967,45.463],[141.007,45.44],[141.053,45.45]],[[139.373,41.522],[139.341,41.498],[139.34,41.524],[139.373,41.522]]]],[2,[140.8324,40.7832],[[[139.944,40.429],[139.943,40.545],[139.915,40.586],[139.857,40.59],[139.86,40.609],[140.046,40.768],[140.122,40.745],[140.258,40.796],[140.297,40.874],[140.322,41.027],[140.37,40.986],[140.37,41.022],[140.408,41.026],[140.327,41.041],[140.3,41.111],[140.248,41.123],[140.32,41.15],[140.342,41.266],[140.462,41.184],[140.549,41.226],[140.633,41.194],[140.641,41.041],[140.673,40.896],[140.703,40.853],[140.799,40.839],[140.852,40.884],[140.871,40.945],[140.841,40.953],[140.889,41.011],[140.949,40.991],[140.981,40.96],[140.975,40.938],[141.126,40.873],[141.185,40.911],[141.226,40.987],[141.246,41.107],[141.278,41.155],[141.206,41.265],[141.161,41.278],[141.147,41.236],[141.058,41.183],[140.978,41.196],[140.815,41.128],[140.766,41.145],[140.803,41.33],[140.837,41.418],[140.901,41.481],[140.907,41.539],[141.108,41.464],[141.195,41.387],[141.276,41.353],[141.382,41.373],[141.464,41.426],[141.391,41.161],[141.39,40.934],[141.423,40.726],[141.492,40.562],[141.533,40.531],[141.576,40.542],[141.681,40.451],[141.588,40.407],[141.553,40.359],[141.454,40.367],[141.357,40.34],[141.303,40.355],[141.002,40.211],[140.926,40.244],[140.964,40.381],[140.937,40.433],[140.947,40.46],[140.869,40.497],[140.648,40.412],[140.528,40.412],[140.409,40.481],[140.301,40.447],[140.061,40.464],[139.944,40.429]]]],[3,[141.3587,39.5936],[[[141.681,40.451],[141.842,40.226],[141.813,40.184],[141.877,40.139],[141.847,40.115],[141.842,40.07],[141.95,39.997],[141.961,39.954],[141.942,39.925],[142.009,39.753],[141.96,39.612],[142.036,39.639],[142.031,39.584],[142.07,39.55],[142.015,39.489],[141.953,39.461],[141.996,39.445],[142.036,39.484],[142.058,39.466],[142.038,39.424],[141.939,39.385],[141.964,39.376],[141.905,39.33],[141.981,39.351],[141.984,39.327],[141.915,39.295],[141.933,39.275],[141.899,39.275],[141.899,39.249],[141.947,39.25],[141.93,39.212],[141.879,39.208],[141.926,39.187],[141.916,39.17],[141.844,39.152],[141.913,39.098],[141.817,39.091],[141.872,39.063],[141.823,39.057],[141.847,39.022],[141.728,39.036],[141.748,38.988],[141.713,38.974],[141.734,38.961],[141.717,38.947],[141.673,38.981],[141.694,38.995],[141.651,38.997],[141.64,38.968],[141.499,38.987],[141.443,38.809],[141.407,38.785],[141.321,38.813],[141.228,38.754],[141.133,38.799],[141.112,38.831],[141.129,38.864],[140.993,38.875],[140.759,38.952],[140.798,39.049],[140.749,39.113],[140.796,39.175],[140.699,39.292],[140.658,39.392],[140.814,39.644],[140.79,39.72],[140.826,39.784],[140.783,39.84],[140.871,39.878],[140.838,40.054],[140.855,40.181],[140.926,40.244],[141.013,40.213],[141.303,40.355],[141.357,40.34],[141.454,40.367],[141.553,40.359],[141.588,40.407],[141.681,40.451]]]],[4,[140.9201,38.4397],[[[141.64,38.968],[141.674,38.852],[141.637,38.891],[141.589,38.882],[141.587,38.819],[141.522,38.768],[141.566,38.704],[141.463,38.661],[141.535,38.632],[141.467,38.57],[141.515,38.535],[141.529,38.549],[141.548,38.519],[141.543,38.481],[141.515,38.508],[141.508,38.447],[141.47,38.43],[141.488,38.392],[141.549,38.385],[141.501,38.372],[141.543,38.303],[141.525,38.268],[141.463,38.299],[141.467,38.323],[141.426,38.344],[141.428,38.38],[141.333,38.409],[141.202,38.386],[141.17,38.323],[141.132,38.372],[141.079,38.361],[141.049,38.309],[141.081,38.295],[140.988,38.207],[140.926,38.049],[140.933,37.89],[140.855,37.876],[140.85,37.799],[140.779,37.77],[140.695,37.799],[140.652,37.883],[140.498,37.895],[140.443,37.943],[140.27,37.964],[140.282,38.045],[140.379,38.079],[140.451,38.152],[140.474,38.282],[140.585,38.453],[140.534,38.631],[140.599,38.66],[140.618,38.756],[140.533,38.882],[140.578,38.872],[140.759,38.952],[140.816,38.947],[140.993,38.875],[141.129,38.864],[141.112,38.831],[141.133,38.799],[141.228,38.754],[141.321,38.813],[141.407,38.785],[141.443,38.809],[141.499,38.987],[141.64,38.968]]]],[5,[140.3998,39.747],[[[139.881,39.115],[139.917,39.262],[139.995,39.327],[140.049,39.505],[140.059,39.727],[140.028,39.825],[139.966,39.88],[139.921,39.899],[139.844,39.862],[139.76,39.858],[139.709,39.924],[139.719,39.952],[139.698,39.989],[139.701,40.006],[139.822,39.961],[139.904,40.018],[139.978,40.125],[140.024,40.355],[139.944,40.429],[140.061,40.464],[140.301,40.447],[140.409,40.481],[140.528,40.412],[140.648,40.412],[140.85,40.5],[140.94,40.468],[140.963,40.369],[140.926,40.244],[140.855,40.181],[140.838,40.066],[140.871,39.878],[140.783,39.84],[140.826,39.784],[140.79,39.72],[140.814,39.644],[140.658,39.392],[140.699,39.292],[140.796,39.175],[140.749,39.113],[140.798,39.049],[140.759,38.952],[140.642,38.889],[140.544,38.874],[140.479,38.892],[140.421,38.964],[140.343,39.004],[140.211,39.02],[140.024,39.108],[139.881,39.115]]]],[6,[140.0881,38.4365],[[[139.549,38.545],[139.599,38.648],[139.774,38.817],[139.881,39.115],[140.024,39.108],[140.126,39.048],[140.405,38.976],[140.479,38.892],[140.533,38.882],[140.618,38.756],[140.599,38.66],[140.534,38.631],[140.585,38.453],[140.474,38.282],[140.451,38.152],[140.379,38.079],[140.282,38.045],[140.274,37.8],[140.214,37.741],[140.104,37.723],[140.049,37.756],[139.979,37.762],[139.932,37.812],[139.725,37.82],[139.631,37.879],[139.617,37.91],[139.687,38.202],[139.794,38.212],[139.871,38.286],[139.847,38.33],[139.709,38.388],[139.702,38.494],[139.549,38.545]]]],[7,[140.215,37.3728],[[[140.933,37.89],[141.022,37.727],[141.008,37.679],[141.028,37.648],[141.042,37.377],[140.96,36.966],[140.804,36.886],[140.797,36.846],[140.57,36.926],[140.565,36.863],[140.45,36.795],[140.237,36.925],[140.231,37.0],[140.176,37.059],[140.098,37.106],[139.917,37.144],[139.446,36.956],[139.36,36.902],[139.217,36.93],[139.235,37.14],[139.156,37.226],[139.208,37.355],[139.189,37.418],[139.226,37.447],[139.381,37.461],[139.42,37.503],[139.554,37.506],[139.537,37.624],[139.725,37.82],[139.932,37.812],[139.991,37.757],[140.117,37.723],[140.223,37.743],[140.269,37.781],[140.27,37.964],[140.443,37.943],[140.498,37.895],[140.652,37.883],[140.695,37.799],[140.764,37.77],[140.85,37.799],[140.865,37.883],[140.933,37.89]]]],[8,[140.3128,36.2948],[[[140.797,36.846],[140.624,36.506],[140.625,36.364],[140.564,36.283],[140.578,36.161],[140.646,36.013],[140.857,35.732],[140.799,35.744],[140.693,35.833],[140.551,35.889],[140.393,35.885],[140.32,35.851],[140.127,35.854],[139.97,35.914],[139.805,36.078],[139.733,36.085],[139.686,36.125],[139.654,36.203],[139.782,36.234],[139.84,36.3],[139.895,36.309],[139.954,36.362],[140.157,36.393],[140.181,36.415],[140.235,36.517],[140.221,36.677],[140.267,36.719],[140.237,36.925],[140.45,36.795],[140.565,36.863],[140.57,36.926],[140.797,36.846]]]],[9,[139.7971,36.6843],[[[139.441,36.268],[139.337,36.379],[139.448,36.573],[139.306,36.645],[139.333,36.769],[139.369,36.814],[139.336,36.86],[139.36,36.902],[139.886,37.139],[140.098,37.106],[140.185,37.053],[140.235,36.99],[140.267,36.719],[140.221,36.677],[140.235,36.517],[140.17,36.402],[139.954,36.362],[139.895,36.309],[139.84,36.3],[139.782,36.234],[139.704,36.205],[139.654,36.203],[139.589,36.26],[139.441,36.268]]]],[10,[138.9603,36.4972],[[[139.092,37.039],[139.217,36.93],[139.36,36.902],[139.336,36.86],[139.369,36.814],[139.333,36.769],[139.306,36.645],[139.448,36.573],[139.341,36.396],[139.344,36.359],[139.441,36.268],[139.605,36.252],[139.674,36.152],[139.563,36.191],[139.473,36.178],[139.379,36.222],[139.112,36.271],[139.05,36.196],[139.034,36.139],[138.751,36.027],[138.701,35.97],[138.615,36.031],[138.613,36.116],[138.57,36.153],[138.605,36.186],[138.587,36.27],[138.63,36.311],[138.624,36.384],[138.584,36.417],[138.451,36.398],[138.389,36.435],[138.377,36.468],[138.405,36.57],[138.437,36.625],[138.494,36.646],[138.507,36.689],[138.794,36.758],[138.822,36.804],[138.89,36.827],[138.917,36.878],[138.965,36.902],[138.965,36.967],[139.034,36.987],[139.092,37.039]]]],[11,[139.3221,35.9873],[[[139.112,36.271],[139.379,36.222],[139.473,36.178],[139.563,36.191],[139.674,36.152],[139.786,36.037],[139.867,35.889],[139.864,35.778],[139.758,35.795],[139.604,35.759],[139.536,35.752],[139.507,35.778],[139.411,35.752],[139.014,35.877],[138.923,35.835],[138.869,35.838],[138.716,35.896],[138.701,35.97],[138.741,36.02],[139.034,36.139],[139.05,36.196],[139.112,36.271]]]],[12,[140.1906,35.5099],[[[140.859,35.735],[140.879,35.721],[140.861,35.688],[140.828,35.714],[140.661,35.689],[140.483,35.566],[140.423,35.491],[140.386,35.381],[140.413,35.301],[140.394,35.197],[140.349,35.181],[140.321,35.13],[140.294,35.147],[140.237,35.112],[140.135,35.123],[140.101,35.076],[139.991,35.021],[139.926,34.907],[139.843,34.9],[139.811,34.944],[139.757,34.956],[139.753,34.976],[139.87,34.999],[139.836,35.027],[139.85,35.058],[139.819,35.158],[139.866,35.246],[139.849,35.294],[139.781,35.318],[139.824,35.328],[139.845,35.376],[139.893,35.364],[139.9,35.423],[140.006,35.473],[140.102,35.567],[139.984,35.669],[139.921,35.662],[139.94,35.637],[139.897,35.614],[139.864,35.632],[139.886,35.698],[139.864,35.778],[139.872,35.869],[139.753,36.08],[139.805,36.078],[139.97,35.914],[140.127,35.854],[140.32,35.851],[140.393,35.885],[140.551,35.889],[140.693,35.833],[140.799,35.744],[140.859,35.735]]]],[13,[139.4278,35.6952],[[[139.864,35.632],[139.837,35.615],[139.807,35.638],[139.789,35.603],[139.765,35.654],[139.799,35.54],[139.787,35.512],[139.539,35.613],[139.454,35.597],[139.49,35.559],[139.463,35.49],[139.399,35.556],[139.266,35.582],[139.036,35.696],[138.923,35.835],[139.014,35.877],[139.411,35.752],[139.507,35.778],[139.536,35.752],[139.604,35.759],[139.758,35.795],[139.864,35.778],[139.886,35.698],[139.864,35.632]],[[141.358,24.79],[141.29,24.727],[141.299,24.786],[141.358,24.79]],[[142.193,26.646],[142.18,26.619],[142.16,26.632],[142.111,26.721],[142.166,26.701],[142.156,26.679],[142.193,26.646]],[[142.193,27.092],[142.233,27.094],[142.235,27.05],[142.199,27.051],[142.18,27.078],[142.214,27.064],[142.193,27.092]],[[139.791,33.135],[139.877,33.088],[139.836,33.04],[139.788,33.058],[139.74,33.133],[139.768,33.15],[139.791,33.135]],[[139.487,34.061],[139.523,34.112],[139.575,34.09],[139.535,34.038],[139.487,34.061]],[[139.27,34.396],[139.301,34.418],[139.268,34.323],[139.27,34.396]],[[139.418,34.781],[139.45,34.757],[139.454,34.679],[139.351,34.72],[139.356,34.797],[139.418,34.781]],[[140.87,27.218],[140.868,27.234],[140.874,27.238],[140.878,27.233],[140.87,27.218]],[[141.453,24.222],[141.46,24.227],[141.47,24.226],[141.471,24.219],[141.468,24.214],[141.463,24.212],[141.456,24.216],[141.453,24.222]],[[153.973,24.29],[153.981,24.295],[153.986,24.291],[153.984,24.283],[153.978,24.282],[153.972,24.285],[153.973,24.29]],[[141.287,25.418],[141.275,25.451],[141.298,25.445],[141.287,25.418]],[[142.189,27.145],[142.184,27.158],[142.185,27.174],[142.191,27.185],[142.2,27.183],[142.204,27.174],[142.202,27.163],[142.196,27.152],[142.189,27.145]],[[142.195,27.599],[142.179,27.612],[142.183,27.619],[142.193,27.616],[142.195,27.599]],[[142.081,27.717],[142.079,27.727],[142.082,27.73],[142.085,27.726],[142.081,27.717]],[[140.308,30.491],[140.326,30.485],[140.306,30.474],[140.308,30.491]],[[140.043,31.443],[140.044,31.445],[140.046,31.443],[140.043,31.443]],[[140.041,31.444],[140.041,31.446],[140.043,31.445],[140.042,31.443],[140.041,31.444]],[[139.756,32.452],[139.757,32.47],[139.774,32.441],[139.756,32.452]],[[139.299,33.65],[139.296,33.651],[139.299,33.651],[139.299,33.65]],[[139.623,33.886],[139.623,33.857],[139.581,33.863],[139.592,33.896],[139.623,33.886]],[[153.966,24.309],[153.953,24.293],[153.941,24.311],[153.966,24.309]],[[142.105,27.727],[142.109,27.73],[142.112,27.726],[142.107,27.717],[142.105,27.727]]]],[14,[139.3261,35.4008],[[[139.787,35.512],[139.714,35.465],[139.642,35.454],[139.687,35.432],[139.687,35.401],[139.636,35.402],[139.657,35.377],[139.648,35.298],[139.745,35.249],[139.728,35.207],[139.666,35.194],[139.685,35.14],[139.664,35.135],[139.616,35.134],[139.602,35.202],[139.624,35.212],[139.544,35.308],[139.415,35.319],[139.184,35.263],[139.146,35.235],[139.158,35.136],[139.121,35.15],[139.094,35.117],[139.029,35.136],[138.969,35.23],[139.0,35.291],[138.987,35.381],[138.9,35.381],[138.933,35.437],[139.091,35.514],[139.122,35.654],[139.266,35.582],[139.399,35.556],[139.463,35.49],[139.49,35.559],[139.454,35.597],[139.527,35.614],[139.787,35.512]]]],[15,[138.9395,37.4733],[[[137.615,36.975],[137.897,37.058],[138.098,37.171],[138.164,37.162],[138.245,37.184],[138.551,37.378],[138.66,37.524],[138.747,37.597],[138.858,37.828],[139.068,37.955],[139.216,37.99],[139.425,38.151],[139.473,38.413],[139.549,38.545],[139.702,38.494],[139.709,38.388],[139.862,38.314],[139.871,38.286],[139.844,38.241],[139.679,38.188],[139.617,37.91],[139.654,37.859],[139.725,37.82],[139.537,37.624],[139.554,37.506],[139.42,37.503],[139.381,37.461],[139.226,37.447],[139.189,37.418],[139.208,37.355],[139.156,37.226],[139.235,37.14],[139.241,37.039],[139.215,36.946],[139.08,37.037],[139.054,36.999],[138.965,36.967],[138.965,36.902],[138.917,36.878],[138.903,36.836],[138.822,36.804],[138.794,36.758],[138.68,36.731],[138.667,36.836],[138.582,36.909],[138.536,37.01],[138.366,36.977],[138.286,36.908],[138.264,36.851],[138.215,36.86],[138.044,36.807],[138.007,36.832],[137.989,36.897],[137.869,36.919],[137.801,36.803],[137.733,36.775],[137.695,36.912],[137.615,36.975]],[[138.459,38.07],[138.575,38.074],[138.575,38.035],[138.5,37.907],[138.37,37.829],[138.223,37.802],[138.216,37.83],[138.283,37.848],[138.288,37.906],[138.343,37.967],[138.315,37.997],[138.248,37.979],[138.242,38.071],[138.31,38.168],[138.469,38.313],[138.514,38.323],[138.443,38.052],[138.459,38.07]]]],[16,[137.2374,36.6302],[[[137.044,36.956],[136.988,36.871],[137.006,36.836],[137.197,36.758],[137.333,36.763],[137.384,36.8],[137.427,36.922],[137.499,36.956],[137.615,36.975],[137.685,36.926],[137.733,36.775],[137.728,36.621],[137.621,36.424],[137.565,36.377],[137.341,36.44],[137.295,36.421],[137.276,36.452],[137.161,36.437],[136.958,36.273],[136.936,36.327],[136.85,36.343],[136.815,36.294],[136.773,36.292],[136.758,36.419],[136.784,36.543],[136.777,36.719],[136.894,36.926],[137.044,36.956]]]],[17,[136.7605,36.7707],[[[136.227,36.286],[136.43,36.433],[136.64,36.663],[136.761,36.871],[136.768,36.981],[136.72,37.055],[136.727,37.127],[136.67,37.15],[136.749,37.358],[136.842,37.4],[136.935,37.399],[137.114,37.488],[137.296,37.531],[137.341,37.517],[137.356,37.453],[137.254,37.429],[137.237,37.38],[137.265,37.34],[137.23,37.292],[137.109,37.283],[137.071,37.219],[137.014,37.185],[136.946,37.217],[136.951,37.234],[136.893,37.173],[136.893,37.118],[136.869,37.111],[136.861,37.077],[136.934,37.08],[136.98,37.047],[137.047,37.099],[137.054,36.967],[136.894,36.926],[136.777,36.719],[136.764,36.322],[136.817,36.235],[136.721,36.075],[136.637,36.066],[136.533,36.14],[136.323,36.166],[136.287,36.242],[136.227,36.286]],[[137.048,37.152],[137.039,37.12],[136.947,37.097],[136.905,37.144],[137.048,37.152]]]],[18,[136.1951,35.8265],[[[135.479,35.544],[135.488,35.521],[135.512,35.548],[135.511,35.498],[135.558,35.492],[135.649,35.543],[135.67,35.534],[135.622,35.487],[135.645,35.48],[135.738,35.499],[135.748,35.534],[135.721,35.522],[135.692,35.546],[135.706,35.562],[135.738,35.571],[135.794,35.531],[135.834,35.534],[135.804,35.575],[135.855,35.579],[135.812,35.643],[135.919,35.608],[135.981,35.63],[135.956,35.728],[136.02,35.765],[136.047,35.704],[136.027,35.681],[136.069,35.662],[136.099,35.776],[135.993,35.885],[135.963,36.0],[136.12,36.2],[136.124,36.253],[136.227,36.286],[136.287,36.242],[136.323,36.166],[136.533,36.14],[136.637,36.066],[136.721,36.075],[136.701,35.932],[136.802,35.85],[136.758,35.784],[136.612,35.779],[136.484,35.739],[136.324,35.762],[136.257,35.646],[136.167,35.675],[136.128,35.664],[136.145,35.571],[136.096,35.558],[136.081,35.514],[135.98,35.48],[135.931,35.503],[135.876,35.382],[135.818,35.385],[135.743,35.338],[135.688,35.33],[135.519,35.373],[135.447,35.452],[135.442,35.518],[135.479,35.544]]]],[19,[138.5924,35.5999],[[[138.36,35.958],[138.428,35.939],[138.453,35.89],[138.573,35.895],[138.634,35.853],[138.716,35.896],[138.831,35.845],[138.923,35.835],[138.993,35.733],[139.122,35.654],[139.099,35.526],[138.933,35.437],[138.9,35.381],[138.83,35.365],[138.697,35.351],[138.543,35.417],[138.506,35.294],[138.507,35.194],[138.472,35.162],[138.419,35.165],[138.375,35.204],[138.343,35.292],[138.236,35.304],[138.241,35.518],[138.169,35.699],[138.203,35.747],[138.18,35.787],[138.217,35.85],[138.279,35.855],[138.36,35.958]]]],[20,[138.0231,36.1252],[[[138.68,36.731],[138.499,36.682],[138.494,36.646],[138.431,36.618],[138.377,36.468],[138.438,36.4],[138.569,36.418],[138.615,36.4],[138.633,36.324],[138.587,36.27],[138.605,36.186],[138.57,36.153],[138.613,36.116],[138.615,36.031],[138.701,35.97],[138.716,35.896],[138.623,35.854],[138.585,35.892],[138.453,35.89],[138.428,35.939],[138.36,35.958],[138.279,35.855],[138.217,35.85],[138.18,35.787],[138.203,35.747],[138.169,35.699],[138.196,35.628],[138.136,35.547],[138.113,35.357],[137.806,35.195],[137.662,35.209],[137.565,35.193],[137.539,35.237],[137.578,35.328],[137.564,35.371],[137.604,35.385],[137.585,35.495],[137.528,35.539],[137.511,35.635],[137.444,35.733],[137.323,35.802],[137.393,35.881],[137.463,35.889],[137.577,36.031],[137.539,36.118],[137.563,36.211],[137.624,36.315],[137.565,36.377],[137.621,36.424],[137.676,36.549],[137.719,36.59],[137.733,36.775],[137.801,36.803],[137.869,36.919],[137.989,36.897],[138.007,36.832],[138.044,36.807],[138.215,36.86],[138.264,36.851],[138.286,36.908],[138.366,36.977],[138.5,37.015],[138.555,37.001],[138.582,36.909],[138.667,36.836],[138.68,36.731]]]],[21,[137.0334,35.768],[[[137.276,36.452],[137.295,36.421],[137.341,36.44],[137.565,36.377],[137.624,36.315],[137.563,36.211],[137.539,36.118],[137.577,36.031],[137.463,35.889],[137.393,35.881],[137.323,35.802],[137.444,35.733],[137.511,35.635],[137.528,35.539],[137.585,35.495],[137.604,35.385],[137.564,35.371],[137.578,35.328],[137.548,35.27],[137.422,35.216],[137.293,35.268],[137.169,35.242],[137.071,35.285],[137.013,35.354],[136.953,35.384],[136.761,35.348],[136.68,35.236],[136.673,35.139],[136.585,35.174],[136.528,35.229],[136.399,35.203],[136.375,35.266],[136.408,35.393],[136.397,35.453],[136.359,35.534],[136.312,35.542],[136.257,35.646],[136.304,35.744],[136.35,35.768],[136.484,35.739],[136.508,35.762],[136.769,35.791],[136.802,35.85],[136.699,35.944],[136.721,36.075],[136.817,36.235],[136.773,36.292],[136.815,36.294],[136.85,36.343],[136.936,36.327],[136.958,36.273],[137.146,36.433],[137.276,36.452]]]],[22,[138.3192,35.009],[[[139.094,35.117],[139.076,35.053],[139.106,35.049],[139.087,34.997],[139.143,34.942],[139.141,34.871],[139.099,34.856],[138.999,34.733],[138.994,34.65],[138.941,34.661],[138.835,34.596],[138.747,34.691],[138.744,34.729],[138.774,34.751],[138.748,34.813],[138.754,34.879],[138.79,34.907],[138.762,34.98],[138.786,35.026],[138.908,35.031],[138.803,35.122],[138.696,35.139],[138.554,35.096],[138.498,35.033],[138.507,34.991],[138.532,35.017],[138.514,34.98],[138.353,34.904],[138.328,34.855],[138.341,34.826],[138.216,34.712],[138.194,34.642],[138.233,34.595],[137.968,34.667],[137.792,34.639],[137.684,34.671],[137.468,34.671],[137.488,34.81],[137.618,34.879],[137.685,35.003],[137.77,35.081],[137.806,35.195],[138.123,35.371],[138.109,35.424],[138.139,35.46],[138.136,35.547],[138.196,35.628],[138.241,35.518],[138.236,35.304],[138.343,35.292],[138.375,35.204],[138.419,35.165],[138.472,35.162],[138.507,35.194],[138.523,35.381],[138.556,35.417],[138.697,35.351],[138.987,35.381],[139.0,35.291],[138.971,35.25],[138.974,35.205],[139.019,35.141],[139.094,35.117]]]],[23,[137.2018,35.027],[[[137.468,34.671],[137.016,34.579],[137.073,34.665],[137.111,34.625],[137.282,34.731],[137.303,34.689],[137.309,34.726],[137.341,34.727],[137.312,34.737],[137.322,34.773],[137.28,34.808],[137.194,34.807],[137.171,34.764],[137.171,34.784],[137.018,34.783],[136.958,34.832],[136.979,34.924],[136.916,34.776],[136.971,34.696],[136.856,34.74],[136.843,34.769],[136.864,34.837],[136.828,34.872],[136.823,34.955],[136.886,35.089],[136.849,35.039],[136.83,35.079],[136.839,35.033],[136.799,35.049],[136.798,35.024],[136.752,35.026],[136.673,35.139],[136.68,35.236],[136.761,35.348],[136.953,35.384],[137.013,35.354],[137.071,35.285],[137.169,35.242],[137.293,35.268],[137.422,35.216],[137.548,35.27],[137.539,35.237],[137.575,35.188],[137.662,35.209],[137.806,35.195],[137.77,35.081],[137.685,35.003],[137.618,34.879],[137.488,34.81],[137.468,34.671]],[[136.798,34.876],[136.824,34.862],[136.815,34.84],[136.798,34.876]]]],[24,[136.3727,34.5055],[[[136.752,35.026],[136.659,34.984],[136.639,34.889],[136.535,34.766],[136.52,34.681],[136.551,34.602],[136.633,34.591],[136.916,34.434],[136.917,34.376],[136.875,34.369],[136.91,34.355],[136.883,34.328],[136.896,34.267],[136.794,34.253],[136.773,34.273],[136.842,34.259],[136.846,34.308],[136.807,34.308],[136.807,34.287],[136.773,34.308],[136.703,34.295],[136.723,34.331],[136.707,34.334],[136.65,34.314],[136.667,34.298],[136.608,34.265],[136.523,34.273],[136.515,34.23],[136.472,34.239],[136.337,34.184],[136.299,34.154],[136.308,34.09],[136.283,34.081],[136.253,34.109],[136.219,34.075],[136.28,34.017],[136.273,33.971],[136.232,33.993],[136.205,33.971],[136.229,33.938],[136.105,33.891],[135.994,33.686],[135.951,33.704],[135.863,33.787],[135.848,33.838],[135.958,33.918],[136.018,34.005],[136.098,34.012],[136.086,34.05],[136.119,34.241],[136.071,34.394],[136.178,34.439],[136.211,34.486],[136.154,34.534],[136.06,34.563],[136.038,34.637],[136.072,34.656],[136.003,34.774],[136.082,34.801],[136.113,34.833],[136.113,34.871],[136.241,34.863],[136.382,34.926],[136.443,35.132],[136.399,35.203],[136.528,35.229],[136.585,35.174],[136.673,35.139],[136.752,35.026]],[[136.892,34.497],[136.909,34.502],[136.883,34.475],[136.873,34.491],[136.892,34.497]],[[136.89,34.531],[136.91,34.54],[136.849,34.515],[136.89,34.531]]]],[25,[136.1227,35.2012],[[[136.257,35.646],[136.312,35.542],[136.359,35.534],[136.397,35.453],[136.408,35.393],[136.376,35.231],[136.443,35.132],[136.407,34.967],[136.312,34.879],[136.113,34.871],[136.113,34.833],[136.082,34.801],[136.003,34.774],[135.929,34.86],[135.859,34.88],[135.815,35.001],[135.837,35.121],[135.827,35.263],[135.743,35.338],[135.818,35.385],[135.876,35.382],[135.931,35.503],[135.98,35.48],[136.081,35.514],[136.096,35.558],[136.135,35.558],[136.128,35.664],[136.167,35.675],[136.257,35.646]]]],[26,[135.4295,35.2476],[[[134.863,35.658],[134.927,35.641],[135.084,35.739],[135.227,35.772],[135.306,35.672],[135.259,35.657],[135.188,35.545],[135.248,35.592],[135.271,35.563],[135.239,35.542],[135.335,35.508],[135.319,35.447],[135.353,35.487],[135.402,35.482],[135.402,35.507],[135.35,35.51],[135.338,35.537],[135.463,35.603],[135.452,35.572],[135.483,35.559],[135.442,35.518],[135.447,35.452],[135.519,35.373],[135.688,35.33],[135.743,35.338],[135.827,35.263],[135.837,35.121],[135.815,35.001],[135.859,34.88],[135.989,34.814],[136.029,34.704],[135.91,34.724],[135.832,34.699],[135.753,34.726],[135.706,34.76],[135.708,34.811],[135.646,34.899],[135.583,34.947],[135.538,34.91],[135.444,34.984],[135.342,35.015],[135.397,35.064],[135.379,35.108],[135.201,35.17],[135.147,35.247],[135.078,35.234],[134.937,35.294],[134.93,35.38],[135.015,35.366],[135.045,35.395],[135.044,35.503],[134.911,35.513],[134.868,35.571],[134.863,35.658]]]],[27,[135.4949,34.5957],[[[135.085,34.299],[135.257,34.377],[135.408,34.541],[135.404,34.659],[135.449,34.729],[135.44,34.904],[135.367,34.953],[135.363,34.997],[135.444,34.984],[135.538,34.91],[135.574,34.951],[135.646,34.899],[135.715,34.785],[135.622,34.553],[135.674,34.464],[135.665,34.381],[135.188,34.274],[135.085,34.299]],[[135.205,34.43],[135.241,34.455],[135.257,34.436],[135.224,34.416],[135.205,34.43]]]],[28,[134.8206,35.0906],[[[134.366,35.6],[134.537,35.672],[134.863,35.658],[134.868,35.571],[134.911,35.513],[135.044,35.503],[135.045,35.395],[135.015,35.366],[134.93,35.38],[134.927,35.302],[135.078,35.234],[135.153,35.245],[135.201,35.17],[135.389,35.1],[135.397,35.064],[135.339,35.022],[135.367,34.953],[135.44,34.904],[135.442,34.716],[135.381,34.681],[135.341,34.709],[135.287,34.705],[135.287,34.68],[135.254,34.677],[135.255,34.701],[135.22,34.691],[135.242,34.651],[135.186,34.675],[135.184,34.651],[135.046,34.625],[134.96,34.644],[134.696,34.776],[134.519,34.76],[134.491,34.787],[134.423,34.726],[134.381,34.74],[134.354,34.705],[134.305,34.709],[134.311,34.77],[134.257,34.836],[134.264,35.001],[134.394,35.141],[134.396,35.229],[134.448,35.219],[134.51,35.272],[134.417,35.544],[134.366,35.6]],[[135.003,34.608],[135.03,34.579],[134.903,34.419],[134.896,34.373],[134.958,34.27],[134.729,34.191],[134.702,34.221],[134.724,34.253],[134.688,34.244],[134.657,34.288],[134.683,34.328],[134.721,34.33],[134.799,34.447],[135.003,34.608]]]],[29,[135.8597,34.294],[[[136.036,34.715],[136.072,34.656],[136.038,34.637],[136.06,34.563],[136.154,34.534],[136.211,34.486],[136.178,34.439],[136.071,34.394],[136.119,34.241],[136.086,34.05],[136.101,34.018],[136.018,34.005],[135.958,33.918],[135.848,33.838],[135.785,33.879],[135.619,33.857],[135.598,33.89],[135.606,33.977],[135.543,34.065],[135.64,34.193],[135.708,34.213],[135.663,34.285],[135.647,34.372],[135.671,34.389],[135.674,34.464],[135.622,34.553],[135.706,34.76],[135.832,34.699],[135.91,34.724],[136.009,34.696],[136.036,34.715]]]],[30,[135.4981,33.9037],[[[135.994,33.686],[135.937,33.617],[135.96,33.593],[135.946,33.578],[135.809,33.505],[135.783,33.473],[135.789,33.441],[135.76,33.433],[135.766,33.482],[135.445,33.551],[135.328,33.671],[135.343,33.694],[135.402,33.701],[135.392,33.714],[135.312,33.766],[135.233,33.782],[135.119,33.893],[135.059,33.88],[135.07,33.931],[135.101,33.954],[135.076,33.977],[135.162,34.025],[135.153,34.049],[135.094,34.068],[135.129,34.109],[135.123,34.137],[135.19,34.15],[135.12,34.242],[135.061,34.267],[135.071,34.286],[135.188,34.274],[135.647,34.372],[135.663,34.285],[135.708,34.213],[135.64,34.193],[135.543,34.065],[135.606,33.977],[135.603,33.875],[135.628,33.856],[135.682,33.88],[135.817,33.872],[135.863,33.787],[135.994,33.686]]]],[31,[133.8502,35.3561],[[[133.257,35.536],[133.265,35.496],[133.4,35.454],[133.441,35.491],[133.58,35.534],[133.731,35.503],[134.008,35.537],[134.035,35.519],[134.238,35.547],[134.366,35.6],[134.417,35.544],[134.51,35.272],[134.448,35.219],[134.396,35.229],[134.308,35.187],[134.175,35.162],[134.114,35.261],[134.007,35.288],[133.987,35.325],[133.929,35.319],[133.823,35.239],[133.756,35.288],[133.592,35.321],[133.501,35.177],[133.397,35.157],[133.36,35.095],[133.264,35.051],[133.128,35.067],[133.172,35.158],[133.164,35.206],[133.3,35.282],[133.304,35.389],[133.325,35.416],[133.25,35.456],[133.201,35.516],[133.257,35.536]]]],[32,[132.5196,35.0094],[[[133.121,36.11],[133.123,36.063],[133.079,36.021],[133.081,36.08],[133.121,36.11]],[[133.091,36.118],[133.093,36.123],[133.114,36.114],[133.093,36.11],[133.091,36.118]],[[133.074,36.128],[133.087,36.111],[133.058,36.103],[133.045,36.055],[133.01,36.082],[132.99,36.077],[132.995,36.038],[132.949,36.062],[133.039,36.131],[133.074,36.128]],[[131.676,34.672],[131.858,34.715],[131.874,34.759],[132.054,34.872],[132.063,34.907],[132.236,35.035],[132.317,35.062],[132.408,35.175],[132.532,35.258],[132.639,35.295],[132.674,35.385],[132.631,35.42],[132.635,35.441],[132.749,35.452],[132.725,35.471],[132.838,35.506],[132.97,35.517],[132.973,35.542],[133.033,35.546],[133.091,35.601],[133.156,35.563],[133.225,35.583],[133.228,35.565],[133.326,35.569],[133.201,35.516],[133.326,35.411],[133.304,35.389],[133.293,35.269],[133.164,35.206],[133.172,35.158],[133.128,35.067],[132.854,35.073],[132.747,34.962],[132.643,34.895],[132.68,34.856],[132.668,34.838],[132.509,34.79],[132.424,34.8],[132.289,34.768],[132.248,34.783],[132.144,34.705],[132.151,34.668],[132.11,34.578],[132.041,34.495],[132.05,34.458],[131.992,34.413],[132.002,34.364],[131.947,34.306],[131.771,34.314],[131.751,34.363],[131.768,34.416],[131.679,34.447],[131.669,34.51],[131.703,34.581],[131.676,34.672]],[[133.012,36.015],[133.079,35.994],[133.028,35.994],[133.012,36.015]],[[133.367,36.274],[133.379,36.208],[133.326,36.192],[133.341,36.175],[133.326,36.158],[133.256,36.165],[133.188,36.216],[133.209,36.297],[133.292,36.342],[133.367,36.274]]]],[33,[133.8083,34.8972],[[[134.305,34.709],[134.209,34.728],[134.279,34.698],[134.155,34.637],[134.189,34.637],[134.148,34.597],[134.084,34.582],[133.994,34.609],[133.937,34.587],[133.943,34.555],[134.001,34.594],[134.046,34.582],[133.936,34.451],[133.822,34.462],[133.826,34.438],[133.794,34.443],[133.723,34.528],[133.47,34.424],[133.522,34.483],[133.443,34.473],[133.447,34.518],[133.398,34.593],[133.365,34.708],[133.362,34.793],[133.31,34.877],[133.304,34.997],[133.264,35.051],[133.378,35.106],[133.397,35.157],[133.501,35.177],[133.592,35.321],[133.756,35.288],[133.823,35.239],[133.929,35.319],[133.987,35.325],[134.007,35.288],[134.114,35.261],[134.175,35.162],[134.308,35.187],[134.396,35.229],[134.394,35.141],[134.264,35.001],[134.257,34.836],[134.311,34.77],[134.305,34.709]]]],[34,[132.7885,34.6128],[[[133.443,34.473],[133.419,34.468],[133.412,34.424],[133.341,34.348],[133.282,34.322],[133.27,34.339],[133.315,34.366],[133.258,34.382],[133.277,34.402],[133.247,34.426],[133.23,34.376],[133.182,34.341],[133.209,34.308],[133.186,34.281],[133.161,34.294],[133.076,34.26],[133.072,34.318],[133.114,34.352],[133.113,34.314],[133.133,34.318],[133.168,34.355],[133.093,34.39],[133.059,34.332],[132.853,34.287],[132.836,34.311],[132.762,34.27],[132.771,34.235],[132.656,34.199],[132.614,34.218],[132.554,34.192],[132.56,34.218],[132.504,34.287],[132.504,34.328],[132.531,34.335],[132.518,34.353],[132.383,34.366],[132.223,34.239],[132.24,34.19],[132.126,34.249],[132.071,34.359],[132.041,34.495],[132.11,34.578],[132.151,34.668],[132.144,34.705],[132.248,34.783],[132.289,34.768],[132.424,34.8],[132.509,34.79],[132.668,34.838],[132.68,34.856],[132.643,34.895],[132.747,34.962],[132.839,35.066],[132.994,35.081],[133.264,35.051],[133.304,34.997],[133.31,34.877],[133.362,34.793],[133.365,34.708],[133.398,34.593],[133.447,34.518],[133.443,34.473]],[[132.555,34.071],[132.455,34.088],[132.51,34.132],[132.497,34.157],[132.519,34.174],[132.552,34.171],[132.552,34.109],[132.578,34.119],[132.555,34.071]],[[132.739,34.197],[132.761,34.177],[132.74,34.16],[132.689,34.19],[132.739,34.197]],[[132.921,34.277],[132.917,34.222],[132.85,34.215],[132.846,34.24],[132.921,34.277]],[[132.338,34.304],[132.326,34.265],[132.268,34.244],[132.299,34.292],[132.338,34.304]]]],[35,[131.5447,34.2026],[[[132.24,34.19],[132.239,34.143],[132.202,34.109],[132.213,33.99],[132.136,33.938],[132.162,33.842],[132.056,33.777],[132.044,33.793],[132.078,33.835],[132.109,33.83],[132.099,33.872],[131.972,33.917],[131.852,33.998],[131.812,33.971],[131.827,33.965],[131.78,33.97],[131.823,34.027],[131.741,34.056],[131.633,34.027],[131.593,34.037],[131.579,33.986],[131.483,34.032],[131.441,33.979],[131.421,33.999],[131.393,33.986],[131.39,34.04],[131.333,33.962],[131.258,33.925],[131.216,33.951],[131.178,33.93],[131.166,33.977],[131.103,34.03],[131.036,34.048],[130.916,33.914],[130.879,33.938],[130.917,34.011],[130.913,34.053],[130.878,34.068],[130.862,34.113],[130.923,34.184],[130.872,34.279],[130.893,34.343],[131.034,34.382],[130.934,34.396],[130.948,34.419],[130.976,34.439],[131.01,34.41],[131.134,34.412],[131.141,34.378],[131.173,34.368],[131.192,34.394],[131.171,34.43],[131.253,34.437],[131.281,34.408],[131.23,34.418],[131.209,34.369],[131.414,34.424],[131.455,34.519],[131.536,34.566],[131.557,34.615],[131.596,34.617],[131.597,34.66],[131.615,34.665],[131.68,34.666],[131.703,34.571],[131.669,34.51],[131.679,34.447],[131.768,34.416],[131.751,34.363],[131.771,34.314],[131.947,34.306],[132.002,34.364],[131.992,34.413],[132.05,34.458],[132.126,34.249],[132.24,34.19]],[[132.244,33.793],[132.273,33.769],[132.188,33.78],[132.244,33.793]],[[132.236,33.869],[132.216,33.855],[132.193,33.898],[132.202,33.945],[132.279,33.941],[132.326,33.896],[132.416,33.938],[132.469,33.938],[132.437,33.904],[132.385,33.894],[132.374,33.842],[132.332,33.848],[132.319,33.883],[132.285,33.862],[132.236,33.869]]]],[36,[134.2332,33.9123],[[[134.442,34.208],[134.561,34.221],[134.607,34.251],[134.594,34.214],[134.61,34.216],[134.647,34.239],[134.608,34.184],[134.642,34.179],[134.605,34.111],[134.6,34.009],[134.637,34.011],[134.703,33.937],[134.703,33.906],[134.646,33.853],[134.717,33.848],[134.69,33.828],[134.751,33.835],[134.579,33.764],[134.571,33.736],[134.404,33.654],[134.353,33.582],[134.312,33.573],[134.296,33.53],[134.19,33.552],[134.155,33.609],[134.159,33.656],[134.06,33.679],[134.018,33.811],[133.955,33.812],[133.906,33.785],[133.648,33.856],[133.661,33.998],[133.828,34.093],[133.9,34.101],[133.984,34.074],[134.108,34.112],[134.172,34.158],[134.408,34.157],[134.442,34.208]]]],[37,[133.9819,34.2081],[[[133.592,34.024],[133.641,34.079],[133.646,34.167],[133.558,34.259],[133.701,34.231],[133.937,34.375],[134.081,34.348],[134.144,34.392],[134.166,34.325],[134.217,34.355],[134.271,34.323],[134.258,34.294],[134.344,34.251],[134.397,34.249],[134.442,34.208],[134.396,34.154],[134.172,34.158],[134.108,34.112],[133.984,34.074],[133.9,34.101],[133.828,34.093],[133.661,33.998],[133.592,34.024]],[[134.367,34.554],[134.347,34.431],[134.306,34.445],[134.321,34.469],[134.244,34.418],[134.243,34.464],[134.161,34.479],[134.175,34.52],[134.367,34.554]],[[133.716,34.396],[133.726,34.371],[133.703,34.352],[133.692,34.378],[133.716,34.396]],[[134.049,34.474],[134.072,34.498],[134.105,34.49],[134.084,34.46],[134.049,34.474]]]],[38,[132.8489,33.6021],[[[132.64,32.909],[132.559,32.937],[132.572,32.923],[132.524,32.93],[132.538,32.896],[132.504,32.892],[132.472,32.934],[132.501,32.993],[132.471,33.041],[132.42,33.052],[132.382,33.02],[132.408,33.069],[132.452,33.053],[132.483,33.068],[132.463,33.068],[132.449,33.115],[132.49,33.133],[132.441,33.142],[132.438,33.168],[132.459,33.174],[132.395,33.204],[132.46,33.204],[132.486,33.169],[132.548,33.227],[132.524,33.25],[132.541,33.263],[132.485,33.277],[132.526,33.315],[132.379,33.319],[132.416,33.341],[132.421,33.376],[132.402,33.363],[132.391,33.398],[132.421,33.444],[132.308,33.464],[132.131,33.364],[132.102,33.37],[132.11,33.387],[132.011,33.349],[132.094,33.408],[132.167,33.42],[132.171,33.446],[132.265,33.464],[132.412,33.535],[132.501,33.625],[132.677,33.716],[132.712,33.905],[132.755,33.91],[132.77,33.996],[132.919,34.068],[132.926,34.112],[132.898,34.123],[132.942,34.141],[133.032,34.053],[133.077,33.96],[133.127,33.933],[133.323,33.991],[133.511,33.965],[133.592,34.024],[133.647,34.012],[133.669,33.928],[133.648,33.856],[133.268,33.805],[133.179,33.772],[133.066,33.618],[133.043,33.525],[133.003,33.475],[132.95,33.45],[132.809,33.444],[132.816,33.389],[132.882,33.316],[132.784,33.25],[132.759,33.188],[132.686,33.124],[132.619,33.153],[132.675,32.963],[132.64,32.909]],[[132.999,34.208],[132.955,34.198],[132.991,34.232],[132.97,34.253],[133.03,34.295],[133.052,34.222],[132.999,34.208]],[[132.641,34.014],[132.634,33.965],[132.589,33.956],[132.641,34.014]],[[133.094,34.174],[133.045,34.118],[133.017,34.119],[133.033,34.189],[133.094,34.174]]]],[39,[133.3511,33.4076],[[[134.296,33.53],[134.245,33.461],[134.177,33.236],[134.142,33.292],[134.106,33.294],[134.026,33.415],[133.969,33.436],[133.925,33.494],[133.739,33.538],[133.608,33.516],[133.466,33.454],[133.44,33.402],[133.269,33.347],[133.252,33.295],[133.269,33.252],[133.215,33.188],[133.225,33.159],[133.19,33.163],[133.165,33.137],[133.098,33.023],[133.053,33.039],[133.018,33.024],[132.994,32.949],[133.002,32.869],[132.961,32.864],[132.955,32.815],[133.028,32.721],[132.984,32.72],[132.915,32.778],[132.792,32.741],[132.711,32.79],[132.628,32.752],[132.623,32.799],[132.709,32.909],[132.64,32.909],[132.673,32.952],[132.672,33.001],[132.614,33.145],[132.686,33.124],[132.759,33.188],[132.784,33.25],[132.877,33.303],[132.816,33.389],[132.809,33.444],[132.95,33.45],[133.003,33.475],[133.043,33.525],[133.066,33.618],[133.179,33.772],[133.56,33.853],[133.813,33.823],[133.906,33.785],[133.955,33.812],[134.018,33.811],[134.06,33.679],[134.159,33.656],[134.155,33.609],[134.19,33.552],[134.296,33.53]],[[132.562,32.742],[132.571,32.717],[132.55,32.704],[132.54,32.734],[132.562,32.742]]]],[40,[130.6621,33.5242],[[[130.036,33.458],[130.055,33.495],[130.168,33.534],[130.093,33.573],[130.157,33.607],[130.16,33.63],[130.198,33.634],[130.208,33.665],[130.29,33.574],[130.391,33.605],[130.399,33.669],[130.349,33.641],[130.295,33.664],[130.294,33.689],[130.324,33.665],[130.386,33.677],[130.468,33.744],[130.45,33.802],[130.489,33.855],[130.633,33.882],[130.692,33.937],[130.828,33.94],[130.821,33.92],[130.861,33.926],[130.897,33.889],[131.007,33.966],[131.0,33.874],[130.962,33.816],[131.007,33.813],[131.01,33.746],[131.081,33.635],[131.201,33.613],[131.149,33.496],[130.981,33.496],[130.886,33.425],[130.837,33.34],[130.826,33.233],[130.856,33.143],[130.835,33.081],[130.685,33.14],[130.564,33.092],[130.508,33.049],[130.498,33.0],[130.429,32.981],[130.421,33.088],[130.349,33.142],[130.347,33.18],[130.381,33.236],[130.453,33.265],[130.484,33.315],[130.532,33.338],[130.527,33.414],[130.414,33.387],[130.259,33.468],[130.036,33.458]]]],[41,[130.1091,33.2736],[[[129.815,33.331],[129.852,33.28],[129.841,33.316],[129.869,33.397],[129.787,33.455],[129.818,33.484],[129.871,33.443],[129.837,33.513],[129.853,33.553],[129.942,33.532],[129.961,33.513],[129.941,33.48],[129.989,33.449],[130.259,33.468],[130.414,33.387],[130.519,33.421],[130.536,33.377],[130.532,33.338],[130.484,33.315],[130.453,33.265],[130.381,33.236],[130.349,33.142],[130.29,33.15],[130.241,33.188],[130.151,33.112],[130.128,33.121],[130.222,32.975],[130.204,32.944],[130.06,32.973],[129.925,33.069],[129.93,33.132],[129.815,33.186],[129.759,33.268],[129.815,33.331]]]],[42,[130.0655,32.9153],[[[130.204,32.944],[130.105,32.876],[130.154,32.842],[130.244,32.875],[130.339,32.857],[130.376,32.748],[130.342,32.667],[130.166,32.593],[130.17,32.619],[130.129,32.641],[130.128,32.684],[130.19,32.714],[130.208,32.752],[130.178,32.793],[130.094,32.795],[129.991,32.747],[129.959,32.765],[129.895,32.663],[129.841,32.639],[129.783,32.574],[129.74,32.568],[129.814,32.663],[129.797,32.692],[129.834,32.694],[129.859,32.725],[129.824,32.722],[129.771,32.814],[129.733,32.806],[129.638,32.927],[129.632,32.979],[129.682,33.094],[129.76,33.048],[129.742,32.991],[129.766,33.018],[129.823,32.98],[129.807,32.915],[129.787,32.948],[129.794,32.875],[129.845,32.838],[129.883,32.876],[130.003,32.845],[129.931,32.929],[129.946,33.016],[129.881,33.063],[129.824,33.043],[129.798,33.077],[129.746,33.066],[129.733,33.102],[129.749,33.098],[129.759,33.139],[129.729,33.122],[129.71,33.163],[129.704,33.112],[129.667,33.101],[129.662,33.127],[129.687,33.142],[129.653,33.19],[129.552,33.226],[129.565,33.272],[129.591,33.283],[129.571,33.321],[129.58,33.371],[129.644,33.362],[129.673,33.399],[129.677,33.362],[129.701,33.353],[129.807,33.348],[129.759,33.268],[129.815,33.186],[129.93,33.132],[129.925,33.069],[130.06,32.973],[130.204,32.944]],[[128.878,32.674],[128.899,32.643],[128.78,32.647],[128.795,32.61],[128.773,32.572],[128.736,32.603],[128.653,32.591],[128.6,32.614],[128.624,32.667],[128.639,32.635],[128.653,32.668],[128.642,32.761],[128.661,32.783],[128.7,32.744],[128.808,32.8],[128.811,32.766],[128.85,32.743],[128.842,32.704],[128.878,32.674]],[[129.098,32.988],[129.17,33.006],[129.183,32.985],[129.1,32.919],[129.097,32.857],[129.068,32.861],[129.065,32.818],[129.046,32.822],[129.048,32.91],[128.981,32.96],[129.054,32.979],[129.049,33.04],[129.084,33.023],[129.108,33.167],[129.124,33.109],[129.098,32.988]],[[129.556,33.411],[129.562,33.366],[129.493,33.245],[129.413,33.178],[129.343,33.18],[129.35,33.213],[129.385,33.183],[129.407,33.194],[129.378,33.215],[129.417,33.237],[129.406,33.275],[129.437,33.297],[129.443,33.348],[129.495,33.358],[129.508,33.382],[129.523,33.368],[129.539,33.379],[129.525,33.405],[129.556,33.411]],[[129.776,33.773],[129.8,33.751],[129.735,33.737],[129.721,33.698],[129.681,33.744],[129.657,33.743],[129.647,33.773],[129.687,33.759],[129.657,33.815],[129.678,33.815],[129.689,33.871],[129.767,33.845],[129.767,33.802],[129.797,33.786],[129.776,33.773]],[[129.313,34.28],[129.347,34.287],[129.318,34.258],[129.325,34.229],[129.297,34.219],[129.277,34.129],[129.22,34.089],[129.172,34.107],[129.207,34.329],[129.228,34.321],[129.224,34.293],[129.28,34.323],[129.313,34.28]],[[129.453,34.619],[129.478,34.597],[129.464,34.554],[129.362,34.405],[129.359,34.391],[129.393,34.411],[129.401,34.338],[129.344,34.3],[129.305,34.325],[129.345,34.327],[129.347,34.356],[129.305,34.343],[129.309,34.384],[129.286,34.344],[129.229,34.356],[129.272,34.376],[129.269,34.433],[129.311,34.461],[129.276,34.462],[129.326,34.535],[129.289,34.57],[129.323,34.648],[129.378,34.645],[129.423,34.695],[129.465,34.701],[129.488,34.636],[129.453,34.619]],[[128.9,32.818],[128.882,32.765],[128.84,32.778],[128.837,32.834],[128.874,32.799],[128.863,32.835],[128.9,32.818]],[[128.953,32.874],[128.945,32.804],[128.881,32.863],[128.929,32.85],[128.953,32.874]],[[129.028,32.9],[129.024,32.848],[128.968,32.874],[128.965,32.898],[128.996,32.891],[128.985,32.929],[129.028,32.9]],[[129.136,33.3],[129.15,33.269],[129.127,33.248],[129.075,33.26],[129.136,33.3]],[[129.556,33.494],[129.576,33.488],[129.503,33.474],[129.542,33.507],[129.556,33.494]]]],[43,[130.8264,32.6364],[[[130.345,32.162],[130.462,32.3],[130.47,32.347],[130.512,32.338],[130.51,32.378],[130.571,32.452],[130.55,32.492],[130.599,32.505],[130.565,32.546],[130.668,32.649],[130.448,32.621],[130.626,32.711],[130.594,32.738],[130.613,32.781],[130.593,32.816],[130.441,32.924],[130.429,32.981],[130.498,33.0],[130.508,33.049],[130.564,33.092],[130.685,33.14],[130.977,33.029],[131.01,33.08],[130.978,33.161],[131.059,33.181],[131.125,33.142],[131.209,33.03],[131.262,32.866],[131.324,32.822],[131.242,32.793],[131.113,32.631],[131.095,32.576],[131.047,32.564],[131.004,32.487],[131.013,32.422],[131.088,32.314],[131.05,32.246],[131.076,32.156],[131.006,32.166],[130.937,32.115],[130.712,32.091],[130.59,32.163],[130.424,32.113],[130.345,32.162]],[[130.153,32.204],[130.194,32.176],[130.149,32.111],[130.111,32.193],[130.121,32.213],[130.153,32.204]],[[130.41,32.512],[130.469,32.512],[130.435,32.493],[130.362,32.375],[130.354,32.424],[130.242,32.395],[130.213,32.437],[130.363,32.527],[130.41,32.512]],[[130.16,32.546],[130.199,32.48],[130.203,32.339],[130.075,32.221],[129.995,32.191],[130.009,32.252],[129.961,32.252],[130.064,32.307],[130.009,32.306],[129.98,32.333],[129.994,32.424],[130.03,32.482],[130.003,32.533],[130.043,32.519],[130.16,32.546]],[[130.244,32.302],[130.263,32.281],[130.211,32.255],[130.244,32.302]],[[130.447,32.597],[130.428,32.537],[130.399,32.593],[130.437,32.621],[130.447,32.597]]]],[44,[131.4286,33.1939],[[[131.201,33.613],[131.368,33.575],[131.418,33.582],[131.521,33.676],[131.667,33.667],[131.73,33.58],[131.737,33.485],[131.706,33.41],[131.64,33.417],[131.635,33.374],[131.596,33.349],[131.506,33.363],[131.51,33.273],[131.612,33.253],[131.711,33.27],[131.822,33.244],[131.903,33.266],[131.81,33.128],[131.911,33.125],[131.869,33.094],[131.881,33.075],[131.929,33.068],[131.942,33.093],[131.976,33.06],[131.996,33.092],[132.013,33.064],[131.93,33.047],[131.903,32.983],[131.959,32.945],[132.081,32.943],[131.982,32.889],[132.0,32.871],[131.956,32.828],[131.998,32.83],[131.997,32.811],[131.929,32.778],[131.882,32.783],[131.872,32.732],[131.839,32.734],[131.809,32.809],[131.747,32.823],[131.696,32.766],[131.527,32.743],[131.478,32.815],[131.357,32.805],[131.262,32.866],[131.209,33.03],[131.125,33.142],[131.059,33.181],[130.973,33.154],[131.01,33.08],[130.991,33.033],[130.835,33.081],[130.856,33.143],[130.826,33.233],[130.837,33.34],[130.886,33.425],[130.981,33.496],[131.149,33.496],[131.201,33.613]]]],[45,[131.2901,32.1835],[[[131.872,32.732],[131.856,32.686],[131.822,32.703],[131.682,32.535],[131.737,32.492],[131.695,32.468],[131.66,32.477],[131.689,32.422],[131.633,32.395],[131.562,32.218],[131.447,31.877],[131.456,31.822],[131.496,31.796],[131.455,31.621],[131.391,31.549],[131.364,31.42],[131.331,31.368],[131.325,31.388],[131.25,31.388],[131.213,31.455],[131.151,31.471],[131.187,31.525],[131.186,31.587],[131.047,31.637],[130.965,31.761],[130.889,31.79],[130.873,31.888],[130.803,31.935],[130.7,32.067],[130.712,32.091],[130.937,32.115],[131.006,32.166],[131.076,32.156],[131.05,32.246],[131.088,32.314],[131.013,32.422],[131.004,32.487],[131.035,32.553],[131.095,32.576],[131.113,32.631],[131.258,32.804],[131.324,32.822],[131.382,32.802],[131.478,32.815],[131.508,32.752],[131.54,32.743],[131.696,32.766],[131.727,32.814],[131.761,32.822],[131.809,32.809],[131.839,32.734],[131.872,32.732]]]],[46,[130.9419,31.5458],[[[129.783,31.8],[129.8,31.745],[129.729,31.644],[129.696,31.621],[129.659,31.642],[129.783,31.8]],[[131.151,31.471],[131.057,31.44],[131.014,31.363],[131.104,31.329],[131.074,31.282],[131.132,31.28],[131.06,31.225],[131.008,31.221],[130.941,31.121],[130.792,31.078],[130.658,31.003],[130.663,31.07],[130.743,31.121],[130.795,31.344],[130.747,31.435],[130.703,31.459],[130.696,31.546],[130.591,31.586],[130.638,31.623],[130.688,31.619],[130.722,31.597],[130.723,31.563],[130.749,31.56],[130.81,31.651],[130.776,31.71],[130.686,31.726],[130.613,31.682],[130.516,31.453],[130.573,31.315],[130.66,31.271],[130.64,31.186],[130.586,31.155],[130.537,31.162],[130.495,31.227],[130.451,31.249],[130.222,31.246],[130.179,31.328],[130.208,31.337],[130.119,31.409],[130.162,31.422],[130.228,31.381],[130.317,31.493],[130.338,31.608],[130.259,31.721],[130.184,31.759],[130.171,31.79],[130.19,31.835],[130.235,31.82],[130.197,31.858],[130.22,31.93],[130.174,31.999],[130.204,32.048],[130.18,32.093],[130.248,32.134],[130.299,32.106],[130.345,32.162],[130.424,32.113],[130.611,32.157],[130.712,32.091],[130.7,32.067],[130.784,31.955],[130.873,31.888],[130.889,31.79],[130.965,31.761],[131.047,31.637],[131.186,31.587],[131.187,31.525],[131.151,31.471]],[[129.715,29.655],[129.754,29.645],[129.721,29.606],[129.715,29.655]],[[129.894,29.875],[129.92,29.82],[129.863,29.825],[129.833,29.873],[129.894,29.875]],[[130.675,30.375],[130.647,30.291],[130.604,30.252],[130.486,30.226],[130.438,30.239],[130.376,30.394],[130.423,30.399],[130.499,30.468],[130.675,30.375]],[[131.052,30.84],[131.088,30.783],[131.058,30.611],[131.036,30.557],[130.983,30.519],[130.962,30.373],[130.87,30.344],[130.851,30.47],[130.87,30.464],[130.93,30.541],[130.951,30.595],[130.939,30.672],[131.052,30.84]],[[130.22,30.472],[130.262,30.435],[130.212,30.421],[130.142,30.489],[130.22,30.472]],[[129.592,29.45],[129.608,29.469],[129.612,29.443],[129.592,29.45]],[[129.528,29.902],[129.529,29.909],[129.535,29.91],[129.543,29.908],[129.55,29.904],[129.554,29.898],[129.552,29.894],[129.54,29.89],[129.533,29.893],[129.528,29.902]],[[129.944,29.965],[129.901,29.973],[129.909,29.999],[129.944,29.965]],[[129.428,30.846],[129.431,30.848],[129.434,30.845],[129.429,30.841],[129.428,30.846]],[[129.946,30.845],[129.96,30.829],[129.939,30.813],[129.904,30.834],[129.946,30.845]],[[129.933,31.868],[129.929,31.827],[129.89,31.811],[129.859,31.824],[129.85,31.857],[129.821,31.846],[129.845,31.881],[129.91,31.846],[129.933,31.868]]]],[47,[127.9664,26.5015],[[[123.815,24.392],[123.934,24.367],[123.873,24.258],[123.668,24.297],[123.684,24.323],[123.742,24.32],[123.77,24.418],[123.815,24.392]],[[123.003,24.474],[123.018,24.459],[122.998,24.44],[122.939,24.444],[122.956,24.473],[123.003,24.474]],[[124.329,24.584],[124.274,24.488],[124.242,24.364],[124.212,24.337],[124.14,24.342],[124.122,24.361],[124.143,24.385],[124.078,24.435],[124.129,24.469],[124.157,24.442],[124.212,24.447],[124.329,24.584]],[[125.387,24.782],[125.453,24.745],[125.259,24.733],[125.26,24.885],[125.358,24.783],[125.387,24.782]],[[131.255,25.875],[131.277,25.858],[131.252,25.819],[131.212,25.829],[131.255,25.875]],[[126.81,26.352],[126.789,26.303],[126.698,26.369],[126.77,26.388],[126.81,26.352]],[[128.338,26.797],[128.308,26.701],[128.243,26.633],[128.159,26.619],[128.138,26.554],[128.056,26.55],[127.947,26.451],[127.852,26.441],[127.839,26.425],[127.92,26.31],[127.828,26.316],[127.771,26.216],[127.775,26.185],[127.824,26.187],[127.797,26.14],[127.725,26.09],[127.652,26.084],[127.638,26.215],[127.678,26.231],[127.742,26.321],[127.723,26.43],[127.805,26.448],[127.831,26.488],[127.938,26.532],[127.96,26.564],[127.956,26.595],[127.886,26.62],[127.878,26.695],[127.987,26.693],[127.996,26.639],[128.057,26.645],[128.111,26.674],[128.111,26.703],[128.226,26.801],[128.255,26.886],[128.338,26.797]],[[128.701,27.455],[128.613,27.364],[128.56,27.351],[128.527,27.372],[128.538,27.418],[128.619,27.416],[128.701,27.455]],[[128.989,27.811],[129.025,27.786],[129.024,27.757],[128.976,27.696],[128.929,27.687],[128.891,27.742],[128.895,27.891],[128.947,27.914],[128.989,27.811]],[[129.297,28.12],[129.326,28.123],[129.35,28.086],[129.301,28.101],[129.279,28.077],[129.221,28.099],[129.181,28.19],[129.269,28.175],[129.252,28.144],[129.297,28.12]],[[130.03,28.373],[129.995,28.291],[129.914,28.297],[130.03,28.373]],[[129.708,28.462],[129.716,28.429],[129.619,28.401],[129.499,28.288],[129.447,28.291],[129.42,28.25],[129.468,28.216],[129.402,28.163],[129.352,28.161],[129.376,28.12],[129.287,28.178],[129.269,28.229],[129.242,28.214],[129.146,28.25],[129.271,28.255],[129.29,28.284],[129.228,28.305],[129.264,28.329],[129.451,28.392],[129.475,28.421],[129.516,28.393],[129.533,28.43],[129.626,28.483],[129.616,28.439],[129.644,28.44],[129.673,28.51],[129.708,28.462]],[[127.81,26.735],[127.811,26.707],[127.759,26.713],[127.755,26.729],[127.81,26.735]],[[127.995,27.092],[127.976,27.04],[127.926,27.01],[127.995,27.092]],[[131.29,25.951],[131.328,25.937],[131.31,25.923],[131.29,25.951]],[[127.222,26.599],[127.244,26.586],[127.215,26.577],[127.222,26.599]],[[128.454,27.048],[128.449,27.021],[128.396,27.041],[128.429,27.066],[128.454,27.048]],[[128.237,27.867],[128.239,27.861],[128.243,27.857],[128.242,27.845],[128.232,27.853],[128.23,27.869],[128.237,27.867]],[[125.203,24.846],[125.205,24.805],[125.14,24.816],[125.164,24.855],[125.203,24.846]],[[127.37,26.215],[127.354,26.154],[127.346,26.206],[127.37,26.215]],[[123.606,25.739],[123.605,25.739],[123.6,25.739],[123.603,25.745],[123.606,25.739]],[[123.594,25.753],[123.593,25.744],[123.589,25.752],[123.594,25.753]],[[123.56,25.757],[123.558,25.754],[123.556,25.758],[123.56,25.757]],[[123.545,25.762],[123.529,25.762],[123.511,25.758],[123.514,25.769],[123.531,25.773],[123.537,25.773],[123.545,25.762]],[[123.62,25.774],[123.62,25.774],[123.618,25.774],[123.62,25.774]],[[123.595,25.802],[123.595,25.797],[123.592,25.797],[123.595,25.802]],[[124.569,25.896],[124.568,25.894],[124.565,25.896],[124.567,25.898],[124.569,25.896]],[[123.673,25.929],[123.672,25.927],[123.672,25.93],[123.673,25.929]],[[123.676,25.918],[123.673,25.927],[123.679,25.931],[123.685,25.925],[123.686,25.923],[123.683,25.92],[123.676,25.918]]]]];
+
+  global.FlowCharts=Object.freeze({sankey:sankey,bar:bar,matrix:matrix,scatter:scatter,tiles:tiles,geographic:geographic,empty:empty,palette:COLORS.slice(),mapSource:Object.freeze({name:'Natural Earth 1:10m Admin 1 – Japan',license:'Public domain',source:'https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson',terms:'https://www.naturalearthdata.com/about/terms-of-use/',processed:'2026-12-08; simplified 0.015 degrees; 47 prefectures'})});
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>/* Public aggregate dashboard. No respondent records are loaded or reconstructed. */
+(function(){
+'use strict';
+const A=window.FlowPublicAggregate,L=window.FlowPublicLoader,C=window.FlowCharts;
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PREFS=['全国','北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+const REPEATS={1:'1回目',2:'2回目',3:'3回目',4:'4回目',5:'5回目',6:'6～9回目',7:'10～19回目',8:'20回目以上'};
+const COSTS=['宿泊費','飲食費','域内交通費','娯楽等サービス費','買物代','その他'];
+const VIEWS={overview:['OVERVIEW','市場の全体像','来訪者数・宿泊・消費から、分析の出発点をつかむ。'],flow:['TRAVEL FLOW','周遊フロー','前後の訪問地をクリックして、同じ経路を通った旅行者を絞り込む。'],map:['GEOGRAPHIC VIEW','周遊マップ','直前・直後の訪問県とのつながりを地図で見る。'],routes:['ROUTE RANKING','ルートランキング','前の県 → 対象県 → 次の県の組み合わせを比べる。'],spend:['SPENDING COMPARISON','消費比較・宿泊','国別・県別の消費単価と参考消費規模を同じ条件で比べる。'],matrix:['COUNTRY × PREFECTURE','国×県の比較','市場と地域の組み合わせから、注目する消費を探す。'],period:['PERIOD COMPARISON','期間比較','四半期の推移を比較し、季節や前年との違いを見る。'],data:['DATA & METHODS','データ・集計方法','収録期間、公開範囲、集計の定義、データ更新を確認する。']};
+const routeViews=new Set(['flow','map','routes']);
+const nf=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:0}),df=new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1});
+const finite=x=>typeof x==='number'&&Number.isFinite(x),num=x=>finite(x)?nf.format(x):'—',dec=x=>finite(x)?df.format(x):'—',pct=x=>finite(x)?(x*100).toFixed(1)+'%':'—',money=x=>finite(x)?num(x)+'円':'—';
+const short=x=>!finite(x)?'—':x>=1e8?dec(x/1e8)+'億':x>=1e4?dec(x/1e4)+'万':num(x);
+const valueOf=s=>s?(state.metric==='sample'?s.n:s.w):null,unit=()=>state.metric==='sample'?'件':'人・回',countText=s=>s?num(valueOf(s))+' '+unit():'—';
+const defaultState=()=>({pref:13,countries:[],periods:[],repeatCodes:[],view:'overview',metric:'weighted',spendMode:'country',category:'direct',spendMetric:'mean',limit:20,previous:[],next:[]});
+let state=defaultState(),dataset=null,countries={},toastTimer,renderTimer,tableExport=null,loading=false,lastError='',queryCache=new Map(),flowCache=new Map();
+function note(text,tone=''){return '<div class="note '+tone+'">'+text+'</div>';}
+function card(title,description,body,tools=''){return '<section class="panel chart-card"><div class="card-head"><div><h2>'+esc(title)+'</h2><p>'+description+'</p></div><div class="tools">'+tools+'</div></div>'+body+'</section>';}
+function kpi(label,value,suffix,sub,gold=false){return '<div class="kpi panel'+(gold?' gold':'')+'"><div class="label">'+esc(label)+'</div><div class="value">'+value+(suffix?'<small>'+esc(suffix)+'</small>':'')+'</div><div class="sub">'+sub+'</div></div>';}
+function table(headers,rows,cls=''){return '<div class="table-wrap '+cls+'"><table class="data-table"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function noData(message='この条件では公開できる集計値がありません。国籍・期間・訪日回数の条件を広げてください。'){return '<div class="panel empty"><strong>公開集計値がありません</strong><p>'+esc(message)+'</p></div>';}
+function select(id,items,value){return '<select id="'+id+'" data-setting="'+id+'">'+items.map(([v,n])=>'<option value="'+esc(v)+'"'+(String(value)===String(v)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';}
+function notify(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,6000);}
+function preferredPeriods(ids){const sorted=[...ids].sort(),years=[...new Set(sorted.map(x=>x.slice(0,4)))].sort().reverse(),year=years.find(y=>[1,2,3,4].every(q=>sorted.includes(y+'Q'+q)));return year?sorted.filter(x=>x.startsWith(year)):sorted;}
+function periodNames(){return new Map(dataset.manifest.periods.map(p=>[p.id,p.label]));}
+function publicCountries(){return Object.keys(countries).map(Number).filter(x=>x>0).sort((a,b)=>a-b);}
+function countryLabel(){return state.countries.length?state.countries.map(n=>countries[n]||'国籍不明').join('・'):'全市場';}
+function repeatLabel(){return state.repeatCodes.length?state.repeatCodes.map(x=>REPEATS[x]).join('・'):'全訪日回数';}
+function conditions(route=false){return PREFS[state.pref]+' / '+countryLabel()+' / '+state.periods.join('・')+' / '+(route?'全訪日回数':repeatLabel());}
+function cacheKey(f){return JSON.stringify([f.pref,f.countries,f.periods,f.repeatCodes]);}
+function query(patch={}){const f={pref:state.pref,countries:state.countries,periods:state.periods,repeatCodes:state.repeatCodes,...patch},key=cacheKey(f);if(!queryCache.has(key)){const result=A.selectCells(dataset.quarters,f);queryCache.set(key,{...result,summary:A.summarizeCell(result.combined)});}return queryCache.get(key);}
+function flows(){const f={pref:state.pref,countries:state.countries,periods:state.periods,previous:state.previous,next:state.next},key=JSON.stringify(f);if(!flowCache.has(key))flowCache.set(key,A.selectFlows(dataset.quarters,f));return flowCache.get(key);}
+function quality(n,e){if(!finite(n)||!n)return '<span class="muted">—</span>';return '<span class="quality '+(n>=30&&e>=30?'ok':'caution')+'">'+(n>=30&&e>=30?'標本30以上':'参考値')+'</span>';}
+function labelNode(id){return id==='entry'?'入国後の最初の訪問県':id==='exit'?'最後の訪問県の後に出国':+id===0?'訪問地不明':PREFS[+id]||'不明';}
+function routeLabel(r){return labelNode(r.previous)+' → '+PREFS[state.pref]+' → '+labelNode(r.next);}
+function missingNote(){return note('「—」は、公表を控えた値・条件に合う集計の不足などで計算できない項目です。ゼロ円・来訪者ゼロを意味しません。条件を合算しても、非公開の値は復元していません。');}
+function sampleText(q){const s=q.summary;return '実回答 '+num(s.n)+'件 / 実効標本 '+dec(s.nEff)+'件';}
+function picker(hostSelector,key,items,presets){
+ const host=$(hostSelector),selected=state[key],label=selected.length?(selected.length<=2?selected.map(id=>items.find(x=>String(x[0])===String(id))?.[1]||id).join('・'):selected.length+'項目を選択'):'すべて',signature=JSON.stringify(items);
+ if(host.dataset.signature===signature&&host.querySelector('.picker')){
+  host.querySelector('summary').textContent=label;
+  host.querySelectorAll('input[data-picker-key]').forEach(input=>{input.checked=selected.some(v=>String(v)===input.value);});return;
+ }
+ const old=host.querySelector('.picker'),saved=old?{open:old.open,top:old.querySelector('.picker-menu').scrollTop,search:old.querySelector('input[type=search]').value}:null;
+ host.innerHTML='<details class="picker"><summary>'+esc(label)+'</summary><div class="picker-menu"><input type="search" placeholder="名称で検索" aria-label="選択肢を検索"><div class="picker-presets">'+presets.map(([name,values])=>'<button data-preset="'+key+'" data-values="'+esc(values.join(','))+'">'+esc(name)+'</button>').join('')+'</div><div class="picker-options">'+items.map(([id,name])=>'<label data-label="'+esc(name)+'"><input type="checkbox" data-picker-key="'+key+'" value="'+esc(id)+'"'+(selected.some(v=>String(v)===String(id))?' checked':'')+'>'+esc(name)+'</label>').join('')+'</div></div></details>';host.dataset.signature=signature;
+ if(saved){const el=host.querySelector('.picker');el.open=saved.open;el.querySelector('input[type=search]').value=saved.search;el.querySelector('.picker-menu').scrollTop=saved.top;filterPicker(el,saved.search);}
+}
+function filterPicker(el,text){el.querySelectorAll('[data-label]').forEach(x=>x.hidden=!x.dataset.label.toLowerCase().includes(text.toLowerCase()));}
+function updateControls(){
+ if(!dataset)return;
+ if(!$('#pref-select').options.length)$('#pref-select').innerHTML=PREFS.slice(1).map((n,i)=>'<option value="'+(i+1)+'">'+esc(n)+'</option>').join('');$('#pref-select').value=state.pref;
+ picker('#country-picker','countries',publicCountries().map(n=>[n,countries[n]]),[['全市場',[]],['東アジア',[1,2,3,4]],['東南アジア',[5,6,7,8,9,10]],['欧米豪',[12,13,14,15,16,18,19,20]]]);
+ const periods=dataset.manifest.periods,years=[...new Set(periods.map(p=>p.year||+p.id.slice(0,4)))];
+ picker('#period-picker','periods',periods.map(p=>[p.id,p.label]),[['全期間',periods.map(p=>p.id)],...years.map(y=>[y+'年',periods.filter(p=>p.id.startsWith(y)).map(p=>p.id)])]);
+ picker('#repeat-picker','repeatCodes',Object.entries(REPEATS).map(([k,v])=>[+k,v]),[['すべて',[]],['初訪日',[1]],['リピーター',[2,3,4,5,6,7,8]]]);
+ $('#conditions').innerHTML='<span>全旅行目的・全手配方法</span><span>'+esc(repeatLabel())+'</span><span>対象県の最初の訪問を基準</span><span>第1～13訪問地を対象（入出国欄のみの県を除く）</span>';
+ $('#dataset-badge').textContent=periods.length+'四半期 · 公開集計';
+ const notices=[];
+ if(routeViews.has(state.view)&&state.repeatCodes.length)notices.push(note('周遊の公開データは全訪日回数をまとめた集計です。この画面の周遊には、上部で選択した訪日回数の条件を適用していません。','gold'));
+ const earlier=state.periods.some(q=>q<'2026Q1'),later=state.periods.some(q=>q>='2026Q1');
+ if(earlier&&state.countries.some(n=>n>=22&&n<=24))notices.push(note('北欧地域・中東地域・メキシコは2026年から独立した区分です。2025年以前の単独集計はできません。','gold'));
+ else if(earlier&&later&&(!state.countries.length||state.countries.includes(21)))notices.push(note('2026年から北欧地域・中東地域・メキシコが独立したため、「その他」の範囲が変わっています。年をまたぐ比較では対象区分にご留意ください。'));
+ if(lastError)notices.push(note(esc(lastError),'red'));
+ $('#global-note').innerHTML=notices.join('');
+}
+function schedule(){clearTimeout(renderTimer);renderTimer=setTimeout(render,20);}
+function render(){
+ if(!dataset)return;
+ try{
+ updateControls();tableExport=null;
+ $('#nav').innerHTML=Object.entries(VIEWS).map(([id,x])=>(id==='data'?'<div class="nav-divider"></div>':'')+'<button class="nav-item'+(state.view===id?' active':'')+'" data-view="'+id+'"'+(state.view===id?' aria-current="page"':'')+'><span>'+esc(x[1])+'</span></button>').join('');
+ const v=VIEWS[state.view];$('#view-header').innerHTML='<div><div class="eyebrow">'+v[0]+'</div><h1>'+v[1]+'</h1><p>'+v[2]+'</p><p class="print-only">'+esc(conditions(routeViews.has(state.view)))+'</p></div><div class="toolbar">'+(routeViews.has(state.view)?'<div class="segmented"><button data-metric="weighted" class="'+(state.metric==='weighted'?'active':'')+'">推計来訪者数</button><button data-metric="sample" class="'+(state.metric==='sample'?'active':'')+'">実回答数</button></div>':'')+'<button class="btn secondary small" data-action="export">表示表をCSV保存</button></div>';
+ ({overview:renderOverview,flow:renderFlow,map:renderMap,routes:renderRoutes,spend:renderSpend,matrix:renderMatrix,period:renderPeriod,data:renderData}[state.view])();
+ $('[data-action="export"]').disabled=!tableExport;
+ }catch(e){$('#view').innerHTML=noData('集計表示に失敗しました。'+e.message);console.error(e);}
+}
+function renderOverview(){
+ const q=query(),s=q.summary,base=query({pref:0}),share=s.visitorWeight!=null&&base.summary.visitorWeight>0?s.visitorWeight/base.summary.visitorWeight:null;
+ const countriesToShow=state.countries.length?state.countries:publicCountries();
+ const ranked=countriesToShow.map(n=>({nat:n,q:query({countries:[n]})})).sort((a,b)=>(b.q.summary.visitorWeight??-1)-(a.q.summary.visitorWeight??-1));
+ $('#view').innerHTML='<div class="kpi-grid">'+kpi('推計来訪者数',short(s.visitorWeight),'人・回',sampleText(q))+kpi('全国来訪者に対する訪問率',pct(share),'','同じ国籍・期間・訪日回数の全国人数が分母')+kpi('県内の直接支出単価',money(s.direct?.mean),'','第二相有効回答 '+num(s.direct?.n)+'件',true)+kpi('県内の平均泊数',dec(s.avgNights),'泊','宿泊率 '+pct(s.overnightRate))+'</div>'+
+ note('現在の対象は <strong>'+esc(PREFS[state.pref])+'</strong>。データはサイトから自動取得しています。消費は県内での直接支出6費目を基本とし、パッケージ配分は消費比較で切り替えられます。')+
+ '<div class="two-col equal">'+card('国籍・地域別の来訪規模','公表できる国籍区分の上位10市場。棒をクリックすると、その市場に絞り込みます。','<div id="country-bars" class="chart-area"></div>')+card('直接支出の費目別単価','各費目の有効な第二相回答を分母にした平均。欠測がある場合、費目の単純合計と直接支出合計は一致しません。','<div id="expense-bars" class="chart-area"></div>')+'</div>'+
+ card('分析の進め方','関心に合わせて、比較の切り口を選んでください。','<div class="public-card-grid"><article><h3>前後の行き先を知る</h3><p>周遊フローで前の訪問県を選び、その人たちの次の訪問県を確認します。</p><button class="btn secondary" data-view="flow">周遊フローへ</button></article><article><h3>消費の高い市場を探す</h3><p>国別・県別に宿泊費、買物代、直接支出合計を同じ条件で比較します。</p><button class="btn secondary" data-view="spend">消費比較へ</button></article><article><h3>季節の違いを調べる</h3><p>四半期ごとの人数と消費単価を見て、前年同じ四半期と比較します。</p><button class="btn secondary" data-view="period">期間比較へ</button></article></div>')+missingNote();
+ C.bar('#country-bars',{items:ranked.filter(x=>finite(x.q.summary.visitorWeight)).slice(0,10).map(x=>({id:x.nat,label:countries[x.nat],value:x.q.summary.visitorWeight,sub:'実回答 '+num(x.q.summary.n)+'件'})),formatValue:x=>short(x)+' 人・回',onClick:id=>{state.countries=[+id];clearFlow();schedule();}});
+ C.bar('#expense-bars',{items:COSTS.map((label,i)=>({id:i,label,value:s.expenses?.[i]?.mean})).filter(x=>finite(x.value)),formatValue:money});
+ tableExport={title:'市場の全体像・国別',headers:['国籍・地域','推計来訪者数','実回答数','実効標本数','直接支出単価（円）','平均泊数'],rows:ranked.map(x=>{const z=x.q.summary;return[countries[x.nat],z.visitorWeight,z.n,z.nEff,z.direct?.mean,z.avgNights];})};
+}
+function flowContext(){const f=flows(),all=query({repeatCodes:[]}).summary;return {f,all,coverage:f.total?.w>0&&f.published?f.published.w/f.total.w:null};}
+function flowIntro(){
+ const {f,coverage}=flowContext();
+ return '<div class="kpi-grid compact-kpi">'+kpi('県来訪者の全体',f.total?short(valueOf(f.total)):'—',unit(),'全訪日回数・公開可能な親集計')+kpi('公開された経路の対象',f.published?short(valueOf(f.published)):'—',unit(),'小標本等を除いた前後3地点の集計')+kpi('選択中の経路',f.selected?short(valueOf(f.selected)):'—',unit(),'実回答 '+num(f.selected?.n)+'件',true)+kpi('経路の公開カバー率',pct(coverage),'','第一相ウェイトによる割合')+'</div>'+note('表示しているのは <strong>同じ回答者の「直前の県 → '+esc(PREFS[state.pref])+' → 直後の県」</strong> の共同集計です。少数の経路は集計ファイルから除いています。比率の分母は、公開された経路のうち現在選択している範囲です。','gold')+
+ '<div class="flow-selection">'+(state.previous.length?'<span class="chip">直前：'+state.previous.map(labelNode).map(esc).join('・')+'</span>':'<span>直前：すべて</span>')+(state.next.length?'<span class="chip">直後：'+state.next.map(labelNode).map(esc).join('・')+'</span>':'<span>直後：すべて</span>')+'<button class="text-btn" data-action="clear-flow">経路の選択を解除</button></div>';
+}
+function routeRows(){return flows().flows.slice().sort((a,b)=>(valueOf(b.visitor)||0)-(valueOf(a.visitor)||0));}
+function renderFlow(){
+ const f=flows(),paths=f.flows.map(r=>({nodes:[{id:String(r.previous),label:labelNode(r.previous)},{id:'target',label:PREFS[state.pref]},{id:String(r.next),label:labelNode(r.next)}],n:r.visitor.n,value:valueOf(r.visitor)}));
+ $('#view').innerHTML=flowIntro()+card('前後の訪問県','左・右の県をクリックすると、その経路を含む集計だけに絞り込みます。','<div id="flow-chart" class="chart-area"></div>')+card('次の訪問先の内訳','現在の経路選択に該当する、公表済み経路の中での割合です。','<div id="next-table"></div>')+note('前後1県までを表示します。最初・最後の訪問では入国／出国の境界を表示し、不明な訪問地を飛ばして県同士を接続することはありません。');
+ C.sankey('#flow-chart',{paths,stageLabels:['直前の訪問県','対象県（最初の訪問）','直後の訪問県'],selected:{0:state.previous.map(String),2:state.next.map(String)},formatValue:x=>num(x)+' '+unit(),denominator:valueOf(f.selected),denominatorLabel:'選択中の公開経路',footnote:'県をクリックして絞り込み。帯は同じ回答者の前後3地点の共同集計です。',onNodeClick:(stage,id)=>{if(stage!==0&&stage!==2)return;const key=stage===0?'previous':'next';state[key]=state[key].some(x=>String(x)===String(id))?[]:[id];schedule();}});
+ const by=new Map();for(const r of f.flows){const k=String(r.next);if(!by.has(k))by.set(k,{id:r.next,n:0,w:0,w2:0});const x=by.get(k);x.n+=r.visitor.n;x.w+=r.visitor.w;x.w2+=r.visitor.w2;}
+ const rows=[...by.values()].sort((a,b)=>(valueOf(b)||0)-(valueOf(a)||0)),den=valueOf(f.selected);
+ $('#next-table').innerHTML=table(['直後の訪問先',state.metric==='sample'?'実回答数':'推計来訪者数','選択中経路内の構成比','実回答数'],rows.map(r=>[esc(labelNode(r.id)),countText(r),pct(den>0?valueOf(r)/den:null),num(r.n)+'件']));
+ setRouteExport();
+}
+function renderMap(){
+ const f=flows(),links=new Map(),items=new Map();
+ for(const r of f.flows){for(const [a,b,side]of [[r.previous,state.pref,'previous'],[state.pref,r.next,'next']]){
+  if(!Number.isInteger(+a)||+a<1||+a>47||!Number.isInteger(+b)||+b<1||+b>47)continue;
+  const key=a+'>'+b;if(!links.has(key))links.set(key,{from:+a,to:+b,value:0,n:0,color:side==='previous'?'#287fa3':'#ba9143'});const l=links.get(key);l.value+=valueOf(r.visitor)||0;l.n+=r.visitor.n;
+  const other=side==='previous'?+a:+b;if(!items.has(other))items.set(other,{id:other,label:PREFS[other],value:0});items.get(other).value+=valueOf(r.visitor)||0;
+ }}
+ $('#view').innerHTML=flowIntro()+card('前後の県とのつながり','青は対象県への流入、金色は対象県からの流出です。','<div id="public-map" class="chart-area"></div>')+note('矢印は都道府県の代表点を結んだ模式図です。実際に通った道路・鉄道路線や、途中で通過した県は表しません。色の濃さは前後のつながりを合計した値で、来訪者の重複を除いた人数ではありません。');
+ C.geographic('#public-map',{items:[...items.values()],links:[...links.values()],selected:[state.pref],formatValue:x=>short(x)+' '+unit(),onLinkClick:(from,to)=>{if(+to===state.pref)state.previous=[String(from)];else state.next=[String(to)];state.view='flow';schedule();},footnote:'公開された前後3地点の集計に基づく模式図。経路の非公開分を含みません。'});setRouteExport();
+}
+function setRouteExport(){tableExport={title:'前後1県の周遊経路',route:true,headers:['直前の訪問先','対象県','直後の訪問先','推計来訪者数','実回答数','実効標本数'],rows:routeRows().map(r=>[labelNode(r.previous),PREFS[state.pref],labelNode(r.next),r.visitor.w,r.visitor.n,r.visitor.w2>0?r.visitor.w*r.visitor.w/r.visitor.w2:null])};}
+function renderRoutes(){
+ const rows=routeRows(),den=valueOf(flows().selected);
+ $('#view').innerHTML=flowIntro()+card('前後3地点のルートランキング','公表できる経路の上位50件。表のルートをクリックすると周遊フローで確認できます。',table(['順位','直前 → 対象県 → 直後',state.metric==='sample'?'実回答数':'推計来訪者数','選択中経路内の割合','実回答数'],rows.slice(0,50).map((r,i)=>['<span class="rank">'+(i+1)+'</span>','<button class="route-click" data-route-previous="'+esc(r.previous)+'" data-route-next="'+esc(r.next)+'">'+esc(routeLabel(r))+'</button>',countText(r.visitor),pct(den>0?valueOf(r.visitor)/den:null),num(r.visitor.n)+'件'])))+note('旅程全体の順位ではなく、対象県の前後1県を比較しています。1人の旅行に対象県への再訪がある場合は、最初の訪問を基準に1回だけ数えています。');setRouteExport();
+}
+function categoryLabel(){return state.category==='direct'?'直接支出合計':state.category==='package'?'パッケージ配分（独自推計）':state.category==='inclusive'?'配分込み合計（共通標本）':COSTS[+state.category];}
+function spendStat(summary){return ['direct','package','inclusive'].includes(state.category)?summary[state.category]:summary.expenses?.[+state.category];}
+function metricValue(summary){if(state.spendMetric==='visitors')return summary.visitorWeight;if(state.spendMetric==='nights')return summary.avgNights;const z=spendStat(summary);return state.spendMetric==='reference'?z?.referenceSize:z?.mean;}
+function metricLabel(){return state.spendMetric==='reference'?'参考消費規模':state.spendMetric==='visitors'?'推計来訪者数':state.spendMetric==='nights'?'平均泊数':'1人1回当たり消費単価';}
+function formatMetric(x){return state.spendMetric==='visitors'?short(x)+' 人・回':state.spendMetric==='nights'?dec(x)+' 泊':state.spendMetric==='reference'?(finite(x)?short(x)+'円':'—'):money(x);}
+function spendControls(mode=true){return '<div class="compare-tools">'+(mode?'<div><label for="spendMode">比較する軸</label>'+select('spendMode',[['country','国籍・地域を比較'],['prefecture','47都道府県を比較']],state.spendMode)+'</div>':'')+'<div><label for="category">消費の範囲</label>'+select('category',[['direct','直接支出合計'],...COSTS.map((n,i)=>[i,n]),['package','パッケージ配分（独自推計）'],['inclusive','配分込み合計（共通標本）']],state.category)+'</div><div><label for="spendMetric">比較する指標</label>'+select('spendMetric',[['mean','1人1回当たり消費単価'],['reference','参考消費規模'],['visitors','推計来訪者数'],['nights','平均泊数']],state.spendMetric)+'</div></div>';}
+function spendingNotes(){return note('人数・泊数は第一相ウェイト、消費単価は県別第二相ウェイトで集計します。参考消費規模は「当該セルの推計来訪者数 × 消費単価」です。県・国・期間のセルを足しても上位集計と一致するとは限りません。')+(state.category==='package'||state.category==='inclusive'?note('パッケージ料金の県内配分は独自推計です。配分込み合計は直接支出と配分の両方が分かる共通標本から算出します。未算定のパッケージ客を0円とせず、参考規模にもその人たちの金額を外挿しません。','gold'):'')+missingNote();}
+function spendingRows(){const ids=state.spendMode==='prefecture'?PREFS.slice(1).map((_,i)=>i+1):(state.countries.length?state.countries:publicCountries());return ids.map(id=>({id,label:state.spendMode==='prefecture'?PREFS[id]:countries[id],q:query(state.spendMode==='prefecture'?{pref:id}:{countries:[id]})})).sort((a,b)=>(metricValue(b.q.summary)??-1)-(metricValue(a.q.summary)??-1));}
+function renderSpend(){
+ const rows=spendingRows(),focus=query().summary,chosen=spendStat(focus);
+ $('#view').innerHTML=spendControls()+ '<div class="kpi-grid compact-kpi">'+kpi(PREFS[state.pref]+'・'+categoryLabel(),money(chosen?.mean),'','消費有効回答 '+num(chosen?.n)+'件',true)+kpi('参考消費規模',finite(chosen?.referenceSize)?short(chosen.referenceSize):'—','円','対象範囲は集計定義に記載')+kpi('平均泊数',dec(focus.avgNights),'泊','日帰りを含む来訪者の平均')+kpi('宿泊率',pct(focus.overnightRate),'','県内泊数が有効な来訪者が分母')+'</div>'+
+ card(categoryLabel()+'の比較',metricLabel()+'の上位20項目。県比較では各県の来訪者を個別に集計し、上部の対象県への来訪条件は掛け合わせません。','<div id="spend-chart" class="chart-area"></div>')+
+ card('比較表','同じ国籍・期間・訪日回数の条件で比較しています。',table(['国籍・地域／県',metricLabel(),'推計来訪者数','消費有効回答数','実効標本数','標本の目安'],rows.map(r=>{const s=r.q.summary,x=spendStat(s);return[esc(r.label),formatMetric(metricValue(s)),finite(s.visitorWeight)?short(s.visitorWeight)+' 人・回':'—',num(x?.n),dec(x?.nEff),quality(x?.n,x?.nEff)];})))+
+ spendingNotes()+card('対象県の費目別単価','直接支出の6費目を確認できます。',table(['費目','単価','有効回答数','実効標本数'],COSTS.map((n,i)=>{const s=focus.expenses?.[i];return[esc(n),money(s?.mean),num(s?.n),dec(s?.nEff)];})));
+ C.bar('#spend-chart',{items:rows.filter(r=>finite(metricValue(r.q.summary))).slice(0,20).map(r=>({id:r.id,label:r.label,value:metricValue(r.q.summary),sub:'有効回答 '+num(spendStat(r.q.summary)?.n)+'件',color:state.category==='package'?'#ba9143':undefined})),formatValue:formatMetric});
+ tableExport={title:categoryLabel()+'・'+(state.spendMode==='country'?'国別':'県別'),headers:['項目',metricLabel(),'推計来訪者数','消費有効回答数','消費実効標本数','消費単価（円）','参考消費規模（円）','平均泊数'],rows:rows.map(r=>{const s=r.q.summary,x=spendStat(s);return[r.label,metricValue(s),s.visitorWeight,x?.n,x?.nEff,x?.mean,x?.referenceSize,s.avgNights];})};
+}
+function renderMatrix(){
+ const ns=state.countries.length?state.countries:publicCountries(),rows=PREFS.slice(1).map((p,i)=>({pref:i+1,cells:ns.map(n=>query({pref:i+1,countries:[n]}).summary)})),vals=rows.flatMap(r=>r.cells.map(metricValue)).filter(finite),max=Math.max(0,...vals);
+ const html='<div class="table-wrap"><table class="data-table"><thead><tr><th>都道府県</th>'+ns.map(n=>'<th>'+esc(countries[n])+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(PREFS[r.pref])+'</td>'+r.cells.map((s,i)=>{const v=metricValue(s),p=finite(v)&&max>0?Math.sqrt(v/max):0;return '<td style="background:'+(finite(v)?'rgba(40,127,163,'+(p*.60).toFixed(3)+')':'#f4f7f8')+'"><button class="route-click no-wrap" data-cell-pref="'+r.pref+'" data-cell-country="'+ns[i]+'">'+esc(formatMetric(v))+'</button></td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';
+ $('#view').innerHTML=spendControls(false)+card(categoryLabel()+' × '+metricLabel(),'セルをクリックすると、その県・市場の消費比較へ移動します。横にスクロールできます。',html)+spendingNotes();
+ tableExport={title:'国×県・'+categoryLabel(),headers:['都道府県',...ns.map(n=>countries[n])],rows:rows.map(r=>[PREFS[r.pref],...r.cells.map(metricValue)])};
+}
+function renderPeriod(){
+ const ids=state.periods.slice().sort(),names=periodNames(),rows=ids.map(q=>({id:q,label:names.get(q)||q,summary:query({periods:[q]}).summary}));
+ $('#view').innerHTML=spendControls(false)+card(PREFS[state.pref]+'の四半期比較',esc(countryLabel())+' / '+esc(repeatLabel())+'。1年間そろっていない年と通年を、そのまま年間比較しないでください。','<div id="period-chart" class="chart-area"></div>')+
+ card('四半期ごとの集計','消費単価は、各四半期の有効回答をそれぞれ分母にした値です。',table(['期間',metricLabel(),'推計来訪者数','直接支出単価','平均泊数','消費有効回答数'],rows.map(r=>[esc(r.label),formatMetric(metricValue(r.summary)),short(r.summary.visitorWeight)+' 人・回',money(r.summary.direct?.mean),dec(r.summary.avgNights),num(spendStat(r.summary)?.n)]),'period-table'))+spendingNotes();
+ C.bar('#period-chart',{items:rows.filter(r=>finite(metricValue(r.summary))).map(r=>({id:r.id,label:r.label,value:metricValue(r.summary)})),formatValue:formatMetric});
+ tableExport={title:'期間比較・'+categoryLabel(),headers:['期間',metricLabel(),'推計来訪者数','直接支出単価（円）','平均泊数','消費有効回答数'],rows:rows.map(r=>[r.label,metricValue(r.summary),r.summary.visitorWeight,r.summary.direct?.mean,r.summary.avgNights,spendStat(r.summary)?.n])};
+}
+function renderData(){
+ const periods=dataset.manifest.periods,byYear=new Map();periods.forEach(p=>{const y=p.id.slice(0,4);byYear.set(y,(byYear.get(y)||[]).concat(p.id));});
+ const source=dataset.manifest.source||'観光庁「インバウンド消費動向調査」個票データ';
+ $('#view').innerHTML=card('公開データの読み込み状況','閲覧者による個票CSVの登録は不要です。', '<div class="dataset-status"><span class="badge">'+periods.length+'四半期</span><span class="badge">'+(dataset.mode==='hosted'?'同じサイトのdataフォルダから取得':'手動で選択した公開集計JSON')+'</span><span class="badge">公開基準：原則'+dataset.manifest.threshold+'件以上</span></div>'+table(['期間','対象年の収録','データ形式'],periods.map(p=>[esc(p.label),byYear.get(p.id.slice(0,4)).length===4?'4四半期あり':'一部期間のみ','事前集計JSON']))+'<div class="toolbar"><button class="btn secondary" data-action="reload">公開データを再読み込み</button><button class="btn secondary" data-action="choose-data">集計JSONを手動で選択</button></div>')+
+ card('公開版で使える分析','個票を配信しない固定した集計範囲で、主要な分析を提供します。',table(['分析・条件','公開版の範囲'],[['国籍・地域／期間','複数選択。公開可能な集計を加算し、平均を再計算します。'],['対象県','1県を選択。第1～13訪問地の県を対象とし、入出国欄のみにある県は除外。消費比較では全国47都道府県を比較できます。'],['訪日回数','調査票の8区分を複数選択。市場・消費・期間比較に適用。小標本のある区分のブロックは公開していません。'],['周遊フロー','最初の対象県訪問の前後1県。同一回答者の3地点共同集計。全訪日回数。'],['消費','県別第二相ウェイトを用いた費目別単価・直接支出合計・参考規模。中央値や個別支出分布は配信しません。'],['パッケージ','直接支出と分けた独自推計。共通標本による配分込み合計を提供。'],['詳細条件','旅行目的・手配方法・空海港・滞在日数・複数県の同時訪問・全行程はローカル分析版で扱います。']],'definition-table'))+
+ card('集計と公開のルール','小標本の値をデータファイル自体から取り除いています。','<p class="privacy-note">回答単位の情報、調査番号、個人の旅程、個人の金額は公開データに含めません。原則10件未満の集計、支出が少数回答に集中する集計などを非公開とし、親の合計との差で少数値が判明しにくくなるよう追加の抑制を行います。これは本アプリ独自の公表ルールであり、完全な匿名性や観光庁の公開承認を保証するものではありません。</p>'+note('公表を控えた値は「—」です。非公開セルを0とみなしたり、公開部分の平均を全体の平均として表示したりしません。周遊のみ、公開済み経路の範囲とカバー率を明示して表示します。','gold'))+
+ card('人数・消費の定義','推計値と実回答数は別の指標です。',table(['指標','定義'],[['推計来訪者数','県の訪問者の第一相ウェイト合計。県間の合計には同じ旅行が複数回入ります。'],['平均泊数・宿泊率','県別泊数が有効な来訪者の第一相加重平均・宿泊者割合。日帰りは0泊。'],['消費単価','費目別補正を適用した金額の県別第二相加重平均。0円の有効回答を分母に含めます。'],['直接支出合計','直接支出6費目すべてが有効な共通標本の加重平均。'],['参考消費規模','推計来訪者数×消費単価。公式の県別旅行消費額ではありません。'],['配分込み参考規模','配分が既知の第一相人数×対応する第二相の共通標本平均。未算定客には外挿しません。'],['実効標本数','ウェイト合計の二乗÷ウェイト二乗和。標本数30以上でも精度を保証しません。'],['ルート','訪問地の回答順。通過経路やGPSの移動軌跡は表していません。']],'definition-table'))+
+ card('データ更新と詳細分析','管理者は変換ツールで公開集計ファイルを追加・差し替えできます。','<div class="public-card-grid"><article><h3>公開データを更新</h3><p>既存の集計データと新しい四半期CSVを選び、新しいdataフォルダを作成します。</p><a class="btn secondary" href="./tools/index.html">データ変換ツール</a></article><article><h3>個票で詳細分析</h3><p>申請・利用条件に従って入手した個票を、ご自身のブラウザ内で分析できます。</p><a class="btn secondary" href="./local/index.html">ローカル分析版</a></article><article><h3>操作手順を確認</h3><p>初回公開、データ追加、差し替え、エラー時の確認方法をまとめています。</p><a class="btn secondary" href="./help.html">公開・更新手順</a></article></div>')+
+ card('出典・加工表示','公式集計値と本アプリによる集計を区別して利用してください。','<p class="small">出典：'+esc(typeof source==='string'?source:source.label)+'</p><p class="small">加工・集計：'+esc(dataset.manifest.processedBy||'本アプリの公開集計仕様による独自集計')+'</p><p class="small"><a href="https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html" target="_blank" rel="noopener noreferrer">観光庁 インバウンド消費動向調査</a> ／ <a href="https://www.mlit.go.jp/kankocho/news02_00016.html" target="_blank" rel="noopener noreferrer">個票提供と利用条件</a></p><p class="tiny muted">地図：Natural Earthのパブリックドメインデータを簡略化。'+esc(C.mapSource?.source||'')+'</p>');
+}
+function clearFlow(){state.previous=[];state.next=[];}
+function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function exportCSV(){
+ if(!tableExport)return;
+ const r=tableExport,cell=x=>{let s=x==null?'非公開・集計なし':String(x);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const multiPref=state.view==='matrix'||(state.view==='spend'&&state.spendMode==='prefecture'),scope=multiPref?'全国47都道府県（各県の来訪者を個別集計）':PREFS[state.pref];
+ const effectiveConditions=scope+' / '+countryLabel()+' / '+state.periods.join('・')+' / '+(r.route?'全訪日回数':repeatLabel());
+ const rows=[['表題',r.title],['出典','観光庁「インバウンド消費動向調査」個票データを本アプリで独自集計'],['集計条件',effectiveConditions],['対象県の範囲',scope],['比較軸',state.view==='matrix'?'国籍・地域×都道府県':state.view==='period'?'四半期':state.view==='spend'?(state.spendMode==='prefecture'?'都道府県':'国籍・地域'):r.route?'前後1県の共同集計':'国籍・地域']];
+ if(['spend','matrix','period'].includes(state.view))rows.push(['消費の範囲',categoryLabel()],['比較指標',metricLabel()]);
+ if(r.route)rows.push(['直前の選択',state.previous.length?state.previous.map(labelNode).join('・'):'すべて'],['直後の選択',state.next.length?state.next.map(labelNode).join('・'):'すべて']);
+ rows.push(['公開範囲',r.route?'公開された前後1県の共同集計のみ':'非公開の構成セルを含む指標は計算しない'],['留意事項','非公開値は0ではありません。推計人数と実回答数を区別してください。'],[],r.headers,...r.rows);
+ download('inbound_public_'+state.view+'.csv',new Blob(['\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+}
+function applySettings(saved){
+ const next=defaultState(),ids=new Set(dataset.manifest.periods.map(p=>p.id));
+ if(saved&&typeof saved==='object'){
+  if(Number.isInteger(+saved.pref)&&+saved.pref>=1&&+saved.pref<=47)next.pref=+saved.pref;
+  next.countries=Array.isArray(saved.countries)?[...new Set(saved.countries.map(Number).filter(n=>countries[n]&&n>0))]:[];
+  next.periods=Array.isArray(saved.periods)?[...new Set(saved.periods.filter(x=>ids.has(x)))]:[];
+  next.repeatCodes=Array.isArray(saved.repeatCodes)?[...new Set(saved.repeatCodes.map(Number).filter(n=>REPEATS[n]))]:[];
+ }
+ if(!next.periods.length)next.periods=preferredPeriods(ids);state=next;
+}
+function setDataset(d){dataset=d;countries=Object.assign({},...d.quarters.map(q=>q.countryNames));delete countries[0];queryCache.clear();flowCache.clear();let saved;try{saved=JSON.parse(localStorage.getItem('inbound-public-settings-v1.3')||'null');}catch(e){}applySettings(saved);lastError='';$('#loading').hidden=true;$('#app').hidden=false;render();}
+async function boot(){if(loading)return;loading=true;$('#loading-actions').hidden=true;if(!dataset)$('#loading').hidden=false;
+ try{const d=await L.load('./data/manifest.json',{onProgress:p=>{$('#loading-text').textContent=p.label;}});setDataset(d);}
+ catch(e){lastError=e.message;$('#loading-text').textContent=e.message;$('#loading-actions').hidden=false;if(dataset){$('#loading').hidden=true;notify('再読み込みに失敗しました。表示中のデータを維持しています。');render();}}
+ finally{loading=false;}
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button,a.brand');if(!b)return;
+ if(b.matches('a.brand')){event.preventDefault();state.view='overview';schedule();return;}
+ if(b.dataset.view){state.view=VIEWS[b.dataset.view]?b.dataset.view:'overview';schedule();return;}
+ if(b.dataset.metric){state.metric=b.dataset.metric;schedule();return;}
+ if(b.dataset.preset){const key=b.dataset.preset;state[key]=b.dataset.values?b.dataset.values.split(',').map(x=>key==='periods'?x:+x):[];if(key==='periods'&&!state.periods.length)state.periods=dataset.manifest.periods.map(p=>p.id);clearFlow();updateControls();schedule();return;}
+ if(b.hasAttribute('data-route-previous')){state.previous=[b.dataset.routePrevious];state.next=[b.dataset.routeNext];state.view='flow';schedule();return;}
+ if(b.dataset.cellPref){state.pref=+b.dataset.cellPref;state.countries=[+b.dataset.cellCountry];state.view='spend';state.spendMode='country';clearFlow();schedule();return;}
+ switch(b.dataset.action){
+  case 'advanced':$('#advanced').hidden=!$('#advanced').hidden;b.setAttribute('aria-expanded',String(!$('#advanced').hidden));break;
+  case 'reset':state=defaultState();state.periods=preferredPeriods(dataset.manifest.periods.map(p=>p.id));schedule();break;
+  case 'clear-flow':clearFlow();schedule();break;
+  case 'reload':boot();break;
+  case 'choose-data':$('#aggregate-files').click();break;
+  case 'export':exportCSV();break;
+  case 'print':window.print();break;
+  case 'save-settings':try{localStorage.setItem('inbound-public-settings-v1.3',JSON.stringify({pref:state.pref,countries:state.countries,periods:state.periods,repeatCodes:state.repeatCodes}));notify('このブラウザに分析条件を保存しました。次回も市場の全体像から開きます。');}catch(e){notify('このブラウザでは条件を保存できません。');}break;
+ }
+});
+document.addEventListener('change',event=>{
+ const el=event.target;
+ if(el.dataset.pickerKey){const key=el.dataset.pickerKey,v=key==='periods'?el.value:+el.value;state[key]=el.checked?[...new Set(state[key].concat(v))]:state[key].filter(x=>x!==v);if(key==='periods'&&!state.periods.length){state.periods=[v];el.checked=true;notify('少なくとも1つの期間を選択してください。');}clearFlow();updateControls();schedule();}
+ if(el.dataset.setting){const key=el.dataset.setting;if(['pref','limit'].includes(key))state[key]=+el.value;else state[key]=el.value;if(key==='pref')clearFlow();schedule();}
+});
+document.addEventListener('input',event=>{if(event.target.matches('.picker input[type=search]'))filterPicker(event.target.closest('.picker'),event.target.value);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')$$('.picker[open]').forEach(p=>p.open=false);});
+$('#aggregate-files').addEventListener('change',async event=>{
+ if(!event.target.files.length)return;
+ try{const d=await L.loadFiles(event.target.files);setDataset(d);notify('選択した公開集計データを読み込みました。');}catch(e){if(!dataset){$('#loading-text').textContent=e.message;$('#loading-actions').hidden=false;}notify(e.message);}finally{event.target.value='';}
+});
+window.InboundPublicApp={get state(){return state;},get dataset(){return dataset;},query,flows,render,boot,setDataset,applySettings,exportCSV,PREFS,REPEATS};
+boot();
+})();
+</script>
+</body>
+</html>
