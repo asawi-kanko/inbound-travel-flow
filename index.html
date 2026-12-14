@@ -44,7 +44,7 @@
   <a class="brand" href="#" aria-label="市場の全体像へ"><span class="brand-mark">IF<span>↗</span></span><span>INBOUND<br><strong>TRAVEL FLOW</strong></span></a>
   <p class="sidebar-caption">訪日外国人 周遊・消費分析</p>
   <nav id="nav" aria-label="分析メニュー"></nav>
-  <div class="sidebar-bottom"><span class="offline-dot"></span> ブラウザ内で分析<div>参照データを自動読込<br>v1.4.1 · 2026.12</div><button class="text-btn" data-action="help">使い方・集計方法 ↗</button></div>
+  <div class="sidebar-bottom"><span class="offline-dot"></span> ブラウザ内で分析<div>参照データを自動読込<br>v1.4.2 · 2026.12</div><button class="text-btn" data-action="help">使い方・集計方法 ↗</button></div>
  </aside>
  <div class="workspace">
   <header class="topbar"><div><div class="eyebrow">B1 REGIONAL SURVEY / MICRODATA ANALYTICS</div><div class="topbar-title">データから考える、次の誘客。</div></div><div class="topbar-tools"><span id="dataset-badge" class="badge"></span><button class="btn secondary" data-action="data">＋ データ追加</button><button class="btn secondary" data-action="save-condition">条件を保存</button></div></header>
@@ -1567,13 +1567,48 @@
   assert(response.ok,label+'を取得できません（HTTP '+response.status+'）。新しい四半期の有無は確認できていません。');
   try{return await response.json();}catch(e){throw Error(label+'の応答が正しいJSONではありません。');}
  }
+ async function githubDirectory(repoURL,repository,dataPath,branch,fetcher,options){
+  dataPath=cleanPath(dataPath);
+  const listURL=new URL(repoURL+'/contents/'+dataPath.split('/').map(encodeURIComponent).join('/'));
+  if(branch)listURL.searchParams.set('ref',branch);
+  const entries=await apiJSON(listURL.href,fetcher,options,'data/ のファイル一覧');
+  if(entries===null)return null;
+  assert(Array.isArray(entries),'data/ の参照先がディレクトリではありません。');
+  assert(entries.length<1000,'data/ の一覧がGitHub APIの上限に達しました。全件を確認できないため読み込みを中止しました。');
+  const usable=entries.filter(e=>e&&e.type==='file'&&!e.target&&!e.submodule_git_url&&QUARTER_FILE.test(e.name||''));
+  if(!usable.length)return null;
+  for(const e of usable){
+   assert(e.path===dataPath+'/'+e.name,'ファイル一覧にdata/ 以外の参照先があります。');
+   assert(/^[0-9a-f]{40}$/i.test(e.sha||''),'ファイル一覧に照合用の情報がありません。');
+   assert(Number.isSafeInteger(e.size)&&e.size>0&&e.size<=MAX_FILE,e.name+'のファイルサイズが想定を超えています。');
+  }
+  return {kind:'github',repository,branch:branch||null,branchSource:branch?'explicit':'repository-default',dataPath,files:quarterFiles(usable.map(e=>({name:e.name,gitSha:e.sha.toLowerCase(),size:e.size})))};
+ }
+ function relativeGithubDataPath(folder,repository){
+  const [owner,name]=repository.split('/');
+  if(folder.hostname.toLowerCase()===owner.toLowerCase()+'.github.io'){
+   const prefix=name.toLowerCase()===owner.toLowerCase()+'.github.io'?'/':'/'+encodeURIComponent(name)+'/';
+   if(!folder.pathname.startsWith(prefix))return null;
+   return cleanPath(decodeURIComponent(folder.pathname.slice(prefix.length)));
+  }
+  // For an explicit repository on a custom domain, start from the site's root.
+  // An explicit data-path setting continues to override this inference.
+  return cleanPath(decodeURIComponent(folder.pathname));
+ }
  async function discoverGithub(folder,fetcher,options,candidates){
   for(const repository of candidates){
    const repoURL=API+'/repos/'+repository.split('/').map(encodeURIComponent).join('/');
    let branch=options.githubRef||'',dataPath=options.githubDataPath||'';
-   if(!branch||!dataPath){
-    const pages=await apiJSON(repoURL+'/pages',fetcher,options,'GitHub Pagesの公開設定');if(!pages)continue;
-    assert(pages.build_type!=='workflow'||(branch&&dataPath),'カスタムGitHub Actionsで公開している場合は、index.html の inbound-github-ref と inbound-github-data-path に公開元のブランチとdataディレクトリを一度設定してください。');
+   if(branch&&dataPath){
+    const configured=await githubDirectory(repoURL,repository,dataPath,branch,fetcher,options);
+    assert(configured,'指定したブランチとdataディレクトリに四半期ファイルがありません。inbound-github-ref と inbound-github-data-path を確認してください。');
+    return {...configured,discoveryMethod:'configured'};
+   }
+   // /pages can return 404 to an anonymous caller even when the public site
+   // and the Contents API both work. It is optional metadata, not a gate.
+   const pages=await apiJSON(repoURL+'/pages',fetcher,options,'GitHub Pagesの公開設定');
+   if(pages){
+    assert(pages.build_type!=='workflow','カスタムGitHub Actionsで公開している場合は、index.html の inbound-github-ref と inbound-github-data-path に公開元のブランチとdataディレクトリを一度設定してください。');
     branch=branch||pages.source?.branch;
     assert(typeof branch==='string'&&branch.length>0,'GitHub Pagesの公開ブランチを確認できません。');
     if(!dataPath){
@@ -1584,22 +1619,22 @@
      assert(pages.source?.path==='/'||pages.source?.path==='/docs','GitHub Pagesの公開ディレクトリを確認できません。');
      dataPath=cleanPath(pages.source.path+'/'+decodeURIComponent(folder.pathname.slice(sitePath.length)));
     }
+    const result=await githubDirectory(repoURL,repository,dataPath,branch,fetcher,options);
+    assert(result,'公開元の '+dataPath+' に四半期ファイルが見つかりません。GitHub Pagesのデプロイとdataディレクトリの配置を確認してください。');
+    return {...result,discoveryMethod:'pages-metadata'};
    }
-   dataPath=cleanPath(dataPath);
-   const listURL=new URL(repoURL+'/contents/'+dataPath.split('/').map(encodeURIComponent).join('/'));listURL.searchParams.set('ref',branch);
-   const entries=await apiJSON(listURL.href,fetcher,options,'data/ のファイル一覧');
-   assert(entries!==null,'公開元の '+dataPath+' を取得できません。GitHub Pagesのデプロイとdataディレクトリの配置を確認してください。');
-   assert(Array.isArray(entries),'data/ の参照先がディレクトリではありません。');
-   assert(entries.length<1000,'data/ の一覧がGitHub APIの上限に達しました。全件を確認できないため読み込みを中止しました。');
-   const usable=entries.filter(e=>e&&e.type==='file'&&!e.target&&!e.submodule_git_url&&QUARTER_FILE.test(e.name||''));
-   for(const e of usable){
-    assert(e.path===dataPath+'/'+e.name,'ファイル一覧にdata/ 以外の参照先があります。');
-    assert(/^[0-9a-f]{40}$/i.test(e.sha||''),'ファイル一覧に照合用の情報がありません。');
-    assert(Number.isSafeInteger(e.size)&&e.size>0&&e.size<=MAX_FILE,e.name+'のファイルサイズが想定を超えています。');
+   const relative=options.githubDataPath||relativeGithubDataPath(folder,repository);
+   if(!relative)continue;
+   const paths=options.githubDataPath?[cleanPath(relative)]:[cleanPath(relative),cleanPath('docs/'+relative)];
+   // Omitting ref means the actual repository default branch, not an assumed
+   // name such as main. gh-pages is checked only if default directories 404.
+   const refs=options.githubRef?[options.githubRef]:['','gh-pages'];
+   for(const ref of refs)for(const candidatePath of paths){
+    const result=await githubDirectory(repoURL,repository,candidatePath,ref,fetcher,options);
+    if(result)return {...result,discoveryMethod:'contents-fallback'};
    }
-   return {kind:'github',repository,branch,dataPath,files:quarterFiles(usable.map(e=>({name:e.name,gitSha:e.sha.toLowerCase(),size:e.size})))};
   }
-  throw Error('GitHub Pagesの公開リポジトリを確認できません。公開設定を確認するか、index.html の inbound-github-repository に owner/repository を一度設定してください。');
+  throw Error('data/ の四半期ファイル一覧を取得できません。リポジトリのURLと配置を確認してください。通常と異なる公開構成では、index.html の inbound-github-repository・inbound-github-ref・inbound-github-data-path を設定できます。');
  }
  function directoryNames(html,folder){
   // No fetched HTML is inserted into the document or executed.
@@ -1970,7 +2005,7 @@ function csvCell(v){let s=v==null?'':typeof v==='number'?(Number.isFinite(v)?Str
 function usesFlowSelection(){return !['market','compare'].includes(state.view)&&!(state.view==='spend'&&state.spendMode!=='detail');}
 function exportCSV(){
  if(!tableExport){notify('この画面には保存する集計表がありません。');return;}
- const lines=[['集計名',tableExport.name],['出典','観光庁「インバウンド消費動向調査」B1地域調査 個票の独自集計'],['作成アプリ','INBOUND TRAVEL FLOW v1.4.1'],['この表の適用条件',tableExport.conditionText||conditionText()],['共通設定JSON_比較画面では適用条件を優先',JSON.stringify({...state.f,airports:undefined})],['集計設定と適用条件JSON',JSON.stringify(tableExport.metadata||{})],['周遊選択',usesFlowSelection()?JSON.stringify(state.f.stageSelections):'この集計では適用しない'],['集計時刻',new Date().toISOString()],['定義','推計人数は第一相、回答支出単価は第二相・比推定補正。人・回は訪日旅行単位。直接支出とパッケージ県内配分推計を区別。配分込みは両方が有効な共通標本による参考値。国際運賃・県間交通費は除外。'],[],tableExport.headers,...tableExport.rows];
+ const lines=[['集計名',tableExport.name],['出典','観光庁「インバウンド消費動向調査」B1地域調査 個票の独自集計'],['作成アプリ','INBOUND TRAVEL FLOW v1.4.2'],['この表の適用条件',tableExport.conditionText||conditionText()],['共通設定JSON_比較画面では適用条件を優先',JSON.stringify({...state.f,airports:undefined})],['集計設定と適用条件JSON',JSON.stringify(tableExport.metadata||{})],['周遊選択',usesFlowSelection()?JSON.stringify(state.f.stageSelections):'この集計では適用しない'],['集計時刻',new Date().toISOString()],['定義','推計人数は第一相、回答支出単価は第二相・比推定補正。人・回は訪日旅行単位。直接支出とパッケージ県内配分推計を区別。配分込みは両方が有効な共通標本による参考値。国際運賃・県間交通費は除外。'],[],tableExport.headers,...tableExport.rows];
  saveBlob(new Blob(['\uFEFF'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'inbound_'+state.view+'_'+new Date().toISOString().slice(0,10)+'.csv');notify('出典・集計条件を付けたCSVを保存しました。');
 }
 async function exportPNG(){
@@ -2076,7 +2111,7 @@ document.addEventListener('click',ev=>{$$('.picker[open]').forEach(d=>{if(!d.con
 document.addEventListener('dragover',ev=>{const zone=ev.target.closest('#drop-zone');if(zone){ev.preventDefault();zone.classList.add('drag-over');}});document.addEventListener('dragleave',ev=>ev.target.closest('#drop-zone')?.classList.remove('drag-over'));document.addEventListener('drop',ev=>{const z=ev.target.closest('#drop-zone');if(z){ev.preventDefault();z.classList.remove('drag-over');importFiles([...ev.dataTransfer.files]);}});
 $('#csv-files').addEventListener('change',ev=>importFiles([...ev.target.files]));$('#condition-file').addEventListener('change',async ev=>{try{const file=ev.target.files[0];if(file){applyCondition(JSON.parse(await file.text()));notify('分析条件を読み込みました。');}}catch(e){notify(e.message);}ev.target.value='';});$('.brand').addEventListener('click',ev=>{ev.preventDefault();state.view='overview';render();});
 async function loadEmbedded(){if(hosted){if(location.protocol==='file:'){referenceInfo={mode:'file'};return {version:E.VERSION,periods:[],airports:{},records:[]};}const result=await window.InboundDataLoader.load('./data/manifest.json',{githubRepository:document.querySelector('meta[name="inbound-github-repository"]')?.content.trim()||'',githubRef:document.querySelector('meta[name="inbound-github-ref"]')?.content.trim()||'',githubDataPath:document.querySelector('meta[name="inbound-github-data-path"]')?.content.trim()||'',onProgress:p=>{const el=$('#reference-progress')||$('#loading-text');if(el)el.textContent=p.label;}});E.preparePackageModel?.(result.dataset);referenceInfo={mode:'reference',manifest:result.manifest,discovery:result.discovery};return result.dataset;}const txt=$('#initial-data').textContent.trim();if(!txt||txt.startsWith('/*'))return {version:E.VERSION,periods:[],airports:{},records:[]};if(typeof DecompressionStream==='undefined')throw Error('このアプリは最新版のChromeまたはEdgeで開いてください（gzip展開機能が必要です）。');const binary=atob(txt),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const d=JSON.parse(text);E.validateDataset(d);E.preparePackageModel?.(d);return d;}
-async function boot(){try{dataset=await loadEmbedded();ensurePeriods();$('#app').hidden=false;$('#loading').hidden=true;let restored=false;try{const saved=localStorage.getItem('inbound-flow-settings-v1.2');if(saved){applyCondition(JSON.parse(saved));restored=true;}}catch(_){}if(!restored){if(!dataset.records.length)state.view='data';updateControls();render();}window.InboundApp={get dataset(){return dataset;},get state(){return state;},get context(){return ctx;},render,setFilter,stageClick,importFiles,applyCondition,exportCSV,exportPNG,get dataSource(){return referenceInfo;},version:'1.4.1'};}catch(e){console.error(e);$('#loading-text').textContent='読み込みエラー：'+e.message;$('.loading-track').hidden=true;const box=document.createElement('div');box.className='toolbar';const retry=document.createElement('button');retry.className='btn';retry.textContent='再読み込み';retry.addEventListener('click',()=>location.reload());const guide=document.createElement('a');guide.className='btn secondary';guide.href='./help.html';guide.textContent='配置・更新手順';box.append(retry,guide);$('#loading').append(box);}}
+async function boot(){try{dataset=await loadEmbedded();ensurePeriods();$('#app').hidden=false;$('#loading').hidden=true;let restored=false;try{const saved=localStorage.getItem('inbound-flow-settings-v1.2');if(saved){applyCondition(JSON.parse(saved));restored=true;}}catch(_){}if(!restored){if(!dataset.records.length)state.view='data';updateControls();render();}window.InboundApp={get dataset(){return dataset;},get state(){return state;},get context(){return ctx;},render,setFilter,stageClick,importFiles,applyCondition,exportCSV,exportPNG,get dataSource(){return referenceInfo;},version:'1.4.2'};}catch(e){console.error(e);$('#loading-text').textContent='読み込みエラー：'+e.message;$('.loading-track').hidden=true;const box=document.createElement('div');box.className='toolbar';const retry=document.createElement('button');retry.className='btn';retry.textContent='再読み込み';retry.addEventListener('click',()=>location.reload());const guide=document.createElement('a');guide.className='btn secondary';guide.href='./help.html';guide.textContent='配置・更新手順';box.append(retry,guide);$('#loading').append(box);}}
 boot();
 })();
 </script>
