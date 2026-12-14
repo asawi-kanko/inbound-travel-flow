@@ -1,6 +1,6 @@
 {
-  "applicationVersion": "1.4.0",
-  "checkedOn": "2026-12-09",
+  "applicationVersion": "1.4.2",
+  "checkedOn": "2026-12-14",
   "status": "passed",
   "uiBaseVersion": "1.2.0",
   "repositoryLayout": [
@@ -13,67 +13,93 @@
   "individualRecordsIncluded": true,
   "originalCSVIncluded": false,
   "htmlEmbeddedRecords": 0,
-  "source": "観光庁「インバウンド消費動向調査」個票データ",
   "quarters": [
     {
       "id": "2024Q2",
       "rows": 26078,
       "bytes": 1638541,
-      "sha256": "8ad67c14063e7ef43d3268115ed16e39e4a4ba48969d905df596eec8f42b7002"
+      "sha256": "8ad67c14063e7ef43d3268115ed16e39e4a4ba48969d905df596eec8f42b7002",
+      "jsonSha256": "edc6b757afa199ca967adc0b34d3ec429d3b50d042646d64318579b1a160d6e5",
+      "manifestListed": true
     },
     {
       "id": "2024Q3",
       "rows": 25783,
       "bytes": 1700051,
-      "sha256": "a61b4ccbe8e63a684bbade162890b2aff15c14732235f8b9e3b93932d6d7d521"
+      "sha256": "a61b4ccbe8e63a684bbade162890b2aff15c14732235f8b9e3b93932d6d7d521",
+      "jsonSha256": "483dace973f93276b910cc61783daadd129621a470edd662ad9cb3dd72941368",
+      "manifestListed": true
     },
     {
       "id": "2024Q4",
       "rows": 25594,
       "bytes": 1802558,
-      "sha256": "73e083119ff20f6a0604b58c8c8acc68a7ad1f70f0bae5f4bdaeb36d88f82787"
+      "sha256": "73e083119ff20f6a0604b58c8c8acc68a7ad1f70f0bae5f4bdaeb36d88f82787",
+      "jsonSha256": "138c9264554ec04d86af305b9c8fac4dd4a20a66cada5d60a9c095ebc7ed1c21",
+      "manifestListed": true
     },
     {
       "id": "2025Q1",
       "rows": 25361,
       "bytes": 1533849,
-      "sha256": "93f3722627b2d916f25791a1a96361ab3e80d53bbb9a4f0fa483f0146736036f"
+      "sha256": "93f3722627b2d916f25791a1a96361ab3e80d53bbb9a4f0fa483f0146736036f",
+      "jsonSha256": "03652646a9b9c5fd66672dda713c4978aeaa6790dca250eec14fd9d4dbbfd2ed",
+      "manifestListed": true
     },
     {
       "id": "2025Q2",
       "rows": 25041,
       "bytes": 1575083,
-      "sha256": "ae01d25e144105d92f23c704fd4a3d822d85a1a2e5c53db28922843f3f9e12a1"
+      "sha256": "ae01d25e144105d92f23c704fd4a3d822d85a1a2e5c53db28922843f3f9e12a1",
+      "jsonSha256": "4efb0250378a6407026ebb80c77ce4c63843b9003715f3d3841dcbe68c33679b",
+      "manifestListed": true
     },
     {
       "id": "2025Q3",
       "rows": 25400,
       "bytes": 1649938,
-      "sha256": "8978cd8384e8d63f869953555b5d8dc22ce6c65d8333007119573b6df423df27"
+      "sha256": "8978cd8384e8d63f869953555b5d8dc22ce6c65d8333007119573b6df423df27",
+      "jsonSha256": "f9b06ac4897a84b13938c2f7851f39a280bc04595183459a1a6650b7d26ef79f",
+      "manifestListed": true
     },
     {
       "id": "2025Q4",
       "rows": 25514,
       "bytes": 1710518,
-      "sha256": "92e567c8bfa8958452723ff068ac0ecda30c7d95a6d02187280f78b776367443"
+      "sha256": "92e567c8bfa8958452723ff068ac0ecda30c7d95a6d02187280f78b776367443",
+      "jsonSha256": "6d847097325d9e251929387d964549c248e93f7f736d484a66fb469fa5f6b2ad",
+      "manifestListed": true
     },
     {
       "id": "2026Q1",
       "rows": 25812,
       "bytes": 1736961,
-      "sha256": "39589c96c0359c1cc50d81fc9fadcbb021ffd2876d89d99fdc8a5b556ddf4332"
+      "sha256": "39589c96c0359c1cc50d81fc9fadcbb021ffd2876d89d99fdc8a5b556ddf4332",
+      "jsonSha256": "c40f1e1dd5e1d14ca3d211d13134fc92a80c6ae73218e578da2f9fb02dc57a0e",
+      "manifestListed": true
+    },
+    {
+      "id": "2026Q2",
+      "rows": 25077,
+      "bytes": 1760791,
+      "sha256": "f0ca36b579c1ad17826e5c499cff7e496c8a80a40335a2e28ac6b1e307f150c1",
+      "jsonSha256": "0ae2410ef9e9597b88656e02385b9688b69da571134e2d469b0905c0392e3034",
+      "manifestListed": false
     }
   ],
-  "totalRecords": 204583,
-  "totalCompressedDataBytes": 13347499,
-  "normalizedRecordComparison": {
-    "quarters": 8,
-    "records": 204583,
-    "fieldsPerRecord": 16,
-    "exact": true,
-    "differentRecords": 0,
-    "orderPreserved": true,
-    "scope": "v1.2 normalized analytical records; not all source CSV columns"
+  "totalRecords": 229660,
+  "totalCompressedDataBytes": 15108290,
+  "sourceManifestQuarters": 8,
+  "sourceManifestRecords": 204583,
+  "automaticallyDiscoveredUnlistedQuarters": [
+    "2026Q2"
+  ],
+  "futureQuarterTest": {
+    "period": "2027Q1",
+    "records": 2,
+    "synthetic": true,
+    "includedInDeliverableData": false,
+    "htmlOrManifestChanged": false
   },
   "unchangedModules": [
     {
@@ -108,49 +134,123 @@
     }
   ],
   "unchangedControlAndRenderFunctions": 29,
-  "actualDataChecks": {
-    "passed": 53,
-    "failed": 0,
-    "packageModelExact": true,
-    "compositionCoefficients": 171,
-    "priceCoefficients": 376
-  },
   "testSuites": [
     {
-      "name": "ui_controls",
-      "passed": 11,
+      "name": "loader_autoload",
+      "passed": 23,
       "failed": 0
     },
     {
-      "name": "spend_ui",
-      "passed": 7,
+      "name": "hosted_autoload",
+      "passed": 9,
       "failed": 0
     },
     {
-      "name": "package_ui",
-      "passed": 6,
-      "failed": 0
-    },
-    {
-      "name": "integration",
-      "passed": 19,
-      "failed": 0
-    },
-    {
-      "name": "converter",
-      "passed": 13,
+      "name": "deployment_contract",
+      "passed": 8,
       "failed": 0
     },
     {
       "name": "hosted_ui",
       "passed": 12,
       "failed": 0
+    },
+    {
+      "name": "pages_fallback",
+      "passed": 9,
+      "failed": 0
     }
   ],
-  "runtime": "jsdom DOM with native Fetch, gzip and WebCrypto, plus Node analytical comparisons",
+  "passedTestCount": 61,
+  "failedTestCount": 0,
+  "defaultConditions": {
+    "view": "overview",
+    "targets": [
+      13
+    ],
+    "countries": [],
+    "periods": [
+      "2025Q1",
+      "2025Q2",
+      "2025Q3",
+      "2025Q4"
+    ]
+  },
+  "discovery": {
+    "normalGitHubPages": "Public repository contents; Pages metadata optional with default/root/docs/gh-pages fallback on 404",
+    "filenamePattern": "YYYYQn.json or YYYYQn.json.gz immediately inside data/",
+    "manifest": "Optional inventory-independent integrity metadata",
+    "metadataCache": "no-store",
+    "quarterCache": "no-cache with Git blob SHA URL key",
+    "onFailure": "Abort startup or retain prior dataset on reload; no incomplete manifest-only fallback"
+  },
+  "verification": "Actual nine-quarter files and regression fixtures; patched local HTML additionally validated with live public GitHub API and Pages data in jsdom.",
+  "livePublicSiteValidation": {
+    "siteURL": "https://asawi-kanko.github.io/inbound-travel-flow/",
+    "records": 229660,
+    "quarters": 9,
+    "discoveryMethod": "contents-fallback",
+    "requests": [
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/manifest.json",
+        "status": 200
+      },
+      {
+        "url": "https://api.github.com/repos/asawi-kanko/inbound-travel-flow/pages",
+        "status": 404
+      },
+      {
+        "url": "https://api.github.com/repos/asawi-kanko/inbound-travel-flow/contents/data",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2024Q2.json.gz?v=b181295dc26f663a4781b8a9aca810fc7f076358",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2024Q3.json.gz?v=e66aac72cf1d86d3dde20505ac6e8c8c4571386c",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2024Q4.json.gz?v=57ccd116736dc38029f03bbad19e613f5452b9f8",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q1.json.gz?v=faaf790986db6fe652e107996ec23487ef7a3e7d",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q2.json.gz?v=dea66de58517cc89b1295efff28b64ec721f7ac4",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q3.json.gz?v=897fa905f11e5af1b81b4187fe5e6a6f42d9efc0",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q4.json.gz?v=72284bc75641957b89ec4b828602d120c65a1ebc",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2026Q1.json.gz?v=7d0178a7339c43ba93136748a28ed2df9fca5bc1",
+        "status": 200
+      },
+      {
+        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2026Q2.json.gz?v=a82317e2b42dce0f3bc00d8d63e635ce9059b5f9",
+        "status": 200
+      }
+    ],
+    "defaultYear": 2025,
+    "remoteFilesModified": false
+  },
   "limitations": [
-    "Browser pixel rendering has not been tested.",
     "The user GitHub repository has not been changed or deployed.",
-    "Data transformation does not certify redistribution rights."
-  ]
+    "Browser pixel rendering is not tested.",
+    "Public API rate limits apply; private repositories require a different delivery mechanism.",
+    "Custom domains require a one-time repository setting; custom workflows and ambiguous publishing branches require explicit branch and data path."
+  ],
+  "artifacts": {
+    "indexSha256": "3dab89d6fad0dc789c7be8dcafc01d9ca75715d7ae11e2cf44b3df7b59cd3b78",
+    "indexBytes": 361473
+  }
 }

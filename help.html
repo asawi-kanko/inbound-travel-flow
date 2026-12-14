@@ -1,25 +1,59 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>配置・更新ガイド｜INBOUND TRAVEL FLOW</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",Meiryo,sans-serif;line-height:1.85;color:#193c50;background:#f4f7f8;margin:0;padding:30px 18px}main{max-width:980px;margin:auto;background:#fff;padding:36px;border:1px solid #dde7eb;border-radius:14px}h1{font-size:27px;line-height:1.5}h2{font-size:21px;border-left:4px solid #ba9143;padding-left:13px;margin-top:42px}h3{font-size:17px;margin-top:28px}a{color:#287fa3}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow:auto}th,td{border:1px solid #dde7eb;padding:10px 13px;text-align:left;vertical-align:top}th{background:#edf6fa}code{background:#f0f5f7;padding:2px 5px;border-radius:3px;font-size:.9em;word-break:break-all}pre{overflow:auto;background:#f0f5f7;padding:16px}pre code{word-break:normal}li{margin:7px 0}p{margin:14px 0}.back{display:inline-block;margin-bottom:20px;font-weight:650}strong{color:#193c50}@media(max-width:600px){main{padding:20px}h1{font-size:22px}}@media print{body{background:#fff;padding:0}main{border:0;padding:0}.back{display:none}h2{break-after:avoid}table{font-size:11px}}</style><main><a class="back" href="./index.html">← 分析画面へ戻る</a><h1 id="inbound-travel-flow-v14--配置更新ガイド">INBOUND TRAVEL FLOW
-v1.4 — 配置・更新ガイド</h1>
-<p>更新日：2026年12月9日</p>
-<p><strong>v1.2の画面・分析内容を復元し、v1.3のリポジトリ構成で動く版です。</strong>
-分析画面の見た目、9つのタブ、詳細条件、周遊から消費への連携を維持しています。変更の中心は、HTMLに個票を埋め込む方式から、<code>data/</code>
-の加工済み分析データを自動で読み込む方式への切り替えです。</p>
-<h2 id="1-今回のファイルでできること">1. 今回のファイルでできること</h2>
-<ul>
-<li>初めて開いたときは「市場の全体像」、東京都、全市場、収録データのうち直近の完全な暦年（今回のデータでは2025年）で表示します。自分で明示的に保存した分析条件がある場合は、その条件を復元します。</li>
-<li>周遊フロー、周遊マップ、ルートランキング、広域連携・誘客候補、消費比較・宿泊、空海港分析、市場・期間比較、データ・集計設定を利用できます。</li>
-<li>旅行目的、手配方法、訪日回数8区分の複数選択、宿泊有無、空海港、滞在日数などの詳細条件を維持しています。</li>
-<li>サンキーで前の訪問県を選ぶと、<strong>その同じ旅行者の次の訪問先</strong>に絞られます。前後両方の条件、最初／最後の訪問、複数県の地域分析も利用できます。</li>
-<li>消費分析は国別、県別、国×県、四半期別、選択中の旅行者の5画面です。直接支出とパッケージ料金の県内配分推計を区別するv1.2の計算・表示を維持しています。</li>
-<li>チェックボックス選択中のリスト位置・検索語・開閉状態・フォーカスを維持します。</li>
-<li>通常の利用者はCSVを登録する必要がありません。管理者が
-<code>data/</code> を更新すれば、全利用者がそのデータを参照します。</li>
-</ul>
-<p>「データ・集計設定」で元CSVや変換済みJSONを個別に追加する機能も残しています。この操作はそのブラウザ内の分析にだけ反映し、GitHubのファイルを書き換えません。</p>
-<h2 id="2-リポジトリの構成">2. リポジトリの構成</h2>
-<p>展開した <code>github_pages</code>
-フォルダの<strong>中身</strong>を、リポジトリの一番上に置きます。リポジトリの中にもう一段
-<code>github_pages</code> フォルダを作る配置ではありません。</p>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>配置・更新ガイド｜INBOUND TRAVEL FLOW</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",Meiryo,sans-serif;line-height:1.85;color:#193c50;background:#f4f7f8;margin:0;padding:30px 18px}main{max-width:980px;margin:auto;background:#fff;padding:36px;border:1px solid #dde7eb;border-radius:14px}h1{font-size:27px;line-height:1.5}h2{font-size:21px;border-left:4px solid #ba9143;padding-left:13px;margin-top:42px}h3{font-size:17px;margin-top:28px}a{color:#287fa3}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow:auto}th,td{border:1px solid #dde7eb;padding:10px 13px;text-align:left;vertical-align:top}th{background:#edf6fa}code{background:#f0f5f7;padding:2px 5px;border-radius:3px;font-size:.9em;word-break:break-all}pre{overflow:auto;background:#f0f5f7;padding:16px}pre code{word-break:normal}li{margin:7px 0}p{margin:14px 0}.back{display:inline-block;margin-bottom:20px;font-weight:650}strong{color:#193c50}@media(max-width:600px){main{padding:20px}h1{font-size:22px}}@media print{body{background:#fff;padding:0}main{border:0;padding:0}.back{display:none}h2{break-after:avoid}table{font-size:11px}}</style><main><a class="back" href="./index.html">← 分析画面へ戻る</a><h1 id="inbound-travel-flow-v142--配置更新ガイド">INBOUND TRAVEL FLOW
+v1.4.2 — 配置・更新ガイド</h1>
+<p>更新日：2026年12月14日</p>
+<p><strong><code>data/</code>
+に追加した四半期ファイルを、ページを開くたびに自動で検出して読み込む版です。</strong>
+v1.2の画面・分析内容、9つのタブ、初期条件、リポジトリの構成は維持しています。v1.4／v1.4.1からの更新は、ルートの
+<code>index.html</code>
+を差し替えれば完了します。今後、新しい四半期を追加する際は、その期の変換済みファイルだけを
+<code>data/</code> に登録できます。</p>
+<h3
+id="v141で発生した読み込みエラーの修正">v1.4.1で発生した読み込みエラーの修正</h3>
+<p>v1.4.1では、GitHub
+Pagesの公開設定APIが404を返すと、サイトと四半期ファイルが正常に公開されていても「公開リポジトリを確認できません」と表示していました。v1.4.2では、この設定取得を必須にせず、ファイル一覧APIを直接使用して読み込みを続けます。</p>
+<p>今回の <code>main</code>
+ブランチ・ルート配置では、<strong>修正版のHTMLを差し替えるだけで対応できます。リポジトリの公開設定の変更や、データの再変換は不要です。</strong>
+今回の構成では、HTML内のリポジトリ名などを編集する必要もありません。</p>
+<h2 id="1-現在のv14v141から更新する">1.
+現在のv1.4／v1.4.1から更新する</h2>
+<p>すでに <code>data/2026Q2.json.gz</code>
+をGitHubに登録している場合は、そのファイルを再変換・再登録する必要はありません。</p>
+<ol type="1">
+<li>配布した修正版の <code>index.html</code>
+を保存します。サイト用ZIPから取り出す場合は、展開した
+<code>github_pages</code> の直下にあります。</li>
+<li>GitHubで現在のリポジトリを開き、公開元のブランチと、現在の
+<code>index.html</code> がある階層を開きます。これまでの標準配置では
+<code>main</code> ブランチの一番上です。</li>
+<li><strong>Add file → Upload files</strong> を選び、修正版の
+<code>index.html</code>
+をアップロードします。<code>index (1).html</code>
+などに名前を変えず、既存と同じパスを上書きします。</li>
+<li><strong>Commit changes</strong>
+で保存します。ブランチ保護を利用している場合は、変更提案を作成し、確認後に公開元のブランチへマージします。</li>
+<li>GitHub
+Pagesのデプロイが完了したら、今までのサイトURLを開き直します。古い画面が残る場合は、ブラウザの強制再読み込みを行います。</li>
+<li>左下の版数が <code>v1.4.2</code> になり、「データ・集計設定」に
+<strong>9四半期・229,660回答</strong>
+が表示されることを確認します。これは、既存8四半期と添付の2026年4～6月データを配置した場合の値です。</li>
+</ol>
+<p>リポジトリの作り直しや、通常のGitHub
+Pagesの設定変更は不要です。既存の
+<code>data/</code>、<code>tools/</code>、<code>local/</code>
+はそのまま使えます。サイト用ZIPを一式更新する場合も、展開後の
+<code>github_pages</code>
+の<strong>中身</strong>を現在の公開元へ配置します。</p>
+<p>通常の <code>https://ユーザー名.github.io/リポジトリ名/</code>
+では、参照先を自動判別します。独自ドメイン、カスタムGitHub
+Actionsで公開している場合は、第5節の初回設定を確認してください。</p>
+<h3 id="画面と分析の初期条件">画面と分析の初期条件</h3>
+<p>明示的に保存した条件がない場合は、<strong>「市場の全体像」・東京都・全市場・直近の完全な暦年</strong>で開きます。今回の完全な暦年は2025年です。2026年4～6月が読み込まれていても、初期の分析対象は2025年のままです。2026年を分析するときは、上部の「調査期間」で対象の四半期を選択してください。</p>
+<p>周遊フローで選んだ同じ旅行者を消費分析へ引き継ぐ機能、国別・県別・国×県・四半期別の消費比較、パッケージ料金の県内配分推計、訪日回数8区分の複数選択、チェックリストのスクロール位置の維持は従来どおり利用できます。</p>
+<h2 id="2-リポジトリの構成と今回のデータ">2.
+リポジトリの構成と今回のデータ</h2>
+<p>ルートの
+<code>index.html</code>、<code>data/</code>、<code>tools/</code>、<code>local/</code>
+という構成は変更していません。HTML内に回答データは埋め込みません。</p>
 <table>
 <thead>
 <tr class="header">
@@ -30,21 +64,21 @@ v1.4 — 配置・更新ガイド</h1>
 <tbody>
 <tr class="odd">
 <td><code>index.html</code></td>
-<td>v1.2と同じ画面・分析。<code>data/manifest.json</code>
-を自動で取得</td>
+<td>v1.2と同じ画面・分析。<code>data/</code>
+の四半期ファイル一覧を確認して全期を自動読込</td>
 </tr>
 <tr class="even">
 <td><code>data/manifest.json</code></td>
-<td>収録四半期、ファイル名、回答件数、検証用ハッシュの一覧</td>
+<td>変換済みファイルの照合情報。新規期の追加時に一覧を手作業で更新する必要はない</td>
 </tr>
 <tr class="odd">
 <td><code>data/2024Q2.json.gz</code> ～
-<code>data/2026Q1.json.gz</code></td>
-<td>四半期ごとの加工済み分析データ。今回8ファイル</td>
+<code>data/2026Q2.json.gz</code></td>
+<td>四半期ごとの加工済み分析データ。今回9ファイル</td>
 </tr>
 <tr class="even">
 <td><code>tools/index.html</code></td>
-<td>ブラウザで使うデータ変換・更新ツール</td>
+<td>ブラウザで使うデータ変換・更新ツール。v1.4のツールを継続利用</td>
 </tr>
 <tr class="odd">
 <td><code>tools/cli/convert_cli.js</code></td>
@@ -72,7 +106,7 @@ v1.4 — 配置・更新ガイド</h1>
 </tr>
 <tr class="odd">
 <td><code>VALIDATION.json</code></td>
-<td>今回の検証結果の要約</td>
+<td>検証結果の要約</td>
 </tr>
 <tr class="even">
 <td><code>.nojekyll</code></td>
@@ -80,9 +114,6 @@ v1.4 — 配置・更新ガイド</h1>
 </tr>
 </tbody>
 </table>
-<p>ルートの
-<code>index.html</code>、<code>data/</code>、<code>tools/</code>、<code>local/</code>
-という構成はv1.3から変更していません。HTML内に回答データは埋め込みません。参照データには、分析に必要な回答単位の情報が含まれます。</p>
 <h3 id="同梱済みデータ">同梱済みデータ</h3>
 <table>
 <thead>
@@ -125,131 +156,186 @@ v1.4 — 配置・更新ガイド</h1>
 <td style="text-align: right;">25,812</td>
 </tr>
 <tr class="odd">
+<td>2026年4～6月</td>
+<td style="text-align: right;">25,077</td>
+</tr>
+<tr class="even">
 <td><strong>合計</strong></td>
-<td style="text-align: right;"><strong>204,583</strong></td>
+<td style="text-align: right;"><strong>229,660</strong></td>
 </tr>
 </tbody>
 </table>
-<p>再提供されたCSVから変換しています。2025年1～3月の同内容の重複ファイルは1つとして扱っています。元のCSVは同梱していません。四半期別圧縮ファイルは合計13,347,499バイトで、各ファイルは約1.5～1.8MBです。</p>
-<h2 id="3-既存のv13リポジトリを更新する">3.
-既存のv1.3リポジトリを更新する</h2>
-<p><strong>新しいリポジトリの作成や、GitHub
-Pagesの設定変更は不要です。</strong>
-同じリポジトリ、同じ公開先URLで差し替えられます。以下のアップロード手順は、登録する加工後データについて必要な公開条件を確認したうえで実施してください。条件の説明は第9節にあります。</p>
+<p>既存8四半期のファイルに、今回提供された <code>2026Q2.json.gz</code>
+を追加しています。従来の8四半期を記載した <code>manifest.json</code>
+を変更しない状態でも、新しい期が検出・読込される構成です。四半期別圧縮ファイルは合計15,108,290バイトで、各ファイルは約1.5～1.8MBです。元のCSVは同梱していません。</p>
+<h2 id="3-自動読み込みの仕組み">3. 自動読み込みの仕組み</h2>
+<p>公開リポジトリのGitHub
+Pagesでは、ページを開くたびに次の処理を行います。</p>
 <ol type="1">
-<li>配布した <code>inbound_travel_flow_v1_4_github_pages.zip</code>
-をダウンロードして展開します。</li>
-<li>展開後の <code>github_pages</code> フォルダを開きます。</li>
-<li>GitHubで現在のリポジトリを開きます。ファイル一覧の一番上の階層にいることを確認します。</li>
-<li><strong>Add file → Upload files</strong> を選びます。</li>
-<li><code>github_pages</code> の中にある
-<code>index.html</code>、<code>data</code>、<code>tools</code>、<code>local</code>、<code>help.html</code>、<code>README.md</code>、<code>DATA_METHODS.md</code>、<code>VALIDATION.json</code>
-などの中身をドラッグします。フォルダごとドラッグすると、その内部の構造を保って登録できます。</li>
-<li>アップロード画面で、<code>index.html</code> がルート、データが
-<code>data/2025Q1.json.gz</code>
-などになっていることを確認します。同じパスのファイルは更新されます。</li>
-<li>コミットメッセージに
-<code>Restore v1.2 analytics with v1.4 data loading</code>
-と入力します。個人用リポジトリで直接更新する場合は現在の
-<code>main</code>
-ブランチへコミットします。ブランチ保護がある場合は新しいブランチへの変更提案を作成し、差分を確認してからマージします。</li>
-<li>画面の <strong>Commit changes</strong> または <strong>Propose
-changes</strong> で保存します。</li>
-<li>Pagesのデプロイが完了したら、今までのサイトURLを開き直します。ブラウザに古いHTMLが残っている場合はページを強制再読み込みしてください。</li>
-<li>「データ・集計設定」で8四半期・204,583回答になっていることを確認します。左下には
-<code>v1.4</code> と表示されます。</li>
+<li>サイトURLからリポジトリを判別します。ブランチ・データパスを明示設定している場合は、その設定を使用します。</li>
+<li>公開設定を取得できる場合は、そのブランチと公開ディレクトリのファイル一覧を取得します。公開設定APIが404を返す場合は、Contents
+APIを直接使用し、既定ブランチの公開相対パス、<code>docs/</code>
+配下、必要に応じて <code>gh-pages</code>
+ブランチを確認します。通常のルート配置では <code>data/</code>、続いて
+<code>docs/data/</code> が候補です。</li>
+<li><code>YYYYQn.json.gz</code> または <code>YYYYQn.json</code>
+という名前のファイルを、サイト自身の <code>data/</code>
+から読み込みます。例は
+<code>2026Q2.json.gz</code>、<code>2026Q3.json.gz</code>、<code>2027Q1.json</code>
+です。</li>
+<li>ファイル内容、四半期、データ形式、回答件数を検証し、全対象ファイルの処理が成功してから分析画面へ反映します。</li>
 </ol>
-<h3 id="v13からの更新で必要な点">v1.3からの更新で必要な点</h3>
-<p>v1.3の <code>data/*.json.gz</code>
-は事前集計形式のため、v1.2にあった自由な条件の組み合わせを復元できません。<strong>初回のv1.4移行では、HTMLだけでなく
-<code>data/</code> の全ファイルと <code>manifest.json</code>
-を一緒に差し替えてください。</strong>
-今回のZIPには、元CSVから変換し直した8四半期分をすでに入れています。</p>
-<p>v1.3のデータとv1.4のデータを混在させないでください。アプリは形式・ファイル内容・回答件数を確認し、不一致があれば読み込みエラーにします。一部の四半期だけを黙って省いて表示することはありません。</p>
-<p>旧版の <code>tools/cli/public_aggregate.js</code>
-はv1.4では使用しません。不要になったこのファイルは整理時に削除できます。新しいCLIには
-<code>analysis_data.js</code> が必要です。</p>
-<h2 id="4-まだリポジトリを作っていない場合">4.
-まだリポジトリを作っていない場合</h2>
+<p>年・四半期のリストをHTMLに固定していないため、後から追加した過去期や将来の四半期も対象になります。対象は
+<strong><code>data/</code>
+直下の四半期ファイル</strong>です。<code>manifest.json</code>、その他の補助JSON、サブディレクトリ、変換前CSVは回答データとして取り込みません。変換ツールが付けた四半期のファイル名をそのまま使ってください。</p>
+<p><code>manifest.json</code>
+に記載された期は、そのJSON内容を照合します。一覧にない新しい期も、対応するデータ形式として検証して取り込みます。公開元のファイル情報との照合も行い、デプロイ途中の食い違いなどを検出します。ファイル一覧を取得できない場合や、対象期のファイルが壊れている場合に、一部の期を黙って省いて完了扱いにすることはありません。</p>
+<p><strong>同じ四半期の <code>.json</code> と <code>.json.gz</code>
+を両方置かないでください。</strong>
+同一期の重複を検出した場合は、二重計上を防ぐためにエラーを表示します。</p>
+<h3 id="githubへの通信">GitHubへの通信</h3>
+<p>GitHub
+APIで取得するのは、公開設定とファイル一覧です。分析データ本体はサイトの
+<code>data/</code>
+から取得し、ブラウザ内で分析します。入力した個票CSVや分析中の回答データをGitHub
+APIへ送信する処理はありません。アクセストークンの設定も不要です。</p>
+<p>通常のルート配置は1回の起動につきGitHub
+APIへ約2回アクセスします。公開元の候補を確認する場合は、その分だけ増えます。未認証APIの上限は、同じ送信元IPアドレスから原則1時間60リクエストです。制限や通信エラーでファイル一覧を確認できない場合は、その旨を表示します。古い一覧だけを使って「全期読込済み」と表示することはありません。</p>
+<p>仕様の根拠：<a
+href="https://docs.github.com/en/rest/pages/pages">GitHub Pages
+API</a>、<a
+href="https://docs.github.com/en/rest/repos/contents">ファイル一覧API</a>、<a
+href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">API利用上限</a>。</p>
+<h2 id="4-今後新しい四半期を追加する">4.
+今後、新しい四半期を追加する</h2>
+<p><strong>新しい期のCSVだけを変換し、作成した四半期ファイルだけを追加すれば更新できます。</strong>
+過去のCSVの選択、既存期の再変換、HTMLの編集、<code>manifest.json</code>
+への手書き追記は不要です。</p>
+<ol type="1">
+<li>サイトの「データ・集計設定」から
+<strong>データ変換・更新ツール</strong>
+を開きます。手元に保存したv1.4の変換ツールでも利用できます。</li>
+<li><strong>「既存の分析データを引き継ぐ」は選択せず</strong>、新たに追加する四半期のB1個票CSVを選びます。複数の新規期をまとめて選ぶこともできます。</li>
+<li><strong>分析データを作成 → 分析データZIPを保存</strong>
+を実行し、ZIPを展開します。</li>
+<li>展開した <code>data</code>
+の中から、新しい期のファイルを取り出します。例えば2026年7～9月なら
+<code>2026Q3.json.gz</code> です。</li>
+<li>GitHubで既存リポジトリの <strong><code>data</code>
+フォルダを開いてから、Add file → Upload files</strong>
+を選び、そのファイルを追加してコミットします。<code>data/data/</code>
+という二重の階層を作らないようにします。</li>
+<li>Pagesのデプロイ完了後、分析サイトを開き直します。「データ・集計設定」の期間一覧に新しい期が増えたことを確認します。開いたままの画面では
+<strong>参照データを再読み込み</strong> でも取得できます。</li>
+</ol>
+<p>追加時に、GitHub上の既存の四半期ファイルを削除する必要はありません。新規期だけを変換したZIPに入っている
+<code>manifest.json</code>
+も、この追加操作ではアップロード不要です。手元では、変換した四半期ファイルとZIPを保管してください。</p>
+<p>v1.4の変換ツールや、そこから出力される更新説明には「既存データを引き継ぎ、manifestと各期を同時更新する」という従来手順が残っています。<strong>v1.4.2の分析サイトに新しい期を追加する場合は、この節の手順を利用できます。</strong>
+変換形式は共通のため、ツールの入れ替えは不要です。</p>
+<h3
+id="同じ四半期の内容を修正差し替えする場合">同じ四半期の内容を修正・差し替えする場合</h3>
+<p>同じ名前の四半期ファイルを上書きします。対象期が既存の
+<code>manifest.json</code>
+に記載されている場合は、照合情報も新しい内容に合わせる必要があるため、<strong>その期を変換した結果の
+<code>manifest.json</code>
+も同じ変更で更新</strong>してください。ハッシュや回答件数を手書きで直す必要はありません。</p>
+<p>既存期をまとめて引き継ぐ従来の変換方法も利用できます。ただし、変換ツールの引き継ぎ対象は、選択した
+<code>manifest.json</code>
+に記載された期間です。今回のようにmanifest未登録の新規期があるフォルダを選ぶ場合、引き継ぎ一覧に全期間が入っているか確認してください。新規期の追加には、上記の単期変換・単期アップロードの方法が簡単です。</p>
+<p>今後、調査票の変数やコード体系が変わった場合は、対応する変換・分析エンジンの更新が必要になることがあります。現在と同じB1形式の四半期追加は、今回の自動読み込みに対応しています。</p>
+<h2 id="5-公開先に応じた初回設定">5. 公開先に応じた初回設定</h2>
+<h3 id="通常の公開github-pages">通常の公開GitHub Pages</h3>
+<p><code>https://ユーザー名.github.io/リポジトリ名/</code>、または
+<code>https://ユーザー名.github.io/</code>
+ではリポジトリを自動判別します。既定ブランチ（一般的には
+<code>main</code>）のルートに <code>index.html</code> と
+<code>data/</code>
+を置く構成は設定不要です。公開設定APIが404でも、ファイル一覧を直接取得します。<code>/docs</code>
+やアプリのサブディレクトリも候補に含み、<code>index.html</code> と
+<code>data/</code> の位置関係を維持して参照します。</p>
+<p>公開設定を取得できれば、別の公開ブランチもその設定から判別します。取得できず、既定ブランチと実際の公開ブランチに異なるデータを置いている場合は、次のように公開元を明示してください。例は
+<code>release</code> ブランチの <code>docs/data</code> です。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-ref&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;release&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-data-path&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;docs/data&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>この2項目を設定すると、公開設定APIを使わずに指定の場所を参照します。四半期追加のたびに変更する設定ではありません。公開元とサイト上のファイル内容が違う場合は、照合エラーとして表示します。</p>
+<h3 id="独自ドメイン">独自ドメイン</h3>
+<p>独自ドメインではURLだけからGitHubのリポジトリを判別できないため、<code>index.html</code>
+冒頭の次の設定を一度入力します。</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-repository&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;ユーザー名/リポジトリ名&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>設定後の四半期追加で、この値を変更する必要はありません。公開設定を取得できず、独自ドメインのURLとリポジトリ内の配置を判別できない場合は、公開ブランチとデータパスも上記の例に従って指定します。公開リポジトリを参照する仕組みのため、非公開リポジトリを匿名で読み出す設定としては使えません。</p>
+<h3 id="カスタムgithub-actionsで公開している場合">カスタムGitHub
+Actionsで公開している場合</h3>
+<p>公開用ファイルをActionsで組み立てる構成では、公開元のブランチと、リポジトリ内の実際のデータディレクトリも設定します。例えば、<code>main</code>
+ブランチの <code>site/data</code> に四半期ファイルがある場合です。</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode html"><code class="sourceCode html"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-repository&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;ユーザー名/リポジトリ名&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-ref&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;main&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-data-path&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;site/data&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
+<p><code>inbound-github-data-path</code>
+はサイトURLではなく、リポジトリ内のパスです。データファイルは、指定したブランチの当該パスと、実際のサイトの
+<code>data/</code>
+に同じ内容で配置します。既定ブランチのルートを公開する通常構成では、この追加設定は不要です。公開設定APIを取得できず別の公開ブランチを使う場合にも、この設定で参照先を明示できます。</p>
+<h3
+id="手元のhttpサーバーで確認する場合">手元のHTTPサーバーで確認する場合</h3>
+<p>Pythonが使用できる場合は、展開した <code>github_pages</code>
+フォルダで次を実行し、<code>http://localhost:8000/</code>
+を開きます。</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> http.server 8000</span></code></pre></div>
+<p>GitHub以外のサーバーでは、サーバーが公開する <code>data/</code>
+のディレクトリ一覧からファイル名を取得します。この方法はPython標準のHTTPサーバーなど、一覧を取得できる環境に対応します。</p>
+<h2 id="6-まだリポジトリを作っていない場合v13から移行する場合">6.
+まだリポジトリを作っていない場合・v1.3から移行する場合</h2>
+<h3 id="新規作成">新規作成</h3>
 <ol type="1">
 <li>GitHubにログインし、右上の <strong>＋ → New repository</strong>
 を選びます。</li>
 <li>Repository nameに、例として <code>inbound-travel-flow</code>
 と入力します。</li>
-<li>Descriptionは任意です。例：<code>インバウンド消費動向調査による周遊・消費分析</code>。</li>
-<li>公開範囲を選びます。公開条件を確認済みのファイルを一般公開する場合は
-<strong>Public</strong> を選びます。GitHub
-FreeでPagesを使用する場合は公開リポジトリが対象です。データを第三者へ公開しない用途では、Pages公開とは別に、その利用範囲に合った配信先が必要です。</li>
-<li><strong>Add a README file</strong>
-をオンにしてもかまいません。今回の <code>README.md</code>
-で置き換えられます。ライセンス設定は、アプリのコードと調査データの条件を一括で変更するものではありません。</li>
-<li><strong>Create repository</strong> を選びます。</li>
-<li>前節の手順で、展開した <code>github_pages</code>
-の中身をルートにアップロードします。</li>
-<li>リポジトリの <strong>Settings → Pages</strong> を開きます。</li>
-<li><strong>Build and deployment → Source</strong> を <strong>Deploy
-from a branch</strong> にします。</li>
-<li><strong>Branch</strong> を <code>main</code>、フォルダを
-<code>/(root)</code> にして <strong>Save</strong> を選びます。</li>
-<li>デプロイ完了後、Pages設定画面に表示される <strong>Visit
-site</strong> を開きます。</li>
+<li>対象ファイルの公開条件に沿って公開範囲を設定し、<strong>Create
+repository</strong>
+を選びます。今回の匿名APIによる自動一覧取得は公開リポジトリを対象としています。</li>
+<li>配布したサイト用ZIPを展開し、<code>github_pages</code>
+フォルダの<strong>中身</strong>をリポジトリの一番上へアップロードしてコミットします。リポジトリの中に、もう一段
+<code>github_pages</code> フォルダを作る配置ではありません。</li>
+<li><strong>Settings → Pages → Build and deployment</strong>
+を開きます。</li>
+<li><strong>Source: Deploy from a branch</strong>、<strong>Branch:
+main</strong>、<strong>フォルダ: /(root)</strong>
+にして保存します。</li>
+<li>デプロイ完了後、Pages設定画面の <strong>Visit site</strong>
+を開きます。</li>
 </ol>
-<p>サイトURLは通常
-<code>https://ユーザー名.github.io/inbound-travel-flow/</code>
-です。実際のURLはGitHubのPages設定画面で確認してください。今回のアプリは相対パスを使うため、別のリポジトリ名やカスタムドメインでも、ルートと各フォルダの位置関係が同じなら動作します。</p>
-<p>GitHub公式仕様では、ブラウザからアップロードできるファイルは1つ25MiBまで、同時に100ファイルまでです。今回の各ファイルはこの範囲内です。<a
-href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">ファイル追加の公式手順</a>・<a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages設定の公式手順</a></p>
-<h2 id="5-今後新しい四半期が追加されたとき">5.
-今後、新しい四半期が追加されたとき</h2>
-<p>管理者が変換する際に、過去の元CSVを毎回選び直す必要はありません。<strong>手元の既存
-<code>data</code>
-フォルダと、新たに入手したCSV</strong>を使用します。</p>
-<ol type="1">
-<li>サイトの「データ・集計設定」から
-<strong>データ変換・更新ツール</strong>
-を開きます。配布した単体の変換ツールHTMLをPCで開いても利用できます。</li>
-<li><strong>既存の分析データを引き継ぐ → dataフォルダを選択</strong>
-で、手元に保存してあるv1.4の <code>data</code>
-フォルダを選びます。フォルダ選択が使えない場合は、<code>manifest.json</code>
-と全四半期の <code>.json.gz</code> をまとめて選択します。</li>
-<li>既存の期間一覧が表示され、各ファイルの検証が終わるのを確認します。</li>
-<li>新しく追加・更新する四半期のB1個票CSVを選択します。複数期を同時に選べます。</li>
-<li>追加・置き換えの一覧を確認して変換を実行します。同じ四半期がすでに存在する場合は、その期を新しいCSVで置き換えます。</li>
-<li>作成されたZIPを保存して展開します。更新済みの <code>data</code>
-フォルダには、引き継いだ過去期と、新しい期の両方が入ります。</li>
-<li>GitHubのリポジトリのルートで <strong>Add file → Upload
-files</strong> を開き、更新済みの <code>data</code>
-フォルダをドラッグします。<code>manifest.json</code>
-と各期ファイルを同じコミットで反映させます。</li>
-<li>デプロイ完了後、分析ページを再読み込みし、「データ・集計設定」で期間・件数を確認します。</li>
-<li>手元の <code>data</code>
-フォルダも更新版に置き換えて保管します。次回の引き継ぎに使います。</li>
-</ol>
-<p><strong>新しいCSV同士に同じ四半期が2つある場合はエラーにします。</strong>
-どちらが更新版かを決め、1期1ファイルにしてから変換してください。既存データと新CSVの同じ四半期は、二重計上せず置き換えます。変更していない過去期の圧縮ファイルは、そのまま引き継ぎます。</p>
-<p>手元に既存の <code>data</code> がない場合は、GitHubの <strong>Code →
-Download ZIP</strong> で現在のリポジトリを保存・展開し、その中の
-<code>data</code>
-を使用できます。オンラインの更新元を自動で探す機能は設けていません。</p>
-<p>初回の作り直しでは「既存の分析データを引き継ぐ」を使わず、収録したい全期間のCSVを選択します。将来、調査票の変数やコード体系が変更された場合は、対応するエンジン更新が必要になることがあります。現在と同じB1形式の期追加・同一期更新には、アプリの編集は不要です。</p>
-<h2 id="6-コマンドラインで変換する場合">6.
+<p><a
+href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub公式のファイル追加手順</a>・<a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages設定手順</a>。</p>
+<h3 id="v13からの移行">v1.3からの移行</h3>
+<p>v1.3の <code>data/*.json.gz</code>
+は事前集計形式のため、v1.2の詳細な絞り込みに使用する回答単位の情報を復元できません。初回の移行では、今回のサイト用一式を配置し、<code>data/</code>
+も対応するv1.4形式のファイルへ置き換えます。v1.3の集計データを混在させないでください。</p>
+<p>すでにv1.4へ移行している場合は、第1節の <code>index.html</code>
+の差し替えだけで対応できます。既存データの再変換は不要です。</p>
+<h2 id="7-コマンドラインで変換する場合">7.
 コマンドラインで変換する場合</h2>
 <p>Node.js
-20.8以降を使用します。外部パッケージのインストールは不要です。以下はリポジトリのルートから実行する例です。元CSVは、リポジトリとは別の入力用フォルダで管理してください。</p>
-<p>初回：</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--input-dir</span> ../source_csv <span class="at">--output-dir</span> ./data <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
-<p>既存のデータに新しい期を追加、または同じ期を更新：</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--existing-data-dir</span> ./data <span class="at">--input-dir</span> ../new_csv <span class="at">--output-dir</span> ./data <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
-<p>出力先に以前のデータがあり、全期を今回のCSVだけで作り直す場合：</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--input-dir</span> ../all_source_csv <span class="at">--output-dir</span> ./data <span class="at">--replace-all</span> <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
+20.8以降を使用します。外部パッケージのインストールは不要です。元CSVは、リポジトリとは別の入力用フォルダで管理してください。</p>
+<p>新規期のCSVだけを、別の出力フォルダへ変換する例です。</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--input-dir</span> ../new_csv <span class="at">--output-dir</span> ../converted_new_quarters <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
+<p>作成された新規期の <code>.json.gz</code> だけを、サイトの既存
+<code>data/</code>
+に追加します。既存ファイルへの上書きを避けるため、新規期だけを変換する出力先は、既存のサイト用
+<code>data/</code> とは別にしてください。</p>
+<p>全期間が記載されたmanifestと既存データを引き継いで、新しい期の追加や同一期の修正をまとめて行う従来の方法も利用できます。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--existing-data-dir</span> ./data <span class="at">--input-dir</span> ../new_csv <span class="at">--output-dir</span> ./data <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
+<p>引き継ぐ期間は、元のmanifestに記載された期間です。manifest未登録で追加した期がある場合は、出力内容を確認し、必要な既存期を消さないようにしてください。通常の新規期追加では、この節の最初の単期変換を利用できます。</p>
 <p><code>--replace-all</code>
-は以前の出力を今回の選択で置き換える指定です。通常の期追加には使いません。入力フォルダ直下のCSVだけを処理します。CSVファイル名に調査年と四半期が分かる表記を残してください。</p>
-<p>変換は全ファイルの処理に成功してから出力先へ反映します。実行エラーになった場合は、エラーを解決してから再実行してください。元CSVは出力先へコピーしません。</p>
-<h2 id="7-起動更新の確認">7. 起動・更新の確認</h2>
+は、以前の出力を今回選択したCSVの期間だけで作り直す指定です。通常の新規期追加には不要です。変換は全ファイルの処理に成功してから出力先へ反映し、元CSVはコピーしません。</p>
+<h2 id="8-起動確認とよくある問題">8. 起動確認とよくある問題</h2>
 <table>
 <thead>
 <tr class="header">
@@ -259,68 +345,73 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="
 </thead>
 <tbody>
 <tr class="odd">
-<td>初期画面</td>
-<td>明示保存した条件がなければ、市場の全体像・東京・全市場</td>
+<td>版数</td>
+<td>v1.4.2</td>
 </tr>
 <tr class="even">
+<td>初期画面</td>
+<td>明示保存した条件がなければ、市場の全体像・東京・全市場・2025年</td>
+</tr>
+<tr class="odd">
 <td>今回の収録件数</td>
-<td>8四半期、204,583回答</td>
+<td>9四半期、229,660回答</td>
+</tr>
+<tr class="even">
+<td>追加した2026年4～6月</td>
+<td>データ・集計設定の期間一覧に表示され、調査期間で選択できる</td>
 </tr>
 <tr class="odd">
 <td>周遊フロー</td>
 <td>前の県を選択すると同じ旅行者に絞られ、次の県の内訳が変わる</td>
 </tr>
 <tr class="even">
-<td>詳細条件</td>
-<td>訪日回数の8区分を複数選択できる</td>
-</tr>
-<tr class="odd">
 <td>消費比較・宿泊</td>
 <td>国別・県別・国×県・四半期・選択中の旅行者を切り替えられる</td>
 </tr>
-<tr class="even">
-<td>パッケージ</td>
-<td>直接支出と配分推計を区別し、配分込みは共通標本で表示</td>
-</tr>
 <tr class="odd">
-<td>データ更新後</td>
-<td>データ・集計設定に新しい四半期が増える／置き換わる</td>
+<td>新しい四半期の追加後</td>
+<td>ページを開き直すと期間一覧に自動で追加される</td>
 </tr>
 </tbody>
 </table>
-<p>初回は約13.35MBの参照データを取得し、ブラウザ内で展開・集計します。回線やPCによって待ち時間が変わります。画面には処理中の四半期を表示します。読み込み後の条件変更はブラウザ内で処理します。</p>
-<h2 id="8-よくある問題">8. よくある問題</h2>
+<p>今回のデータは合計約15.11MBを取得し、ブラウザ内で展開・集計します。画面には処理中の四半期を表示します。読み込み後の条件変更はブラウザ内で処理します。</p>
+<h3 id="更新したのに期間が増えない">更新したのに期間が増えない</h3>
+<p>左下の版数が <code>v1.4.2</code> か、新しいファイルが公開元の
+<code>data/</code>
+直下に正しい名前で置かれているか、Pagesのデプロイが完了しているかを確認します。今回の新規期追加では、manifestへの追記は必要ありません。</p>
+<p>2026年4～6月が「データ・集計設定」に表示されていれば読み込み済みです。分析値が2025年のままの場合は、上部の「調査期間」を変更してください。保存した分析条件があれば、それが復元されます。</p>
+<h3
+id="v141で公開リポジトリを確認できませんと表示された">v1.4.1で「公開リポジトリを確認できません」と表示された</h3>
+<p>公開設定APIだけが404を返し、Contents
+APIと四半期データは正常な場合に発生していました。v1.4.2の
+<code>index.html</code>
+に差し替え、デプロイ完了後に強制再読み込みします。今回確認した
+<code>main</code>・ルート配置では、公開設定やデータを変更する必要はありません。</p>
+<h3
+id="githubのファイル一覧を取得できないhttp-403429">GitHubのファイル一覧を取得できない／HTTP
+403・429</h3>
+<p>APIの利用制限や通信状況、リポジトリの公開設定を確認します。利用制限の場合は時間をおいて再読み込みしてください。新しい期の有無を確認できない状態では、古いmanifestの期間だけで正常終了させません。</p>
+<h3
+id="四半期ファイルが見つからないhttp-404">四半期ファイルが見つからない／HTTP
+404</h3>
+<p>GitHubのコミット後、Pagesのデプロイが完了する前は、一覧と配信ファイルが一致しないことがあります。デプロイ完了後に再読み込みします。完了後もエラーが出る場合は、公開元とサイトの
+<code>data/</code> の位置関係を確認してください。</p>
+<p><code>manifest.json</code>
+自体が404の場合でも、ファイル一覧を取得できれば自動読み込みできます。既存manifestを削除する必要はありません。存在するmanifestの内容が壊れている場合は、照合情報のエラーとして表示します。</p>
+<h3
+id="同じ四半期が複数あると表示される">同じ四半期が複数あると表示される</h3>
+<p>例えば <code>2026Q2.json</code> と <code>2026Q2.json.gz</code>
+を両方置くと、同じ四半期の重複になります。正しい方を1ファイルだけ残します。ファイル名の年・四半期と、その内容の期間も一致させてください。</p>
+<h3 id="ファイルの照合が一致しない">ファイルの照合が一致しない</h3>
+<p>まずデプロイ完了を確認します。公開設定APIを取得できず、実際の公開ブランチが既定ブランチと異なる場合は、第5節のブランチ・データパスを明示します。同じ四半期の中身を修正している場合は、その変換結果のmanifestも合わせて更新します。新規期を追加するだけの場合は、既存の期やmanifestの数値・ハッシュを変更する必要はありません。</p>
+<h3 id="再読み込みに失敗した">再読み込みに失敗した</h3>
+<p>開いた画面から「参照データを再読み込み」を行って失敗した場合は、直前の分析データと条件を維持し、エラーを表示します。新規にページを開いた際に読み込みが失敗した場合は、不完全なデータで分析画面を開始せず、再読み込みと配置手順への案内を表示します。</p>
 <h3
 id="htmlをダブルクリックしても自動でデータが出ない">HTMLをダブルクリックしても自動でデータが出ない</h3>
 <p><code>file://</code>
-で開いたHTMLから、隣のフォルダをWebサイトのように自動取得することは想定していません。公開後はPagesのURLを開いてください。手元で見る場合は「データ・集計設定」で8期の
-<code>.json.gz</code> をまとめて選ぶか、<code>local/index.html</code>
-で元CSVや専用JSONを読み込みます。</p>
-<p>Pythonが使用できる場合は、展開した <code>github_pages</code>
-フォルダで <code>python -m http.server 8000</code>
-を実行し、<code>http://localhost:8000/</code>
-を開くと、公開前に同じ相対パスで自動読み込みを確認できます。</p>
-<h3
-id="manifestjsonが見つからないhttp-404">manifest.jsonが見つからない／HTTP
-404</h3>
-<p><code>index.html</code> の隣に <code>data</code> があり、その中に
-<code>manifest.json</code>
-があるか確認します。ZIPそのものをアップロードしただけでは、サイト用ファイルとして展開されません。<code>github_pages/github_pages/</code>
-のように余分な階層を作っていないかも確認してください。</p>
-<h3 id="ファイルの照合が一致しない">ファイルの照合が一致しない</h3>
-<p><code>manifest.json</code>
-と四半期別ファイルが別の変換結果になっている可能性があります。更新ZIPの
-<code>data</code>
-を丸ごと同じコミットで登録し直してください。数値やハッシュを手作業で書き換えないでください。デプロイ中は旧版と新版が混在することがあるため、デプロイ完了後に再読み込みします。</p>
-<h3
-id="v13のデータは対応していないと出る">v1.3のデータは対応していないと出る</h3>
-<p>v1.3の事前集計形式から、回答ごとの旅行順と消費の対応関係を復元することはできません。今回のv1.4用データで全期を置き換えるか、v1.4変換ツールで元CSVから再変換してください。</p>
-<h3
-id="更新したのに8期のまま件数が変わらない">更新したのに8期のまま／件数が変わらない</h3>
-<p>GitHubの <code>data/manifest.json</code>
-に新しい期があるか、Pagesのデプロイが成功しているかを確認します。アプリの「参照データを再読み込み」を押します。読み込みに失敗した場合は、直前の分析データと条件を維持し、エラーを表示します。</p>
-<h3 id="2026年が初期選択されない">2026年が初期選択されない</h3>
-<p>全4四半期が揃っている直近の暦年を初期条件にしているためです。今回の2026年は1～3月だけで、初期選択は2025年です。上の「調査期間」で2026年1～3月や全期間を選べます。</p>
+で開いたHTMLでは自動取得を行いません。公開後はPagesのURLを開いてください。手元だけで使う場合は、「データ・集計設定」で四半期別の
+<code>.json.gz</code> を選ぶか、<code>local/index.html</code>
+で元CSVや専用JSONを読み込みます。HTTP経由での確認方法は第5節にあります。</p>
 <h2 id="9-加工後データと公開条件">9. 加工後データと公開条件</h2>
 <p>今回のデータは、元CSVから管理番号や不要な列を除き、必要項目を正規化して圧縮したものです。<strong>回答者ごとの訪問順、属性区分、ウェイト、消費、パッケージ推計用情報が残ります。匿名集計表ではありません。</strong>
 この情報を保持することで、v1.2と同じ自由な絞り込みと分析を可能にしています。</p>
