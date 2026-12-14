@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'self'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'self' https://api.github.com; font-src data:; base-uri 'none'; form-action 'none'">
+<!-- 通常の公開 github.io サイトは空欄で自動判別します。独自ドメインは owner/repository を一度設定してください。 -->
+<meta name="inbound-github-repository" content="">
+<!-- カスタムActionsでの公開時だけ、データを置いたブランチとリポジトリ内のdataパスを設定します。 -->
+<meta name="inbound-github-ref" content="">
+<meta name="inbound-github-data-path" content="">
 <title>INBOUND TRAVEL FLOW｜訪日外国人 周遊・消費分析</title>
 <style>:root{--navy:#193c50;--blue:#287fa3;--blue-dark:#1b6587;--blue-soft:#edf6fa;--gold:#ba9143;--gold-soft:#faf5e9;--ink:#1d3746;--muted:#6a7e89;--border:#dde7eb;--bg:#f4f7f8;--red:#ac5a4b;--shadow:0 7px 24px #173c5008;--radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:14px;line-height:1.65}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #62b7d4;outline-offset:3px}a{color:var(--blue)}h1,h2,h3,p{margin-top:0}h1{font-size:28px;letter-spacing:-.03em;line-height:1.4;margin-bottom:7px}h2{font-size:17px;line-height:1.5;margin:0 0 4px}h3{font-size:15px;margin-bottom:10px}[hidden]{display:none!important}.sidebar{position:fixed;inset:0 auto 0 0;width:228px;background:#fff;border-right:1px solid var(--border);padding:29px 18px;z-index:20;display:flex;flex-direction:column}.brand{display:flex;gap:11px;text-decoration:none;color:var(--navy);line-height:1.28;font-size:12px;letter-spacing:1.7px;align-items:center;padding:0 7px}.brand strong{font-size:14px;letter-spacing:.6px}.brand-mark,.loading-mark{background:var(--navy);color:white;width:40px;height:43px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:750;letter-spacing:-2px;position:relative}.brand-mark span,.loading-mark span{color:#e2bd6d;position:absolute;font-size:24px;right:-5px;top:-11px;font-weight:400;letter-spacing:0}.sidebar-caption{font-size:10px;letter-spacing:.02em;color:var(--muted);margin:15px 7px 28px}.nav-item{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;border-radius:10px;padding:12px 14px;margin:4px 0;text-align:left;color:#687e8b;font-size:13px;font-weight:600}.nav-item svg{width:19px;height:19px;stroke-width:1.7;flex:none}.nav-item:hover{background:#f4f8fa;color:var(--navy)}.nav-item.active{color:var(--blue-dark);background:var(--blue-soft)}.nav-item.active:after{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:auto}.nav-divider{height:1px;background:var(--border);margin:19px 12px}.sidebar-bottom{margin-top:auto;padding:24px 12px 0;font-size:12px;color:var(--navy)}.sidebar-bottom div{font-size:11px;color:var(--muted);margin:9px 0;line-height:1.8}.offline-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55a49d;margin-right:5px}.workspace{margin-left:228px}.topbar{height:96px;border-bottom:1px solid var(--border);background:#ffffffb3;display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:16px}.eyebrow{font-size:9px;letter-spacing:1.7px;color:var(--gold);font-weight:700}.topbar-title{font-size:16px;font-weight:650;letter-spacing:.03em;margin-top:4px}.topbar-tools{display:flex;gap:10px;align-items:center}.badge{border:1px solid var(--border);border-radius:6px;padding:5px 9px;color:var(--muted);font-size:11px;background:#fff;white-space:nowrap}.btn{border:1px solid transparent;border-radius:7px;padding:8px 13px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;line-height:1.6;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .13s}.btn:hover{background:var(--blue-dark)}.btn.secondary{border-color:var(--border);color:var(--ink);background:#fff}.btn.secondary:hover{background:var(--blue-soft);border-color:#bcd6e1}.btn.gold{background:var(--gold)}.btn.danger{background:#fff;color:#ab4e3e;border-color:#e7c9c1}.btn.small{padding:5px 9px;font-size:11px}.text-btn{border:0;background:none;color:var(--blue);padding:4px 0;font-size:12px}.text-btn:hover{text-decoration:underline}.icon-btn{border:0;background:none;width:32px;height:32px;font-size:24px;color:var(--muted);line-height:1}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar .spacer{flex:1}main{padding:26px 34px 20px;max-width:1770px;margin:auto}.panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.filters{padding:18px 22px 10px;margin-bottom:28px;position:relative;z-index:12}.filter-main{display:flex;gap:18px;align-items:end}.filter-field{flex:1;min-width:130px}.filter-field>label{font-size:11px;font-weight:600;display:block;margin-bottom:7px;color:var(--muted)}.period-field{flex:1.3}.filter-more{background:var(--bg);color:var(--ink);border-color:var(--border);height:39px;min-width:100px}.filter-more:hover{background:var(--blue-soft)}.picker{position:relative}.picker>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;border:1px solid #cedde4;border-radius:7px;padding:8px 11px;background:#fff;font-weight:600;cursor:pointer;font-size:13px;height:40px}.picker>summary::-webkit-details-marker{display:none}.picker>summary:after{content:'⌄';font-size:14px;color:var(--muted);padding-left:7px}.picker[open]>summary{border-color:var(--blue);box-shadow:0 0 0 2px #287fa312}.picker-menu{position:absolute;top:46px;left:0;width:280px;max-height:370px;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 16px 38px #15394e24;padding:13px;z-index:50}.picker-menu input[type=search]{width:100%;border:1px solid var(--border);border-radius:6px;padding:7px;font-size:12px;margin-bottom:6px}.picker-presets{display:flex;gap:5px;flex-wrap:wrap;padding:0 0 9px;margin-bottom:6px;border-bottom:1px solid var(--border)}.picker-presets button{background:#f1f6f8;border:0;padding:3px 6px;border-radius:4px;font-size:10px;color:var(--blue)}.picker-options label{display:flex;gap:9px;padding:5px 6px;cursor:pointer;font-size:12px;border-radius:4px}.picker-options label:hover{background:var(--blue-soft)}input[type=checkbox]{accent-color:var(--blue);width:14px;height:14px}.filter-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:11px;border-top:1px solid #edf1f3;padding-top:8px}.condition-line{font-size:10px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.advanced{border-top:1px solid var(--border);margin-top:17px;padding-top:17px;display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:13px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-bottom:5px}select,.field input{border:1px solid #cfdee5;border-radius:6px;padding:7px 8px;background:#fff;max-width:100%;font-size:12px}.field select,.field input{width:100%;min-height:35px}.inline-fields{display:flex;align-items:center;gap:6px}.check-field{grid-column:span 2;display:flex;align-items:center;gap:7px;font-size:11px}.check-field input{flex:none}.view-header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.view-header p{color:var(--muted);font-size:12px;margin:0}.view-header .eyebrow{margin-bottom:6px}.segmented{display:inline-flex;background:#e9f0f3;border-radius:7px;padding:3px;gap:3px}.segmented button{border:0;background:transparent;border-radius:5px;padding:6px 11px;font-size:11px;color:var(--muted)}.segmented button.active{background:#fff;box-shadow:0 1px 4px #193c5015;color:var(--blue-dark);font-weight:650}.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:19px}.kpi{padding:19px 20px;border-top:3px solid #9ec8d9;min-height:125px;position:relative}.kpi.gold{border-top-color:var(--gold)}.kpi .label{color:var(--muted);font-size:11px;margin-bottom:8px}.kpi .value{font-size:29px;line-height:1.25;letter-spacing:-1px;color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums}.kpi .value small{font-size:12px;font-weight:400;letter-spacing:0;margin-left:4px}.kpi .sub{font-size:10px;color:var(--muted);margin-top:9px}.kpi .sub b{font-weight:600;color:var(--blue)}.chart-card{padding:21px 24px;margin-bottom:19px}.card-head{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:17px}.card-head p{font-size:11px;color:var(--muted);margin:2px 0 0}.card-head .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chart-area{min-width:0;overflow:auto}.two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:19px}.two-col.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col>*{min-width:0}.note{padding:11px 14px;border-radius:8px;background:var(--blue-soft);color:#416779;font-size:11px;margin:12px 0;line-height:1.8}.note.gold{background:var(--gold-soft);color:#80652e}.note.red{background:#faf0ed;color:#975c4d}.note strong{font-weight:650}.flow-selection{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:40px;padding:9px 12px;background:#f4f8fa;border-radius:7px;margin-bottom:13px;font-size:11px;color:var(--muted)}.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid #c0dce7;border-radius:5px;background:#fff;color:var(--blue-dark);font-size:11px}.chip button{border:0;background:none;padding:0;color:var(--muted);font-size:16px;line-height:1}.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px}.gold-text{color:var(--gold)}.data-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.data-table th{font-size:10px;color:var(--muted);font-weight:600;text-align:right;padding:10px 10px;background:#f4f8fa;border-bottom:1px solid var(--border);white-space:nowrap}.data-table th:first-child,.data-table td:first-child{text-align:left}.data-table td{padding:12px 10px;border-bottom:1px solid #eaf0f3;text-align:right;vertical-align:middle}.data-table td.route-label{text-align:left;min-width:200px;max-width:490px;font-size:11px;font-weight:550}.data-table tbody tr:hover{background:#f8fbfc}.data-table .rank{color:var(--gold);font-weight:700;font-size:12px;display:inline-block;min-width:23px}.table-wrap{overflow:auto}.table-action{padding:3px 6px;color:var(--blue);border:1px solid #cbdfe7;border-radius:5px;background:#fff;font-size:10px;white-space:nowrap}.quality{display:inline-flex;border-radius:4px;padding:2px 5px;font-size:9px;white-space:nowrap}.quality.ok{background:#eff6f4;color:#588479}.quality.caution{background:#fbf4e5;color:#a07830}.quality.small{background:#f8eeeb;color:#a16652}.empty{padding:55px 30px;text-align:center;color:var(--muted)}.empty strong{display:block;font-size:17px;margin-bottom:8px;color:var(--ink)}.insight{padding:20px;border-left:3px solid var(--gold);background:#fcfaf5;border-radius:0 9px 9px 0;margin-bottom:18px;font-size:12px;line-height:1.9}.insight strong{color:var(--navy)}.mini-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.mini-stat{padding:14px;background:#f5f9fa;border-radius:8px}.mini-stat strong{display:block;font-size:19px;line-height:1.6;color:var(--navy);font-variant-numeric:tabular-nums}.mini-stat span{font-size:10px;color:var(--muted)}.route-detail{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:16px 0}.route-stop{background:var(--blue-soft);padding:7px 10px;border-radius:6px;font-size:12px}.route-stop.target{background:var(--gold-soft);color:#846321}.route-arrow{color:#95aab6}.source-table{font-size:11px}.footer{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:9px;color:#8a9ba4;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--border)}.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}.modal-overlay{position:absolute;inset:0;background:#102f4166;backdrop-filter:blur(3px)}.modal-card{background:#fff;position:relative;width:min(820px,96vw);max-height:90vh;overflow:auto;border-radius:16px;box-shadow:0 30px 90px #102f4144;padding:25px}.modal-card>header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:19px}.modal-card p{font-size:12px;line-height:1.9}.modal-card ul,.modal-card ol{font-size:12px;padding-left:22px;line-height:1.9}.modal-card h3{font-size:14px;margin:22px 0 8px}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:13px 24px;border-radius:9px;box-shadow:0 8px 35px #193c5030;z-index:200;font-size:12px;max-width:90vw}.loading-screen{position:fixed;inset:0;background:#f6f9fa;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);z-index:300}.loading-mark{height:66px;width:66px;font-size:32px;border-radius:17px;margin-bottom:28px}.loading-mark span{font-size:32px;right:-8px;top:-14px}.loading-screen h1{font-size:26px;font-weight:600;margin-bottom:13px;letter-spacing:.06em}.loading-screen p{font-size:12px;color:var(--muted)}.loading-screen small{font-size:10px;color:#8b9ca6;margin-top:20px}.loading-track{width:220px;height:3px;background:#dce7ec;overflow:hidden;border-radius:3px}.loading-track>div{width:40%;height:100%;background:var(--gold);animation:load 1.2s infinite ease-in-out}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(350%)}}.progress-area{padding:17px;background:#f5f9fb;border-radius:9px;margin:14px 0}.progress-area progress{width:100%;accent-color:var(--blue);height:8px}.upload-zone{padding:28px;border:1px dashed #aacbd9;border-radius:10px;text-align:center;background:#f7fbfc;margin:16px 0}.upload-zone.drag-over{background:#e4f1f8;border-color:var(--blue)}.upload-zone p{margin:8px 0 0;color:var(--muted);font-size:11px}.dataset-status{display:flex;gap:13px;flex-wrap:wrap}.dataset-status .badge{padding:8px 12px}.definition-grid{display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:12px;margin:16px 0}.definition-grid dt{font-weight:650}.definition-grid dd{margin:0;color:#516c7a}.callout-title{font-size:10px;letter-spacing:.08em;color:var(--gold);margin-bottom:6px}.comparison-controls{display:flex;gap:15px;align-items:end;flex-wrap:wrap;margin:15px 0}.comparison-controls .field{min-width:150px;flex:1}.sim-controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin:20px 0}.sim-result{background:linear-gradient(130deg,#193c50,#23637d);color:white;border-radius:11px;padding:24px;margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.sim-result .value{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}.sim-result .label{font-size:11px;color:#b9d2de;margin-bottom:8px}.sim-result .value small{font-size:12px;font-weight:400;margin-left:5px}.export-note{padding:9px 0;font-size:10px;color:var(--muted)}.mobile-brand{display:none}.print-only{display:none}.link-inline{color:var(--blue);border:0;background:none;padding:0;font-size:inherit;text-decoration:underline;cursor:pointer}.stacked-bar{display:flex;height:24px;overflow:hidden;border-radius:5px;background:#edf3f6;margin:12px 0}.stacked-bar span{display:flex;justify-content:center;align-items:center;font-size:10px;color:white;min-width:0}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.sticky-help{font-size:10px;color:var(--muted)}
@@ -39,7 +44,7 @@
   <a class="brand" href="#" aria-label="市場の全体像へ"><span class="brand-mark">IF<span>↗</span></span><span>INBOUND<br><strong>TRAVEL FLOW</strong></span></a>
   <p class="sidebar-caption">訪日外国人 周遊・消費分析</p>
   <nav id="nav" aria-label="分析メニュー"></nav>
-  <div class="sidebar-bottom"><span class="offline-dot"></span> ブラウザ内で分析<div>参照データを自動読込<br>v1.4 · 2026.12</div><button class="text-btn" data-action="help">使い方・集計方法 ↗</button></div>
+  <div class="sidebar-bottom"><span class="offline-dot"></span> ブラウザ内で分析<div>参照データを自動読込<br>v1.4.1 · 2026.12</div><button class="text-btn" data-action="help">使い方・集計方法 ↗</button></div>
  </aside>
  <div class="workspace">
   <header class="topbar"><div><div class="eyebrow">B1 REGIONAL SURVEY / MICRODATA ANALYTICS</div><div class="topbar-title">データから考える、次の誘客。</div></div><div class="topbar-tools"><span id="dataset-badge" class="badge"></span><button class="btn secondary" data-action="data">＋ データ追加</button><button class="btn secondary" data-action="save-condition">条件を保存</button></div></header>
@@ -1484,87 +1489,191 @@
   return Object.freeze({VERSION, COLUMNS, encodeQuarter, decodeQuarter, validateQuarter});
 });
 </script>
-<script>/* Quarter delivery for the original v1.2 analysis model.
+<script>/* Quarter auto-discovery for the unchanged v1.2 analytical model.
+ * GitHub API reads public Pages settings and file metadata only.
  * All quarters must validate before any dataset is returned to the interface. */
 (function(root){
  'use strict';
  const MANIFEST='inbound-analysis-manifest-v1',DATA='inbound-analysis-quarter-v1';
+ const QUARTER_FILE=/^(20\d{2}Q[1-4])\.json(?:\.gz)?$/;
+ const API='https://api.github.com',MAX_FILE=25*1024*1024,MAX_JSON=160*1024*1024;
  function assert(ok,message){if(!ok)throw new Error(message);}
  function validateManifest(m){
   if(m?.schema==='inbound-public-manifest-v1')throw Error('v1.3の集計済みデータは詳細分析に対応していません。変換ツールで元のCSVから再変換してください。');
   assert(m?.schema===MANIFEST&&m.dataSchema===DATA,'参照データ一覧の形式が対応していません。manifest.json を確認してください。');
   assert(m.dataKind==='processed-respondent-records'&&m.individualRecordsIncluded===true,'分析用データの種類が一致しません。変換ツールで再生成してください。');
-  assert(Array.isArray(m.periods)&&m.periods.length>0&&m.periods.length<=200,'参照データ一覧に有効な期間がありません。');
+  assert(Array.isArray(m.periods)&&m.periods.length>0&&m.periods.length<=400,'参照データ一覧に有効な期間がありません。');
   const ids=new Set();
   for(const p of m.periods){
    assert(p&&/^20\d{2}Q[1-4]$/.test(p.id)&&!ids.has(p.id),'期間の重複または形式の誤りがあります。');ids.add(p.id);
    assert(typeof p.path==='string'&&/^(?:\.\/)?20\d{2}Q[1-4]\.json(?:\.gz)?$/.test(p.path),'データの参照先が不正です。');
    assert(p.path.replace(/^\.\//,'').split('.')[0]===p.id,'期間とファイル名が一致しません。');
    assert(/^[0-9a-f]{64}$/i.test(p.sha256||'')&&/^[0-9a-f]{64}$/i.test(p.jsonSha256||''),'データの照合情報がありません。変換ツールで再生成してください。');
-   assert(Number.isSafeInteger(p.bytes)&&p.bytes>0&&p.bytes<=25*1024*1024,'データファイルのサイズ情報が不正です。');
+   assert(Number.isSafeInteger(p.bytes)&&p.bytes>0&&p.bytes<=MAX_FILE,'データファイルのサイズ情報が不正です。');
    assert(Number.isSafeInteger(p.rows)&&p.rows>0,'回答件数の情報が不正です。');
   }
   return m;
  }
- async function digest(bytes,cryptoApi){
+ async function hash(bytes,algorithm,cryptoApi){
   const c=cryptoApi||root.crypto;
   assert(c?.subtle,'データ照合機能を利用できません。HTTPSまたはlocalhostで開いてください。');
-  return Array.from(new Uint8Array(await c.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  return Array.from(new Uint8Array(await c.subtle.digest(algorithm,bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ async function digest(bytes,cryptoApi){return hash(bytes,'SHA-256',cryptoApi);}
+ async function gitDigest(bytes,cryptoApi){
+  const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\0'),data=new Uint8Array(prefix.length+bytes.byteLength);
+  data.set(prefix);data.set(bytes,prefix.length);return hash(data,'SHA-1',cryptoApi);
  }
  async function decode(bytes){
   let u=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
   if(u[0]===31&&u[1]===139){
    assert(typeof DecompressionStream!=='undefined','圧縮データを展開できません。gzip対応のブラウザで開いてください。');
-   u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+   const reader=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),chunks=[];let size=0;
+   try{for(;;){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;assert(size<=MAX_JSON,'分析データが想定より大きいため読み込みを中止しました。');chunks.push(part.value);}}
+   catch(e){await reader.cancel().catch(()=>{});throw e;}
+   u=new Uint8Array(size);let offset=0;for(const c of chunks){u.set(c,offset);offset+=c.length;}
   }
-  assert(u.byteLength<=160*1024*1024,'分析データが想定より大きいため読み込みを中止しました。');
+  assert(u.byteLength<=MAX_JSON,'分析データが想定より大きいため読み込みを中止しました。');
   return {bytes:u,text:new TextDecoder('utf-8',{fatal:true}).decode(u)};
+ }
+ function quarterFiles(entries){
+  const out=[],ids=new Set();
+  for(const entry of entries){
+   const match=QUARTER_FILE.exec(entry.name||'');if(!match)continue;
+   assert(!ids.has(match[1]),match[1]+'のファイルが複数あります。.json と .json.gz はどちらか一方だけを data/ に残してください。二重計上を防ぐため読み込みを中止しました。');
+   ids.add(match[1]);out.push({...entry,id:match[1],path:'./'+entry.name});
+  }
+  assert(out.length>0,'data/ に四半期データがありません。変換ツールの YYYYQn.json.gz または YYYYQn.json を配置してください。');
+  assert(out.length<=400,'四半期データの数が想定を超えています。');
+  return out.sort((a,b)=>a.id.localeCompare(b.id));
+ }
+ function repositoryCandidates(folder,repository){
+  if(repository){assert(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository),'GitHubリポジトリは owner/repository の形式で設定してください。');return [repository];}
+  const host=/^([A-Za-z0-9-]+)\.github\.io$/i.exec(folder.hostname);if(!host)return [];
+  const owner=host[1],parts=new URL('../',folder).pathname.split('/').filter(Boolean).map(decodeURIComponent),userRepo=owner+'/'+owner+'.github.io';
+  if(!parts.length)return [userRepo];
+  assert(/^[A-Za-z0-9_.-]+$/.test(parts[0]),'GitHub Pagesのリポジトリ名を確認できません。');
+  return [...new Set([owner+'/'+parts[0],userRepo])];
+ }
+ function cleanPath(path){
+  const result=String(path).replace(/^\/+|\/+$/g,'').replace(/\/+/g,'/');
+  assert(result&&result.split('/').every(p=>p&&p!=='.'&&p!=='..'&&!/[\\?#\x00-\x1f]/.test(p)),'GitHubのdataディレクトリ設定が不正です。');return result;
+ }
+ async function apiJSON(url,fetcher,options,label){
+  let response;try{response=await fetcher(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json'},signal:options.signal});}
+  catch(e){if(e.name==='AbortError')throw e;throw Error(label+'に接続できません。通信状況を確認して再読み込みしてください。新しい四半期の有無は確認できていません。');}
+  if(response.status===404)return null;
+  assert(response.status!==403&&response.status!==429,'GitHubのファイル一覧を取得できません（HTTP '+response.status+'）。APIの利用制限またはリポジトリの公開設定を確認し、時間をおいて再読み込みしてください。新しい四半期の有無は確認できていません。');
+  assert(response.ok,label+'を取得できません（HTTP '+response.status+'）。新しい四半期の有無は確認できていません。');
+  try{return await response.json();}catch(e){throw Error(label+'の応答が正しいJSONではありません。');}
+ }
+ async function discoverGithub(folder,fetcher,options,candidates){
+  for(const repository of candidates){
+   const repoURL=API+'/repos/'+repository.split('/').map(encodeURIComponent).join('/');
+   let branch=options.githubRef||'',dataPath=options.githubDataPath||'';
+   if(!branch||!dataPath){
+    const pages=await apiJSON(repoURL+'/pages',fetcher,options,'GitHub Pagesの公開設定');if(!pages)continue;
+    assert(pages.build_type!=='workflow'||(branch&&dataPath),'カスタムGitHub Actionsで公開している場合は、index.html の inbound-github-ref と inbound-github-data-path に公開元のブランチとdataディレクトリを一度設定してください。');
+    branch=branch||pages.source?.branch;
+    assert(typeof branch==='string'&&branch.length>0,'GitHub Pagesの公開ブランチを確認できません。');
+    if(!dataPath){
+     const owner=repository.split('/')[0],name=repository.split('/')[1];let sitePath;
+     if(folder.hostname.toLowerCase()===owner.toLowerCase()+'.github.io')sitePath=name.toLowerCase()===owner.toLowerCase()+'.github.io'?'/':'/'+encodeURIComponent(name)+'/';
+     else {let site;try{site=new URL(pages.html_url);}catch(e){}assert(site&&site.host===folder.host&&['http:','https:'].includes(site.protocol),'公開URLとリポジトリが一致しません。inbound-github-data-path と inbound-github-ref を確認してください。');sitePath=site.pathname.replace(/\/?$/,'/');}
+     if(!folder.pathname.startsWith(sitePath))continue;
+     assert(pages.source?.path==='/'||pages.source?.path==='/docs','GitHub Pagesの公開ディレクトリを確認できません。');
+     dataPath=cleanPath(pages.source.path+'/'+decodeURIComponent(folder.pathname.slice(sitePath.length)));
+    }
+   }
+   dataPath=cleanPath(dataPath);
+   const listURL=new URL(repoURL+'/contents/'+dataPath.split('/').map(encodeURIComponent).join('/'));listURL.searchParams.set('ref',branch);
+   const entries=await apiJSON(listURL.href,fetcher,options,'data/ のファイル一覧');
+   assert(entries!==null,'公開元の '+dataPath+' を取得できません。GitHub Pagesのデプロイとdataディレクトリの配置を確認してください。');
+   assert(Array.isArray(entries),'data/ の参照先がディレクトリではありません。');
+   assert(entries.length<1000,'data/ の一覧がGitHub APIの上限に達しました。全件を確認できないため読み込みを中止しました。');
+   const usable=entries.filter(e=>e&&e.type==='file'&&!e.target&&!e.submodule_git_url&&QUARTER_FILE.test(e.name||''));
+   for(const e of usable){
+    assert(e.path===dataPath+'/'+e.name,'ファイル一覧にdata/ 以外の参照先があります。');
+    assert(/^[0-9a-f]{40}$/i.test(e.sha||''),'ファイル一覧に照合用の情報がありません。');
+    assert(Number.isSafeInteger(e.size)&&e.size>0&&e.size<=MAX_FILE,e.name+'のファイルサイズが想定を超えています。');
+   }
+   return {kind:'github',repository,branch,dataPath,files:quarterFiles(usable.map(e=>({name:e.name,gitSha:e.sha.toLowerCase(),size:e.size})))};
+  }
+  throw Error('GitHub Pagesの公開リポジトリを確認できません。公開設定を確認するか、index.html の inbound-github-repository に owner/repository を一度設定してください。');
+ }
+ function directoryNames(html,folder){
+  // No fetched HTML is inserted into the document or executed.
+  const names=new Set(),links=String(html).matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi);
+  for(const m of links){let u;try{u=new URL(m[1]??m[2]??m[3],folder);}catch(e){continue;}
+   if(u.origin!==folder.origin||u.search||u.hash)continue;
+   let name;try{name=decodeURIComponent(u.pathname.slice(folder.pathname.length));}catch(e){continue;}
+   if(u.pathname.startsWith(folder.pathname)&&QUARTER_FILE.test(name))names.add(name);
+  }
+  return [...names].map(name=>({name}));
+ }
+ async function discover(folder,fetcher,options){
+  const candidates=repositoryCandidates(folder,options.githubRepository);
+  if(candidates.length)return discoverGithub(folder,fetcher,options,candidates);
+  const response=await fetcher(folder.href,{cache:'no-store',credentials:'same-origin',signal:options.signal});
+  assert(response.ok,'data/ のファイル一覧を取得できません。独自ドメインのGitHub Pagesでは index.html の inbound-github-repository に owner/repository を一度設定してください。');
+  const names=directoryNames(await response.text(),folder);
+  assert(names.length>0,'このサーバーはdata/ のファイル一覧を公開していません。独自ドメインのGitHub Pagesでは index.html の inbound-github-repository を設定してください。通常の github.io のURLでは設定不要です。');
+  return {kind:'directory',files:quarterFiles(names)};
+ }
+ async function readManifest(base,fetcher,options){
+  const res=await fetcher(base.href,{cache:'no-store',credentials:'same-origin',signal:options.signal});
+  if(res.status===404)return null;
+  assert(res.ok,'参照データの照合情報を取得できません（HTTP '+res.status+'）。data/manifest.json を確認してください。');
+  return validateManifest(await res.json());
  }
  async function load(manifestURL='./data/manifest.json',options={}){
   const E=options.engine||root.FlowEngine,A=options.codec||root.InboundAnalysisData;
   assert(E?.mergeDatasets&&A?.decodeQuarter,'分析データの読込機能がありません。アプリ一式を更新してください。');
   const fetcher=options.fetch||root.fetch?.bind(root),progress=options.onProgress||(()=>{});
-  const base=new URL(manifestURL,options.baseURL||root.location?.href||'https://invalid.local/');
+  const base=new URL(manifestURL,options.baseURL||root.location?.href||'https://invalid.local/'),folder=new URL('./',base);
   assert(['https:','http:'].includes(base.protocol),'ローカルファイルからは自動取得できません。サイトのURLを開くか、四半期別JSON.gzを選択してください。');
   assert(fetcher,'データの取得機能を利用できません。');
-  progress({phase:'manifest',done:0,total:0,label:'参照データ一覧を確認しています…'});
-  const res=await fetcher(base.href,{cache:'no-store',credentials:'same-origin',signal:options.signal});
-  assert(res.ok,'参照データ一覧を取得できません（HTTP '+res.status+'）。data/manifest.json の配置を確認してください。');
-  const manifest=validateManifest(await res.json()),quarters=[],folder=new URL('./',base);
-  for(const p of manifest.periods){
-   progress({phase:'data',done:quarters.length,total:manifest.periods.length,label:(p.label||p.id)+'の分析データを読み込んでいます…（'+(quarters.length+1)+' / '+manifest.periods.length+'）'});
-   const url=new URL(p.path,base);
-   assert(url.origin===base.origin&&url.pathname.startsWith(folder.pathname),'同じサイトのdataフォルダ以外は参照できません。');
-   url.searchParams.set('v',p.sha256.slice(0,16));
-   const response=await fetcher(url.href,{cache:'force-cache',credentials:'same-origin',signal:options.signal});
-   assert(response.ok,p.id+'を取得できません（HTTP '+response.status+'）。全期間の読み込みを中止しました。');
-   const bytes=new Uint8Array(await response.arrayBuffer());
-   assert(bytes.length<=160*1024*1024,p.id+'のファイルサイズが想定を超えています。');
-   const isGzip=bytes[0]===31&&bytes[1]===139;
-   if(isGzip){
-    assert(bytes.length===p.bytes,p.id+'のファイルサイズが一致しません。');
-    assert(await digest(bytes,options.crypto)===p.sha256.toLowerCase(),p.id+'のファイルがデータ一覧と一致しません。manifestと各期ファイルを同時に更新してください。');
-   }else if(!p.path.endsWith('.gz')){
-    assert(bytes.length===p.bytes,p.id+'のファイルサイズが一致しません。');
-    assert(await digest(bytes,options.crypto)===p.sha256.toLowerCase(),p.id+'のファイルがデータ一覧と一致しません。');
+  progress({phase:'discovery',done:0,total:0,label:'data/ にある四半期ファイルを確認しています…'});
+  const metadata=await Promise.allSettled([readManifest(base,fetcher,options),discover(folder,fetcher,options)]);
+  for(const item of metadata)if(item.status==='rejected')throw item.reason;
+  const sourceManifest=metadata[0].value,discovery=metadata[1].value,quarters=[],loaded=[];
+  const known=new Map((sourceManifest?.periods||[]).map(p=>[p.id,p]));
+  for(const file of discovery.files){
+   const p=known.get(file.id);
+   progress({phase:'data',done:quarters.length,total:discovery.files.length,label:(p?.label||file.id)+'の分析データを読み込んでいます…（'+(quarters.length+1)+' / '+discovery.files.length+'）'});
+   const url=new URL(file.path,base);
+   assert(url.origin===base.origin&&new URL('./',url).pathname===folder.pathname,'同じサイトのdataフォルダ以外は参照できません。');
+   if(file.gitSha)url.searchParams.set('v',file.gitSha);
+   const response=await fetcher(url.href,{cache:'no-cache',credentials:'same-origin',signal:options.signal});
+   assert(response.ok,file.id+'を取得できません（HTTP '+response.status+'）。GitHub Pagesのデプロイ完了後に再読み込みしてください。全期間の読み込みを中止しました。');
+   const bytes=new Uint8Array(await response.arrayBuffer()),isGzip=bytes[0]===31&&bytes[1]===139;
+   assert(bytes.length>0&&bytes.length<=(isGzip?MAX_FILE:MAX_JSON),file.id+'のファイルサイズが想定を超えています。');
+   let gitVerified=false;
+   if(file.gitSha&&(isGzip||!file.name.endsWith('.gz'))){
+    assert(bytes.length===file.size,file.id+'のファイルサイズが公開元と一致しません。デプロイ完了後に再読み込みしてください。');
+    assert(await gitDigest(bytes,options.crypto)===file.gitSha,file.id+'のファイルが公開元と一致しません。デプロイ完了後に再読み込みしてください。');gitVerified=true;
    }
-   // Some hosts transparently decode gzip. The JSON digest verifies both cases.
-   const decoded=await decode(bytes);
-   assert(await digest(decoded.bytes,options.crypto)===p.jsonSha256.toLowerCase(),p.id+'の分析内容を照合できません。データを再配置してください。');
-   let payload;try{payload=JSON.parse(decoded.text);}catch(e){throw Error(p.id+'をJSONとして読み込めません。');}
-   assert(payload?.version===DATA&&payload.period===p.id,'期間またはデータ形式が一致しません。');
-   assert(Array.isArray(payload.rows)&&payload.rows.length===p.rows,p.id+'の回答件数がデータ一覧と一致しません。');
-   quarters.push(A.decodeQuarter(payload,{engine:E}));
+   let decoded;try{decoded=await decode(bytes);}catch(e){throw Error(file.id+'を展開できません：'+e.message);}
+   const jsonSha256=await digest(decoded.bytes,options.crypto),fileSha256=await digest(bytes,options.crypto);
+   // Manifest is integrity metadata, no longer the inventory of available files.
+   if(p)assert(jsonSha256===p.jsonSha256.toLowerCase(),file.id+'の分析内容がmanifest.jsonと一致しません。同じ四半期を差し替える場合は、変換ツールで生成したmanifest.jsonも更新してください。');
+   let payload;try{payload=JSON.parse(decoded.text);}catch(e){throw Error(file.id+'をJSONとして読み込めません。');}
+   assert(payload?.version===DATA&&payload.period===file.id,file.id+'の期間またはデータ形式がファイル名と一致しません。');
+   assert(Array.isArray(payload.rows)&&payload.rows.length>0,file.id+'に回答データがありません。');
+   if(p)assert(payload.rows.length===p.rows,file.id+'の回答件数がmanifest.jsonと一致しません。');
+   let quarter;try{quarter=A.decodeQuarter(payload,{engine:E});}catch(e){throw Error(file.id+'の分析データが不正です：'+e.message);}
+   quarters.push(quarter);
+   loaded.push({id:file.id,label:quarter.periods[0]?.label||file.id,year:Number(file.id.slice(0,4)),quarter:Number(file.id.slice(-1)),path:file.path,bytes:bytes.length,sha256:fileSha256,jsonSha256,rows:payload.rows.length,verification:gitVerified?'github-blob':p?'manifest-json':'schema',manifestListed:!!p});
   }
   progress({phase:'merge',done:quarters.length,total:quarters.length,label:'全期間のデータをまとめています…'});
-  const dataset=E.mergeDatasets(quarters);
-  E.validateDataset(dataset);
-  assert(dataset.periods.length===manifest.periods.length,'読み込み済みの期間数が一致しません。');
-  assert(dataset.records.length===manifest.periods.reduce((n,p)=>n+p.rows,0),'読み込み済みの回答件数が一致しません。');
-  progress({phase:'complete',done:quarters.length,total:quarters.length,label:'分析の準備ができました。'});
-  return {manifest,dataset,mode:'reference'};
+  const dataset=E.mergeDatasets(quarters);E.validateDataset(dataset);
+  assert(dataset.periods.length===loaded.length,'読み込み済みの期間数が一致しません。');
+  assert(dataset.records.length===loaded.reduce((n,p)=>n+p.rows,0),'読み込み済みの回答件数が一致しません。');
+  const manifest={...(sourceManifest||{}),schema:MANIFEST,dataSchema:DATA,dataKind:'processed-respondent-records',individualRecordsIncluded:true,periods:loaded,generatedAt:new Date().toISOString(),inventorySource:discovery.kind};
+  progress({phase:'complete',done:quarters.length,total:quarters.length,label:loaded.length+'四半期の分析準備ができました。'});
+  return {manifest,sourceManifest,discovery,dataset,mode:'reference'};
  }
- const api={MANIFEST,DATA,validateManifest,digest,decode,load};root.InboundDataLoader=api;
+ const api={MANIFEST,DATA,validateManifest,digest,gitDigest,decode,quarterFiles,repositoryCandidates,directoryNames,discover,load};root.InboundDataLoader=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
@@ -1847,7 +1956,7 @@ function renderCompare(){
 function referenceStatusHTML(){
  if(!hosted)return '<p class="small muted">ファイルはこのブラウザ内で処理し、外部へ送信しません。<a href="../index.html">参照データの分析画面へ</a></p>';
  const fileMode=referenceInfo?.mode==='file';
- const message=fileMode?'このHTMLを直接開いているため、自動読込は行っていません。GitHub PagesのURLを開くか、下から四半期別JSON.gz・個票CSVを読み込んでください。':'data/manifest.json に記載された全四半期を読み込みます。この画面での追加・除外はブラウザ内の分析にのみ反映します。';
+ const message=fileMode?'このHTMLを直接開いているため、自動読込は行っていません。GitHub PagesのURLを開くか、下から四半期別JSON.gz・個票CSVを読み込んでください。':'ページを開くたびに data/ の四半期ファイル一覧を確認し、追加された期間も自動で読み込みます（YYYYQn.json.gz / YYYYQn.json）。この画面での追加・除外はブラウザ内の分析にのみ反映します。';
  return '<p class="small muted">'+message+'</p><p class="small muted">回答単位の情報を含む分析用データです。入力した個票CSVの外部送信は行いません。</p><div class="toolbar" style="margin:12px 0 18px"><a class="btn secondary small" href="./tools/index.html">データ変換・更新ツール ↗</a><a class="text-btn" href="./help.html">GitHubへの配置・更新手順 ↗</a></div>';
 }
 function renderData(){
@@ -1861,7 +1970,7 @@ function csvCell(v){let s=v==null?'':typeof v==='number'?(Number.isFinite(v)?Str
 function usesFlowSelection(){return !['market','compare'].includes(state.view)&&!(state.view==='spend'&&state.spendMode!=='detail');}
 function exportCSV(){
  if(!tableExport){notify('この画面には保存する集計表がありません。');return;}
- const lines=[['集計名',tableExport.name],['出典','観光庁「インバウンド消費動向調査」B1地域調査 個票の独自集計'],['作成アプリ','INBOUND TRAVEL FLOW v1.4.0'],['この表の適用条件',tableExport.conditionText||conditionText()],['共通設定JSON_比較画面では適用条件を優先',JSON.stringify({...state.f,airports:undefined})],['集計設定と適用条件JSON',JSON.stringify(tableExport.metadata||{})],['周遊選択',usesFlowSelection()?JSON.stringify(state.f.stageSelections):'この集計では適用しない'],['集計時刻',new Date().toISOString()],['定義','推計人数は第一相、回答支出単価は第二相・比推定補正。人・回は訪日旅行単位。直接支出とパッケージ県内配分推計を区別。配分込みは両方が有効な共通標本による参考値。国際運賃・県間交通費は除外。'],[],tableExport.headers,...tableExport.rows];
+ const lines=[['集計名',tableExport.name],['出典','観光庁「インバウンド消費動向調査」B1地域調査 個票の独自集計'],['作成アプリ','INBOUND TRAVEL FLOW v1.4.1'],['この表の適用条件',tableExport.conditionText||conditionText()],['共通設定JSON_比較画面では適用条件を優先',JSON.stringify({...state.f,airports:undefined})],['集計設定と適用条件JSON',JSON.stringify(tableExport.metadata||{})],['周遊選択',usesFlowSelection()?JSON.stringify(state.f.stageSelections):'この集計では適用しない'],['集計時刻',new Date().toISOString()],['定義','推計人数は第一相、回答支出単価は第二相・比推定補正。人・回は訪日旅行単位。直接支出とパッケージ県内配分推計を区別。配分込みは両方が有効な共通標本による参考値。国際運賃・県間交通費は除外。'],[],tableExport.headers,...tableExport.rows];
  saveBlob(new Blob(['\uFEFF'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'inbound_'+state.view+'_'+new Date().toISOString().slice(0,10)+'.csv');notify('出典・集計条件を付けたCSVを保存しました。');
 }
 async function exportPNG(){
@@ -1966,8 +2075,8 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('#modal').h
 document.addEventListener('click',ev=>{$$('.picker[open]').forEach(d=>{if(!d.contains(ev.target))d.open=false;});});
 document.addEventListener('dragover',ev=>{const zone=ev.target.closest('#drop-zone');if(zone){ev.preventDefault();zone.classList.add('drag-over');}});document.addEventListener('dragleave',ev=>ev.target.closest('#drop-zone')?.classList.remove('drag-over'));document.addEventListener('drop',ev=>{const z=ev.target.closest('#drop-zone');if(z){ev.preventDefault();z.classList.remove('drag-over');importFiles([...ev.dataTransfer.files]);}});
 $('#csv-files').addEventListener('change',ev=>importFiles([...ev.target.files]));$('#condition-file').addEventListener('change',async ev=>{try{const file=ev.target.files[0];if(file){applyCondition(JSON.parse(await file.text()));notify('分析条件を読み込みました。');}}catch(e){notify(e.message);}ev.target.value='';});$('.brand').addEventListener('click',ev=>{ev.preventDefault();state.view='overview';render();});
-async function loadEmbedded(){if(hosted){if(location.protocol==='file:'){referenceInfo={mode:'file'};return {version:E.VERSION,periods:[],airports:{},records:[]};}const result=await window.InboundDataLoader.load('./data/manifest.json',{onProgress:p=>{const el=$('#reference-progress')||$('#loading-text');if(el)el.textContent=p.label;}});E.preparePackageModel?.(result.dataset);referenceInfo={mode:'reference',manifest:result.manifest};return result.dataset;}const txt=$('#initial-data').textContent.trim();if(!txt||txt.startsWith('/*'))return {version:E.VERSION,periods:[],airports:{},records:[]};if(typeof DecompressionStream==='undefined')throw Error('このアプリは最新版のChromeまたはEdgeで開いてください（gzip展開機能が必要です）。');const binary=atob(txt),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const d=JSON.parse(text);E.validateDataset(d);E.preparePackageModel?.(d);return d;}
-async function boot(){try{dataset=await loadEmbedded();ensurePeriods();$('#app').hidden=false;$('#loading').hidden=true;let restored=false;try{const saved=localStorage.getItem('inbound-flow-settings-v1.2');if(saved){applyCondition(JSON.parse(saved));restored=true;}}catch(_){}if(!restored){if(!dataset.records.length)state.view='data';updateControls();render();}window.InboundApp={get dataset(){return dataset;},get state(){return state;},get context(){return ctx;},render,setFilter,stageClick,importFiles,applyCondition,exportCSV,exportPNG,get dataSource(){return referenceInfo;},version:'1.4.0'};}catch(e){console.error(e);$('#loading-text').textContent='読み込みエラー：'+e.message;$('.loading-track').hidden=true;const box=document.createElement('div');box.className='toolbar';const retry=document.createElement('button');retry.className='btn';retry.textContent='再読み込み';retry.addEventListener('click',()=>location.reload());const guide=document.createElement('a');guide.className='btn secondary';guide.href='./help.html';guide.textContent='配置・更新手順';box.append(retry,guide);$('#loading').append(box);}}
+async function loadEmbedded(){if(hosted){if(location.protocol==='file:'){referenceInfo={mode:'file'};return {version:E.VERSION,periods:[],airports:{},records:[]};}const result=await window.InboundDataLoader.load('./data/manifest.json',{githubRepository:document.querySelector('meta[name="inbound-github-repository"]')?.content.trim()||'',githubRef:document.querySelector('meta[name="inbound-github-ref"]')?.content.trim()||'',githubDataPath:document.querySelector('meta[name="inbound-github-data-path"]')?.content.trim()||'',onProgress:p=>{const el=$('#reference-progress')||$('#loading-text');if(el)el.textContent=p.label;}});E.preparePackageModel?.(result.dataset);referenceInfo={mode:'reference',manifest:result.manifest,discovery:result.discovery};return result.dataset;}const txt=$('#initial-data').textContent.trim();if(!txt||txt.startsWith('/*'))return {version:E.VERSION,periods:[],airports:{},records:[]};if(typeof DecompressionStream==='undefined')throw Error('このアプリは最新版のChromeまたはEdgeで開いてください（gzip展開機能が必要です）。');const binary=atob(txt),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const d=JSON.parse(text);E.validateDataset(d);E.preparePackageModel?.(d);return d;}
+async function boot(){try{dataset=await loadEmbedded();ensurePeriods();$('#app').hidden=false;$('#loading').hidden=true;let restored=false;try{const saved=localStorage.getItem('inbound-flow-settings-v1.2');if(saved){applyCondition(JSON.parse(saved));restored=true;}}catch(_){}if(!restored){if(!dataset.records.length)state.view='data';updateControls();render();}window.InboundApp={get dataset(){return dataset;},get state(){return state;},get context(){return ctx;},render,setFilter,stageClick,importFiles,applyCondition,exportCSV,exportPNG,get dataSource(){return referenceInfo;},version:'1.4.1'};}catch(e){console.error(e);$('#loading-text').textContent='読み込みエラー：'+e.message;$('.loading-track').hidden=true;const box=document.createElement('div');box.className='toolbar';const retry=document.createElement('button');retry.className='btn';retry.textContent='再読み込み';retry.addEventListener('click',()=>location.reload());const guide=document.createElement('a');guide.className='btn secondary';guide.href='./help.html';guide.textContent='配置・更新手順';box.append(retry,guide);$('#loading').append(box);}}
 boot();
 })();
 </script>
