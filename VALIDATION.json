@@ -1,256 +1,111 @@
 {
-  "applicationVersion": "1.4.2",
-  "checkedOn": "2026-12-14",
-  "status": "passed",
-  "uiBaseVersion": "1.2.0",
-  "repositoryLayout": [
-    "index.html",
-    "data/",
-    "tools/",
-    "local/"
-  ],
-  "dataKind": "processed-respondent-records",
-  "individualRecordsIncluded": true,
-  "originalCSVIncluded": false,
-  "htmlEmbeddedRecords": 0,
+  "version": "1.5.2",
+  "records": 229660,
   "quarters": [
     {
       "id": "2024Q2",
-      "rows": 26078,
-      "bytes": 1638541,
-      "sha256": "8ad67c14063e7ef43d3268115ed16e39e4a4ba48969d905df596eec8f42b7002",
-      "jsonSha256": "edc6b757afa199ca967adc0b34d3ec429d3b50d042646d64318579b1a160d6e5",
-      "manifestListed": true
+      "rows": 26078
     },
     {
       "id": "2024Q3",
-      "rows": 25783,
-      "bytes": 1700051,
-      "sha256": "a61b4ccbe8e63a684bbade162890b2aff15c14732235f8b9e3b93932d6d7d521",
-      "jsonSha256": "483dace973f93276b910cc61783daadd129621a470edd662ad9cb3dd72941368",
-      "manifestListed": true
+      "rows": 25783
     },
     {
       "id": "2024Q4",
-      "rows": 25594,
-      "bytes": 1802558,
-      "sha256": "73e083119ff20f6a0604b58c8c8acc68a7ad1f70f0bae5f4bdaeb36d88f82787",
-      "jsonSha256": "138c9264554ec04d86af305b9c8fac4dd4a20a66cada5d60a9c095ebc7ed1c21",
-      "manifestListed": true
+      "rows": 25594
     },
     {
       "id": "2025Q1",
-      "rows": 25361,
-      "bytes": 1533849,
-      "sha256": "93f3722627b2d916f25791a1a96361ab3e80d53bbb9a4f0fa483f0146736036f",
-      "jsonSha256": "03652646a9b9c5fd66672dda713c4978aeaa6790dca250eec14fd9d4dbbfd2ed",
-      "manifestListed": true
+      "rows": 25361
     },
     {
       "id": "2025Q2",
-      "rows": 25041,
-      "bytes": 1575083,
-      "sha256": "ae01d25e144105d92f23c704fd4a3d822d85a1a2e5c53db28922843f3f9e12a1",
-      "jsonSha256": "4efb0250378a6407026ebb80c77ce4c63843b9003715f3d3841dcbe68c33679b",
-      "manifestListed": true
+      "rows": 25041
     },
     {
       "id": "2025Q3",
-      "rows": 25400,
-      "bytes": 1649938,
-      "sha256": "8978cd8384e8d63f869953555b5d8dc22ce6c65d8333007119573b6df423df27",
-      "jsonSha256": "f9b06ac4897a84b13938c2f7851f39a280bc04595183459a1a6650b7d26ef79f",
-      "manifestListed": true
+      "rows": 25400
     },
     {
       "id": "2025Q4",
-      "rows": 25514,
-      "bytes": 1710518,
-      "sha256": "92e567c8bfa8958452723ff068ac0ecda30c7d95a6d02187280f78b776367443",
-      "jsonSha256": "6d847097325d9e251929387d964549c248e93f7f736d484a66fb469fa5f6b2ad",
-      "manifestListed": true
+      "rows": 25514
     },
     {
       "id": "2026Q1",
-      "rows": 25812,
-      "bytes": 1736961,
-      "sha256": "39589c96c0359c1cc50d81fc9fadcbb021ffd2876d89d99fdc8a5b556ddf4332",
-      "jsonSha256": "c40f1e1dd5e1d14ca3d211d13134fc92a80c6ae73218e578da2f9fb02dc57a0e",
-      "manifestListed": true
+      "rows": 25812
     },
     {
       "id": "2026Q2",
-      "rows": 25077,
-      "bytes": 1760791,
-      "sha256": "f0ca36b579c1ad17826e5c499cff7e496c8a80a40335a2e28ac6b1e307f150c1",
-      "jsonSha256": "0ae2410ef9e9597b88656e02385b9688b69da571134e2d469b0905c0392e3034",
-      "manifestListed": false
+      "rows": 25077
     }
   ],
-  "totalRecords": 229660,
-  "totalCompressedDataBytes": 15108290,
-  "sourceManifestQuarters": 8,
-  "sourceManifestRecords": 204583,
-  "automaticallyDiscoveredUnlistedQuarters": [
-    "2026Q2"
+  "nav": [
+    "overview",
+    "flow",
+    "map",
+    "routes",
+    "spend",
+    "airports",
+    "compare",
+    "data"
   ],
-  "futureQuarterTest": {
-    "period": "2027Q1",
-    "records": 2,
-    "synthetic": true,
-    "includedInDeliverableData": false,
-    "htmlOrManifestChanged": false
-  },
-  "unchangedModules": [
+  "errors": [],
+  "date": "2026-12-22",
+  "environment": "Local Chromium / Playwright, local directory listing, unchanged quarterly gzip files",
+  "index_sha256": "42507bb1fda10550eee74ad5d80465d901f04eb2001c9204596fe25b03b6660e",
+  "scope": "Taiwan, 2025Q3–2026Q2, spending in Ishikawa",
+  "cases": [
     {
-      "file": "engine.js",
-      "identical": true,
-      "sha256": "284c27c9c7426b8ee88d5c68e1233da9001efe3a570f60cb9135aa51b807915b"
+      "case": "exclude",
+      "description": "直接支出のみ",
+      "visits_n": 761,
+      "spend_n": 711,
+      "mean_yen": 38245.973522912755,
+      "reference_visitors": 200588.83059043018,
+      "reference_yen": 7671715103.753625,
+      "status": "pass"
     },
     {
-      "file": "charts.js",
-      "identical": true,
-      "sha256": "c26d1c98f91fab83481702fb575745f0b6f4922a7346221ee057a3e1ad3a6729"
+      "case": "include",
+      "description": "配分込み",
+      "visits_n": 761,
+      "spend_n": 679,
+      "mean_yen": 56020.02825101254,
+      "reference_visitors": 190964.27983773028,
+      "reference_yen": 10697824351.443914,
+      "status": "pass"
     },
     {
-      "file": "spend_ui.js",
-      "identical": true,
-      "sha256": "17bb2144a7441788f7778a7e1ad02622aee39ae5e02d68d473eaaaf675c4c97b"
+      "case": "flow",
+      "description": "配分込み・直前が小松空港（入国）",
+      "visits_n": 197,
+      "spend_n": 174,
+      "mean_yen": 101657.60573144432,
+      "reference_visitors": 43377.54763140014,
+      "reference_yen": 4409657634.709822,
+      "status": "pass"
     },
     {
-      "file": "style.css",
-      "identical": true,
-      "sha256": "e83a587c1e97a6bd6150ad157682d3affdac5eb57dffc3096d7b557c3be0cd69"
-    },
-    {
-      "file": "enhancements.css",
-      "identical": true,
-      "sha256": "228745af0c51a40c633f0d8980c4f1d1f52dbbe99788d21b9563e83a65c78e63"
-    },
-    {
-      "file": "spend_ui.css",
-      "identical": true,
-      "sha256": "2857adbb69d0471fd28a9950c83ce7e1f8e5df100ab35b321ddab56f0653a547"
+      "case": "multi",
+      "description": "配分込み・富山と石川の合計1泊以上",
+      "visits_n": 748,
+      "spend_n": 667,
+      "mean_yen": 57317.21741696252,
+      "reference_visitors": 186928.11430763028,
+      "reference_yen": 10714199369.113268,
+      "status": "pass"
     }
   ],
-  "unchangedControlAndRenderFunctions": 29,
-  "testSuites": [
-    {
-      "name": "loader_autoload",
-      "passed": 23,
-      "failed": 0
-    },
-    {
-      "name": "hosted_autoload",
-      "passed": 9,
-      "failed": 0
-    },
-    {
-      "name": "deployment_contract",
-      "passed": 8,
-      "failed": 0
-    },
-    {
-      "name": "hosted_ui",
-      "passed": 12,
-      "failed": 0
-    },
-    {
-      "name": "pages_fallback",
-      "passed": 9,
-      "failed": 0
-    }
+  "csv_files": 36,
+  "status": "pass",
+  "checks": [
+    "8 main views rendered",
+    "CSV summary and matching comparison rows match",
+    "quarter and route spending sample counts sum to overall n"
   ],
-  "passedTestCount": 61,
-  "failedTestCount": 0,
-  "defaultConditions": {
-    "view": "overview",
-    "targets": [
-      13
-    ],
-    "countries": [],
-    "periods": [
-      "2025Q1",
-      "2025Q2",
-      "2025Q3",
-      "2025Q4"
-    ]
-  },
-  "discovery": {
-    "normalGitHubPages": "Public repository contents; Pages metadata optional with default/root/docs/gh-pages fallback on 404",
-    "filenamePattern": "YYYYQn.json or YYYYQn.json.gz immediately inside data/",
-    "manifest": "Optional inventory-independent integrity metadata",
-    "metadataCache": "no-store",
-    "quarterCache": "no-cache with Git blob SHA URL key",
-    "onFailure": "Abort startup or retain prior dataset on reload; no incomplete manifest-only fallback"
-  },
-  "verification": "Actual nine-quarter files and regression fixtures; patched local HTML additionally validated with live public GitHub API and Pages data in jsdom.",
-  "livePublicSiteValidation": {
-    "siteURL": "https://asawi-kanko.github.io/inbound-travel-flow/",
-    "records": 229660,
-    "quarters": 9,
-    "discoveryMethod": "contents-fallback",
-    "requests": [
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/manifest.json",
-        "status": 200
-      },
-      {
-        "url": "https://api.github.com/repos/asawi-kanko/inbound-travel-flow/pages",
-        "status": 404
-      },
-      {
-        "url": "https://api.github.com/repos/asawi-kanko/inbound-travel-flow/contents/data",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2024Q2.json.gz?v=b181295dc26f663a4781b8a9aca810fc7f076358",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2024Q3.json.gz?v=e66aac72cf1d86d3dde20505ac6e8c8c4571386c",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2024Q4.json.gz?v=57ccd116736dc38029f03bbad19e613f5452b9f8",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q1.json.gz?v=faaf790986db6fe652e107996ec23487ef7a3e7d",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q2.json.gz?v=dea66de58517cc89b1295efff28b64ec721f7ac4",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q3.json.gz?v=897fa905f11e5af1b81b4187fe5e6a6f42d9efc0",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2025Q4.json.gz?v=72284bc75641957b89ec4b828602d120c65a1ebc",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2026Q1.json.gz?v=7d0178a7339c43ba93136748a28ed2df9fca5bc1",
-        "status": 200
-      },
-      {
-        "url": "https://asawi-kanko.github.io/inbound-travel-flow/data/2026Q2.json.gz?v=a82317e2b42dce0f3bc00d8d63e635ce9059b5f9",
-        "status": 200
-      }
-    ],
-    "defaultYear": 2025,
-    "remoteFilesModified": false
-  },
-  "limitations": [
-    "The user GitHub repository has not been changed or deployed.",
-    "Browser pixel rendering is not tested.",
-    "Public API rate limits apply; private repositories require a different delivery mechanism.",
-    "Custom domains require a one-time repository setting; custom workflows and ambiguous publishing branches require explicit branch and data path."
-  ],
-  "artifacts": {
-    "indexSha256": "3dab89d6fad0dc789c7be8dcafc01d9ca75715d7ae11e2cf44b3df7b59cd3b78",
-    "indexBytes": 361473
-  }
+  "excluded": [
+    "GitHub deployment",
+    "source CSV conversion",
+    "official estimate accuracy"
+  ]
 }

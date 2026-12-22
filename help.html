@@ -1,162 +1,302 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>配置・更新ガイド｜INBOUND TRAVEL FLOW</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",Meiryo,sans-serif;line-height:1.85;color:#193c50;background:#f4f7f8;margin:0;padding:30px 18px}main{max-width:980px;margin:auto;background:#fff;padding:36px;border:1px solid #dde7eb;border-radius:14px}h1{font-size:27px;line-height:1.5}h2{font-size:21px;border-left:4px solid #ba9143;padding-left:13px;margin-top:42px}h3{font-size:17px;margin-top:28px}a{color:#287fa3}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow:auto}th,td{border:1px solid #dde7eb;padding:10px 13px;text-align:left;vertical-align:top}th{background:#edf6fa}code{background:#f0f5f7;padding:2px 5px;border-radius:3px;font-size:.9em;word-break:break-all}pre{overflow:auto;background:#f0f5f7;padding:16px}pre code{word-break:normal}li{margin:7px 0}p{margin:14px 0}.back{display:inline-block;margin-bottom:20px;font-weight:650}strong{color:#193c50}@media(max-width:600px){main{padding:20px}h1{font-size:22px}}@media print{body{background:#fff;padding:0}main{border:0;padding:0}.back{display:none}h2{break-after:avoid}table{font-size:11px}}</style><main><a class="back" href="./index.html">← 分析画面へ戻る</a><h1 id="inbound-travel-flow-v142--配置更新ガイド">INBOUND TRAVEL FLOW
-v1.4.2 — 配置・更新ガイド</h1>
-<p>更新日：2026年12月14日</p>
-<p><strong><code>data/</code>
-に追加した四半期ファイルを、ページを開くたびに自動で検出して読み込む版です。</strong>
-v1.2の画面・分析内容、9つのタブ、初期条件、リポジトリの構成は維持しています。v1.4／v1.4.1からの更新は、ルートの
-<code>index.html</code>
-を差し替えれば完了します。今後、新しい四半期を追加する際は、その期の変換済みファイルだけを
-<code>data/</code> に登録できます。</p>
-<h3
-id="v141で発生した読み込みエラーの修正">v1.4.1で発生した読み込みエラーの修正</h3>
-<p>v1.4.1では、GitHub
-Pagesの公開設定APIが404を返すと、サイトと四半期ファイルが正常に公開されていても「公開リポジトリを確認できません」と表示していました。v1.4.2では、この設定取得を必須にせず、ファイル一覧APIを直接使用して読み込みを続けます。</p>
-<p>今回の <code>main</code>
-ブランチ・ルート配置では、<strong>修正版のHTMLを差し替えるだけで対応できます。リポジトリの公開設定の変更や、データの再変換は不要です。</strong>
-今回の構成では、HTML内のリポジトリ名などを編集する必要もありません。</p>
-<h2 id="1-現在のv14v141から更新する">1.
-現在のv1.4／v1.4.1から更新する</h2>
-<p>すでに <code>data/2026Q2.json.gz</code>
-をGitHubに登録している場合は、そのファイルを再変換・再登録する必要はありません。</p>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>操作と更新ガイド | INBOUND TRAVEL FLOW v1.5.2</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;font:16px/1.85 system-ui,sans-serif;color:#263f53;overflow-wrap:anywhere}main{width:min(100%,1020px);margin:auto;padding:clamp(16px,4vw,50px);background:white}header{background:#203c66;border-bottom:4px solid #c59b48;padding:16px 5%;color:white;font-weight:bold}header a{color:white;float:right}a{color:#106b90}h1{font-size:clamp(23px,4vw,36px);line-height:1.25;color:#1e3966}h2{font-size:22px;margin-top:2em;border-left:5px solid #c59b48;padding-left:14px;color:#244779}h3{font-size:18px}th,td{padding:10px 14px;border-bottom:1px solid #d4e1e9;text-align:left;min-width:105px}th{color:white;background:#235474}tr:nth-child(even){background:#f1f7fa}table{display:block;overflow:auto;border-collapse:collapse;font-size:14px}code{background:#eff6fb;padding:3px}li{margin-bottom:.5em}details{padding:14px;background:#f5f9fc;margin:16px 0}summary{font-weight:bold;color:#244779;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:14px;background:#eef7fc;padding:16px;font-size:14px}nav a{text-decoration:none}
+</style><header id="top"><a href="index.html">分析に戻る →</a>操作と更新ガイド</header><main><h1 id="inbound-travel-flow-v152">INBOUND TRAVEL FLOW v1.5.2</h1>
+<p>観光庁「インバウンド消費動向調査」のB1地域調査個票を使い、訪日旅行者の周遊・宿泊・消費をブラウザで分析するアプリです。訪問順は調査回答に基づきます。地図の線は訪問地のつながりを示し、実際の道路や通過地点は表しません。</p>
+<p><a href="https://asawi-kanko.github.io/inbound-travel-flow/">分析サイト</a> ・ <a href="https://github.com/asawi-kanko/inbound-travel-flow">リポジトリ</a> ・ <a href="https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html">観光庁の調査ページ</a></p>
+<p><a href="index.html">分析を開く</a> ・ <a href="#check">計算と検証結果</a> ・ <a href="tools/index.html">データ変換</a></p>
+<nav><a href="#guide">操作方法</a><a href="#calc">消費額</a><a href="#deploy">公開と更新</a><a href="#check">検証結果</a></nav><h2 id="今回の変更">今回の変更</h2>
+<p>「市場の全体像」「ルートランキング」「消費比較・宿泊」「市場・期間比較」で消費額の集計方法を共有します。いずれかで切り替えると、画面を移動しても同じ設定が続きます。初期値は「直接支出のみ」です。複数県を選んだ場合は、消費額を確認する県も共有します。</p>
+<p>周遊フローで選んだ前後の訪問地は、消費比較の各タブと市場・期間比較にも適用します。以前の版で周遊条件を無視していた比較を再現するには、先に「絞り込みを解除」を押してください。</p>
+<h2 id="guide">最初の操作</h2>
 <ol type="1">
-<li>配布した修正版の <code>index.html</code>
-を保存します。サイト用ZIPから取り出す場合は、展開した
-<code>github_pages</code> の直下にあります。</li>
-<li>GitHubで現在のリポジトリを開き、公開元のブランチと、現在の
-<code>index.html</code> がある階層を開きます。これまでの標準配置では
-<code>main</code> ブランチの一番上です。</li>
-<li><strong>Add file → Upload files</strong> を選び、修正版の
-<code>index.html</code>
-をアップロードします。<code>index (1).html</code>
-などに名前を変えず、既存と同じパスを上書きします。</li>
-<li><strong>Commit changes</strong>
-で保存します。ブランチ保護を利用している場合は、変更提案を作成し、確認後に公開元のブランチへマージします。</li>
-<li>GitHub
-Pagesのデプロイが完了したら、今までのサイトURLを開き直します。古い画面が残る場合は、ブラウザの強制再読み込みを行います。</li>
-<li>左下の版数が <code>v1.4.2</code> になり、「データ・集計設定」に
-<strong>9四半期・229,660回答</strong>
-が表示されることを確認します。これは、既存8四半期と添付の2026年4～6月データを配置した場合の値です。</li>
+<li>「市場の全体像」で対象地域・国籍・調査期間を選びます。初期の対象地域は東京都です。保存条件を復元した場合はその設定が優先されます。</li>
+<li>必要に応じて「詳細条件」で旅行目的、手配方法、訪日回数、宿泊条件、入出国空海港などを指定します。訪日回数は複数選択できます。</li>
+<li>「消費額の集計方法」で直接支出のみ、またはパッケージ配分込み（推計）を選びます。</li>
+<li>「周遊フロー」で訪問地を選ぶと、同じ旅行の前後の行き先を確認できます。同じ段をShift＋クリックすると複数候補のいずれか、異なる段の選択は両方を満たす旅行に絞ります。</li>
+<li>条件を再利用するには「条件を保存」を使います。CSVには集計条件が付くので、比較の際には表の上部も確認してください。</li>
 </ol>
-<p>リポジトリの作り直しや、通常のGitHub
-Pagesの設定変更は不要です。既存の
-<code>data/</code>、<code>tools/</code>、<code>local/</code>
-はそのまま使えます。サイト用ZIPを一式更新する場合も、展開後の
-<code>github_pages</code>
-の<strong>中身</strong>を現在の公開元へ配置します。</p>
-<p>通常の <code>https://ユーザー名.github.io/リポジトリ名/</code>
-では、参照先を自動判別します。独自ドメイン、カスタムGitHub
-Actionsで公開している場合は、第5節の初回設定を確認してください。</p>
-<h3 id="画面と分析の初期条件">画面と分析の初期条件</h3>
-<p>明示的に保存した条件がない場合は、<strong>「市場の全体像」・東京都・全市場・直近の完全な暦年</strong>で開きます。今回の完全な暦年は2025年です。2026年4～6月が読み込まれていても、初期の分析対象は2025年のままです。2026年を分析するときは、上部の「調査期間」で対象の四半期を選択してください。</p>
-<p>周遊フローで選んだ同じ旅行者を消費分析へ引き継ぐ機能、国別・県別・国×県・四半期別の消費比較、パッケージ料金の県内配分推計、訪日回数8区分の複数選択、チェックリストのスクロール位置の維持は従来どおり利用できます。</p>
-<h2 id="2-リポジトリの構成と今回のデータ">2.
-リポジトリの構成と今回のデータ</h2>
-<p>ルートの
-<code>index.html</code>、<code>data/</code>、<code>tools/</code>、<code>local/</code>
-という構成は変更していません。HTML内に回答データは埋め込みません。</p>
+<h2 id="画面の使い分け">画面の使い分け</h2>
 <table>
 <thead>
 <tr class="header">
-<th>パス</th>
-<th>役割</th>
+<th>画面</th>
+<th>確認できること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>市場の全体像</td>
+<td>選択した旅行者の規模、泊数、消費額と費目別内訳、同時訪問県</td>
+</tr>
+<tr class="even">
+<td>周遊フロー</td>
+<td>選択地域の直前・直後の訪問地と組み合わせ</td>
+</tr>
+<tr class="odd">
+<td>周遊マップ</td>
+<td>訪問地間の関係を地図上で確認</td>
+</tr>
+<tr class="even">
+<td>ルートランキング</td>
+<td>上部は全対象旅行の消費額。表と詳細はルートごとの単価・参考規模。表示件数や順位を変えても上部の値は維持</td>
+</tr>
+<tr class="odd">
+<td>消費比較・宿泊</td>
+<td>サマリー、宿泊、支出内訳、国別比較、都道府県別比較、国×県、四半期比較</td>
+</tr>
+<tr class="even">
+<td>空海港分析</td>
+<td>入国・出国に利用した空海港の組み合わせ</td>
+</tr>
+<tr class="odd">
+<td>市場・期間比較</td>
+<td>上部は現在の条件。比較表は国籍・四半期・訪日回数・旅行手配方法のうち、比較軸に選んだ項目だけ指定を外して行別に再集計</td>
+</tr>
+<tr class="even">
+<td>データ・集計設定</td>
+<td>読み込み済みの四半期・回答数、データ追加、集計方法</td>
+</tr>
+</tbody>
+</table>
+<h2 id="calc">消費額の読み方</h2>
+<table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>直接支出のみ</th>
+<th>パッケージ配分込み（推計）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1人あたり県内消費額</td>
+<td>県内6費目が有効な回答の加重平均</td>
+<td>直接支出と県内配分額がともに有効な回答について、両者の合計を加重平均</td>
+</tr>
+<tr class="even">
+<td>内訳</td>
+<td>費目ごとに有効な回答</td>
+<td>合計と同じ回答者による6費目と配分額</td>
+</tr>
+<tr class="odd">
+<td>参考総額の対象</td>
+<td>対象県の推計来訪者数</td>
+<td>配分額が判明する推計来訪者数。個別手配の0円を含む</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>県内6費目は宿泊・飲食・域内交通・娯楽等サービス・買物・その他です。国際往復運賃と都道府県間交通費は含めません。</li>
+<li>単価は補正済み支出額を県別第二相ウェイトで加重平均します。参考総額は、単価に算定対象の第一相推計来訪者数を掛けます。人数表示を「回答件数」に変えても消費額の計算は変わりません。</li>
+<li>パッケージ料金の県内配分は観光・レジャー目的のパック客を対象にしたアプリ独自の推計です。旅行代金、宿泊情報、四半期別の費用構成や県別の宿泊単価等を使います。配分できない回答は0円とせず除外します。両方式で対象が異なるため、単価や参考総額の差額は配分額と一致しない場合があります。</li>
+<li>1回答は1回の訪日旅行です。再訪をまたいだ実人数ではありません。平均泊数は日帰りの0泊を含め、泊数不明を除いて第一相ウェイトで集計します。</li>
+<li>複数県選択時は、選択県のいずれかを訪れた旅行を対象とし、エリア泊数は選択県の合計です。消費額は指定した1県の来訪者について計算します。県別比較の宿泊条件は選択エリア内ではエリア合計、エリア外では各県で判定します。周遊の前後条件を指定した場合は先に対象エリアの宿泊条件と周遊条件で絞ります。</li>
+<li>各県・各ルート・四半期の人数や単価の単純合計から全体値は求められません。少数回答や配分算定率の低い区分は参考値として扱い、実効標本数も確認してください。「—」は算定できない値です。</li>
+</ul>
+<h3 id="数値を照合する例">数値を照合する例</h3>
+<p>石川県、台湾、2025年7月～2026年6月の4四半期を指定し、その他の絞り込みを解除します。検証に使用したデータでの表示例です。</p>
+<table>
+<thead>
+<tr class="header">
+<th>集計方法</th>
+<th style="text-align: right;">有効回答</th>
+<th style="text-align: right;">1人あたり</th>
+<th style="text-align: right;">総額算定対象</th>
+<th style="text-align: right;">参考総額</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>直接支出のみ</td>
+<td style="text-align: right;">711件</td>
+<td style="text-align: right;">38,246円</td>
+<td style="text-align: right;">200,589人回</td>
+<td style="text-align: right;">76.7億円</td>
+</tr>
+<tr class="even">
+<td>パッケージ配分込み</td>
+<td style="text-align: right;">679件</td>
+<td style="text-align: right;">56,020円</td>
+<td style="text-align: right;">190,964人回</td>
+<td style="text-align: right;">約107億円</td>
+</tr>
+</tbody>
+</table>
+<p>配分込みの内訳は直接支出39,081円と配分推計16,939円です。配分不明の32件を除いた共通の回答から算出しています。</p>
+<p>市場の全体像、ルートランキングの上部、消費比較・宿泊のサマリー、市場・期間比較の上部で同じ単価を確認できます。国別比較は石川県の台湾行、都道府県別比較は国籍を台湾にした石川県行で確認します。費目は合計、指標は1人当たり単価を選んでください。上位のグラフに表示されない場合は「全件の比較表」を開きます。</p>
+<h2 id="deploy">公開版の更新</h2>
+<p>更新ZIPには本体、説明書、検証結果、変換ツールを収録しています。既存の <code>data/</code> は残します。ルートの本体と <code>tools/</code> 内の変換ツールは同名なので階層を維持してください。先頭にドットのない <code>nojekyll</code> がある場合は、空の設定用ファイルであることを確認して <code>.nojekyll</code> に改名します。</p>
+<ol type="1">
+<li>公開元ブランチのルートで <strong>Add file → Upload files</strong> を選びます。</li>
+<li>ZIPを展開し、中身を階層ごとアップロードします。隠しファイルの .nojekyll は既存のものがあれば維持します。<strong>Commit changes</strong> で保存します。ブランチ保護がある場合は変更をマージします。</li>
+<li>公開処理後にサイトを再読み込みし、左下の版数と「データ・集計設定」の収録期間を確認します。古い表示が残る場合は Ctrl＋F5 を使います。</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>配置</th>
+<th>用途</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>index.html</code></td>
-<td>v1.2と同じ画面・分析。<code>data/</code>
-の四半期ファイル一覧を確認して全期を自動読込</td>
+<td>画面・集計・データ読み込みを含む本体</td>
 </tr>
 <tr class="even">
-<td><code>data/manifest.json</code></td>
-<td>変換済みファイルの照合情報。新規期の追加時に一覧を手作業で更新する必要はない</td>
-</tr>
-<tr class="odd">
-<td><code>data/2024Q2.json.gz</code> ～
-<code>data/2026Q2.json.gz</code></td>
-<td>四半期ごとの加工済み分析データ。今回9ファイル</td>
-</tr>
-<tr class="even">
-<td><code>tools/index.html</code></td>
-<td>ブラウザで使うデータ変換・更新ツール。v1.4のツールを継続利用</td>
-</tr>
-<tr class="odd">
-<td><code>tools/cli/convert_cli.js</code></td>
-<td>同じ変換を行うコマンドライン版</td>
-</tr>
-<tr class="even">
-<td><code>tools/cli/engine.js</code>、<code>tools/cli/analysis_data.js</code></td>
-<td>コマンドライン版の読込・正規化・保存処理</td>
-</tr>
-<tr class="odd">
-<td><code>local/index.html</code></td>
-<td>手元のファイルを選んで分析する画面。初期データは空</td>
-</tr>
-<tr class="even">
-<td><code>help.html</code></td>
-<td>この配置・更新ガイドをブラウザで読むページ</td>
-</tr>
-<tr class="odd">
 <td><code>README.md</code></td>
-<td>このガイド</td>
+<td>この説明書</td>
+</tr>
+<tr class="odd">
+<td><code>help.html</code></td>
+<td>アプリから開く操作・配置ガイド</td>
 </tr>
 <tr class="even">
 <td><code>DATA_METHODS.md</code></td>
-<td>加工の内容、集計上の定義、利用上の注意</td>
+<td>変数、集計式、配分方法と注意事項</td>
 </tr>
 <tr class="odd">
-<td><code>VALIDATION.json</code></td>
-<td>検証結果の要約</td>
+<td><code>VALIDATION.md</code></td>
+<td>検証条件と結果</td>
 </tr>
 <tr class="even">
+<td><code>VALIDATION.json</code></td>
+<td>同検証の数値と対象本体のハッシュ。分析用データとは別にルートに配置</td>
+</tr>
+<tr class="odd">
 <td><code>.nojekyll</code></td>
-<td>静的ファイルとして配信するための設定ファイル</td>
+<td>静的配信用の空ファイル</td>
+</tr>
+<tr class="even">
+<td><code>data/YYYYQn.json.gz</code> または <code>data/YYYYQn.json</code></td>
+<td>変換済みの四半期データ</td>
+</tr>
+<tr class="odd">
+<td><code>data/manifest.json</code></td>
+<td>既存の照合情報。新規四半期の検出には一覧を使用</td>
+</tr>
+<tr class="even">
+<td><code>tools/index.html</code></td>
+<td>変換・更新ツール。データ形式は従来と共通</td>
 </tr>
 </tbody>
 </table>
-<h3 id="同梱済みデータ">同梱済みデータ</h3>
+<h3 id="新しい四半期の追加">新しい四半期の追加</h3>
+<ol type="1">
+<li><a href="tools/index.html">変換ツール</a>で「既存の分析データを引き継ぐ」を選択せず、新規四半期のB1個票CSVを変換します。</li>
+<li>出力ZIPを展開し、該当期のファイルだけを既存の <code>data/</code> 直下に配置します。例として2026年7～9月なら <code>2026Q3.json.gz</code> です。</li>
+<li>新規期のみのZIPに入っているマニフェストで既存の <code>manifest.json</code> を上書きしないでください。公開処理後にページを開き直すか、「参照データを再読み込み」を使います。必要に応じて調査期間の選択にも追加します。</li>
+</ol>
+<p><strong>既存期の訂正</strong>では、同じ四半期のファイルを差し替えます。マニフェスト記載済みの期は照合情報も合わせて更新してください。全期間を再生成するときはマニフェストにない追加済みの期も含めます。</p>
+<h3 id="読み込みに失敗したとき">読み込みに失敗したとき</h3>
+<ul>
+<li>同じ四半期の圧縮版と非圧縮版を重複して置かず、ファイル名と階層を確認します。例として <code>data/data/</code> は検出対象外です。</li>
+<li>GitHub Pagesでは公開元のファイル一覧を利用します。公開元のブランチや配置、GitHub APIの利用制限、公開処理の完了を確認します。独自ドメインではHTMLの <code>inbound-github-repository</code> に <code>owner/repository</code> を指定できます。</li>
+<li>PCでHTMLを直接開く場合、フォルダの自動検出は行われません。手動で分析データを読み込むか、ファイル一覧を返せるローカルサーバーで利用します。</li>
+</ul>
+<h2 id="データの取扱いと出典">データの取扱いと出典</h2>
+<p>観光庁「インバウンド消費動向調査」B1地域調査の個票を用いた独自集計です。パッケージ配分と参考総額は観光庁の公式公表値とは区別してください。地図の境界には <a href="https://www.naturalearthdata.com/">Natural Earth</a> のデータを簡略化して使用しています。</p>
+<p>変換後も旅行単位の記録が含まれます。JSON化や圧縮だけで匿名の集計表になるわけではありません。公開リポジトリと公開サイトに配置したファイルは第三者が取得できます。元のCSVは掲載せず、変換後のデータについても提供条件と公開範囲を確認し、公開が認められたものだけを配置してください。</p>
+<section id="check"><h2 id="検証結果-v152">検証結果 v1.5.2</h2>
+<p>2026年12月22日実施 ｜ <strong>4条件すべてで集計結果が一致</strong></p>
+<h2 id="照合結果">照合結果</h2>
+<p>台湾市場、2025年7月～2026年6月、消費対象は石川県。指定のない条件は全件です。周遊条件のテストではフロー左端の入国地点（内部ID <code>entry:1790003</code>）を選択しました。</p>
 <table>
 <thead>
 <tr class="header">
-<th>四半期</th>
+<th>条件</th>
+<th style="text-align: right;">来訪回答</th>
+<th style="text-align: right;">支出回答</th>
+<th style="text-align: right;">1人あたり</th>
+<th style="text-align: right;">総額算定対象</th>
+<th style="text-align: right;">参考総額</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>直接支出のみ</td>
+<td style="text-align: right;">761件</td>
+<td style="text-align: right;">711件</td>
+<td style="text-align: right;">38,246円</td>
+<td style="text-align: right;">200,589人回</td>
+<td style="text-align: right;">76.7億円</td>
+</tr>
+<tr class="even">
+<td>配分込み</td>
+<td style="text-align: right;">761件</td>
+<td style="text-align: right;">679件</td>
+<td style="text-align: right;">56,020円</td>
+<td style="text-align: right;">190,964人回</td>
+<td style="text-align: right;">107.0億円</td>
+</tr>
+<tr class="odd">
+<td>配分込み・直前が小松空港（入国）</td>
+<td style="text-align: right;">197件</td>
+<td style="text-align: right;">174件</td>
+<td style="text-align: right;">101,658円</td>
+<td style="text-align: right;">43,378人回</td>
+<td style="text-align: right;">44.1億円</td>
+</tr>
+<tr class="even">
+<td>配分込み・富山と石川の合計1泊以上</td>
+<td style="text-align: right;">748件</td>
+<td style="text-align: right;">667件</td>
+<td style="text-align: right;">57,317円</td>
+<td style="text-align: right;">186,928人回</td>
+<td style="text-align: right;">107.1億円</td>
+</tr>
+</tbody>
+</table>
+<p>配分込みでは、配分不明の回答を除きます。全来訪者に対する直接支出の平均と、共通標本で求めた直接支出の平均は異なります。</p>
+<h2 id="検証手順と範囲">検証手順と範囲</h2>
+<ol type="1">
+<li>同梱の本体をローカルのChromiumで開き、既存の9四半期を一覧から読み込みました。8つのメイン画面の表示時にブラウザのエラーは記録されませんでした。</li>
+<li>上記4条件で各9画面から計36本のCSVを出力しました。市場の全体像、ルートランキング上部、市場・期間比較上部の単価、支出回答数、参考総額を消費サマリーと照合しました。</li>
+<li>支出内訳の合計単価、市場・期間比較の台湾行の単価、国別・県別・国×県の該当行の単価、回答数、参考総額を照合しました。順位は全件を対象とし、ルート別と四半期別それぞれの支出回答数の合計も照合しました。</li>
+</ol>
+<h3 id="読み込みデータ">読み込みデータ</h3>
+<table>
+<thead>
+<tr class="header">
+<th>期間</th>
 <th style="text-align: right;">回答件数</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>2024年4～6月</td>
+<td>2024Q2</td>
 <td style="text-align: right;">26,078</td>
 </tr>
 <tr class="even">
-<td>2024年7～9月</td>
+<td>2024Q3</td>
 <td style="text-align: right;">25,783</td>
 </tr>
 <tr class="odd">
-<td>2024年10～12月</td>
+<td>2024Q4</td>
 <td style="text-align: right;">25,594</td>
 </tr>
 <tr class="even">
-<td>2025年1～3月</td>
+<td>2025Q1</td>
 <td style="text-align: right;">25,361</td>
 </tr>
 <tr class="odd">
-<td>2025年4～6月</td>
+<td>2025Q2</td>
 <td style="text-align: right;">25,041</td>
 </tr>
 <tr class="even">
-<td>2025年7～9月</td>
+<td>2025Q3</td>
 <td style="text-align: right;">25,400</td>
 </tr>
 <tr class="odd">
-<td>2025年10～12月</td>
+<td>2025Q4</td>
 <td style="text-align: right;">25,514</td>
 </tr>
 <tr class="even">
-<td>2026年1～3月</td>
+<td>2026Q1</td>
 <td style="text-align: right;">25,812</td>
 </tr>
 <tr class="odd">
-<td>2026年4～6月</td>
+<td>2026Q2</td>
 <td style="text-align: right;">25,077</td>
 </tr>
 <tr class="even">
@@ -165,264 +305,317 @@ Actionsで公開している場合は、第5節の初回設定を確認してく
 </tr>
 </tbody>
 </table>
-<p>既存8四半期のファイルに、今回提供された <code>2026Q2.json.gz</code>
-を追加しています。従来の8四半期を記載した <code>manifest.json</code>
-を変更しない状態でも、新しい期が検出・読込される構成です。四半期別圧縮ファイルは合計15,108,290バイトで、各ファイルは約1.5～1.8MBです。元のCSVは同梱していません。</p>
-<h2 id="3-自動読み込みの仕組み">3. 自動読み込みの仕組み</h2>
-<p>公開リポジトリのGitHub
-Pagesでは、ページを開くたびに次の処理を行います。</p>
+<h2 id="結果の適用範囲">結果の適用範囲</h2>
+<p>集計画面間の整合性を確認した結果です。公開サーバーの稼働状況、元CSVの再変換、観光庁の公表値との一致、推計モデルの統計的精度は今回の検証対象外です。新しい期を追加してもこの報告書は自動更新されません。</p>
+<p><a href="VALIDATION.json">機械可読版と本体の照合用ハッシュ</a> ・ <a href="#methods">集計方法</a> ・ <a href="#top">操作方法</a></p>
+</section><details id="methods"><summary>詳しい集計式とデータ仕様</summary><h1 id="分析データの加工仕様集計方法-v152">分析データの加工仕様・集計方法 v1.5.2</h1>
+<p>出典：<strong>観光庁「インバウンド消費動向調査」個票データ</strong>。</p>
+<p>B1地域調査の個票を使い、周遊・消費・宿泊を分析します。本体の版はv1.5.2です。変換形式とパッケージ推計モデルの識別子は互換性のため維持しています。</p>
+<p>このファイルでいう「無損失」「可逆」は、<strong>v1.2のCSV読込処理が作る正規化済みの分析データに対して</strong>の性質です。元CSVの全列・文字列表現をそのまま保存する形式ではありません。</p>
+<h2 id="1-入力データと処理の流れ">1. 入力データと処理の流れ</h2>
+<p>今回の配布対象は2024年4–6月期から2026年4–6月期までの9四半期、合計229,660回答です。従来の8四半期・204,583回答に、提供された2026年4–6月期の25,077回答を追加しています。1回答を1回の訪日旅行として扱います。同じ個人の旅行を四半期をまたいで名寄せ・追跡する仕組みはありません。</p>
 <ol type="1">
-<li>サイトURLからリポジトリを判別します。ブランチ・データパスを明示設定している場合は、その設定を使用します。</li>
-<li>公開設定を取得できる場合は、そのブランチと公開ディレクトリのファイル一覧を取得します。公開設定APIが404を返す場合は、Contents
-APIを直接使用し、既定ブランチの公開相対パス、<code>docs/</code>
-配下、必要に応じて <code>gh-pages</code>
-ブランチを確認します。通常のルート配置では <code>data/</code>、続いて
-<code>docs/data/</code> が候補です。</li>
-<li><code>YYYYQn.json.gz</code> または <code>YYYYQn.json</code>
-という名前のファイルを、サイト自身の <code>data/</code>
-から読み込みます。例は
-<code>2026Q2.json.gz</code>、<code>2026Q3.json.gz</code>、<code>2027Q1.json</code>
-です。</li>
-<li>ファイル内容、四半期、データ形式、回答件数を検証し、全対象ファイルの処理が成功してから分析画面へ反映します。</li>
+<li>全国の1四半期分のB1地域調査CSVを読み込みます。UTF-8とCP932／Shift_JISを判別し、列名から必要な変数を取得します。</li>
+<li>v1.2の <code>FlowEngine.parseCSV</code> で、必要項目の抽出、コードの統一、欠測値の処理、県別支出への費目別比推定係数の適用を行います。</li>
+<li>正規化済みの1回答16項目を、四半期共通の <code>q</code> と回答ごとの15項目に分けます。項目名を各行に繰り返す代わりに、固定順序の配列で保存します。</li>
+<li>JSONをgzip圧縮し、四半期ごとの <code>YYYYQn.json.gz</code> を作成します。manifestに期間、回答件数、サイズ、圧縮前後のSHA-256を記録します。</li>
+<li>アプリが <code>data/</code> の一覧から対象の四半期ファイルを検出し、各ファイルを検証・復元して全国の全収録期を結合し、元の分析エンジンへ渡します。パッケージ配分モデルは、結合した全国データから四半期ごとに準備します。</li>
 </ol>
-<p>年・四半期のリストをHTMLに固定していないため、後から追加した過去期や将来の四半期も対象になります。対象は
-<strong><code>data/</code>
-直下の四半期ファイル</strong>です。<code>manifest.json</code>、その他の補助JSON、サブディレクトリ、変換前CSVは回答データとして取り込みません。変換ツールが付けた四半期のファイル名をそのまま使ってください。</p>
-<p><code>manifest.json</code>
-に記載された期は、そのJSON内容を照合します。一覧にない新しい期も、対応するデータ形式として検証して取り込みます。公開元のファイル情報との照合も行い、デプロイ途中の食い違いなどを検出します。ファイル一覧を取得できない場合や、対象期のファイルが壊れている場合に、一部の期を黙って省いて完了扱いにすることはありません。</p>
-<p><strong>同じ四半期の <code>.json</code> と <code>.json.gz</code>
-を両方置かないでください。</strong>
-同一期の重複を検出した場合は、二重計上を防ぐためにエラーを表示します。</p>
-<h3 id="githubへの通信">GitHubへの通信</h3>
-<p>GitHub
-APIで取得するのは、公開設定とファイル一覧です。分析データ本体はサイトの
-<code>data/</code>
-から取得し、ブラウザ内で分析します。入力した個票CSVや分析中の回答データをGitHub
-APIへ送信する処理はありません。アクセストークンの設定も不要です。</p>
-<p>通常のルート配置は1回の起動につきGitHub
-APIへ約2回アクセスします。公開元の候補を確認する場合は、その分だけ増えます。未認証APIの上限は、同じ送信元IPアドレスから原則1時間60リクエストです。制限や通信エラーでファイル一覧を確認できない場合は、その旨を表示します。古い一覧だけを使って「全期読込済み」と表示することはありません。</p>
-<p>仕様の根拠：<a
-href="https://docs.github.com/en/rest/pages/pages">GitHub Pages
-API</a>、<a
-href="https://docs.github.com/en/rest/repos/contents">ファイル一覧API</a>、<a
-href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">API利用上限</a>。</p>
-<h2 id="4-今後新しい四半期を追加する">4.
-今後、新しい四半期を追加する</h2>
-<p><strong>新しい期のCSVだけを変換し、作成した四半期ファイルだけを追加すれば更新できます。</strong>
-過去のCSVの選択、既存期の再変換、HTMLの編集、<code>manifest.json</code>
-への手書き追記は不要です。</p>
-<ol type="1">
-<li>サイトの「データ・集計設定」から
-<strong>データ変換・更新ツール</strong>
-を開きます。手元に保存したv1.4の変換ツールでも利用できます。</li>
-<li><strong>「既存の分析データを引き継ぐ」は選択せず</strong>、新たに追加する四半期のB1個票CSVを選びます。複数の新規期をまとめて選ぶこともできます。</li>
-<li><strong>分析データを作成 → 分析データZIPを保存</strong>
-を実行し、ZIPを展開します。</li>
-<li>展開した <code>data</code>
-の中から、新しい期のファイルを取り出します。例えば2026年7～9月なら
-<code>2026Q3.json.gz</code> です。</li>
-<li>GitHubで既存リポジトリの <strong><code>data</code>
-フォルダを開いてから、Add file → Upload files</strong>
-を選び、そのファイルを追加してコミットします。<code>data/data/</code>
-という二重の階層を作らないようにします。</li>
-<li>Pagesのデプロイ完了後、分析サイトを開き直します。「データ・集計設定」の期間一覧に新しい期が増えたことを確認します。開いたままの画面では
-<strong>参照データを再読み込み</strong> でも取得できます。</li>
-</ol>
-<p>追加時に、GitHub上の既存の四半期ファイルを削除する必要はありません。新規期だけを変換したZIPに入っている
-<code>manifest.json</code>
-も、この追加操作ではアップロード不要です。手元では、変換した四半期ファイルとZIPを保管してください。</p>
-<p>v1.4の変換ツールや、そこから出力される更新説明には「既存データを引き継ぎ、manifestと各期を同時更新する」という従来手順が残っています。<strong>v1.4.2の分析サイトに新しい期を追加する場合は、この節の手順を利用できます。</strong>
-変換形式は共通のため、ツールの入れ替えは不要です。</p>
-<h3
-id="同じ四半期の内容を修正差し替えする場合">同じ四半期の内容を修正・差し替えする場合</h3>
-<p>同じ名前の四半期ファイルを上書きします。対象期が既存の
-<code>manifest.json</code>
-に記載されている場合は、照合情報も新しい内容に合わせる必要があるため、<strong>その期を変換した結果の
-<code>manifest.json</code>
-も同じ変更で更新</strong>してください。ハッシュや回答件数を手書きで直す必要はありません。</p>
-<p>既存期をまとめて引き継ぐ従来の変換方法も利用できます。ただし、変換ツールの引き継ぎ対象は、選択した
-<code>manifest.json</code>
-に記載された期間です。今回のようにmanifest未登録の新規期があるフォルダを選ぶ場合、引き継ぎ一覧に全期間が入っているか確認してください。新規期の追加には、上記の単期変換・単期アップロードの方法が簡単です。</p>
-<p>今後、調査票の変数やコード体系が変わった場合は、対応する変換・分析エンジンの更新が必要になることがあります。現在と同じB1形式の四半期追加は、今回の自動読み込みに対応しています。</p>
-<h2 id="5-公開先に応じた初回設定">5. 公開先に応じた初回設定</h2>
-<h3 id="通常の公開github-pages">通常の公開GitHub Pages</h3>
-<p><code>https://ユーザー名.github.io/リポジトリ名/</code>、または
-<code>https://ユーザー名.github.io/</code>
-ではリポジトリを自動判別します。既定ブランチ（一般的には
-<code>main</code>）のルートに <code>index.html</code> と
-<code>data/</code>
-を置く構成は設定不要です。公開設定APIが404でも、ファイル一覧を直接取得します。<code>/docs</code>
-やアプリのサブディレクトリも候補に含み、<code>index.html</code> と
-<code>data/</code> の位置関係を維持して参照します。</p>
-<p>公開設定を取得できれば、別の公開ブランチもその設定から判別します。取得できず、既定ブランチと実際の公開ブランチに異なるデータを置いている場合は、次のように公開元を明示してください。例は
-<code>release</code> ブランチの <code>docs/data</code> です。</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-ref&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;release&quot;</span><span class="dt">&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-data-path&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;docs/data&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>この2項目を設定すると、公開設定APIを使わずに指定の場所を参照します。四半期追加のたびに変更する設定ではありません。公開元とサイト上のファイル内容が違う場合は、照合エラーとして表示します。</p>
-<h3 id="独自ドメイン">独自ドメイン</h3>
-<p>独自ドメインではURLだけからGitHubのリポジトリを判別できないため、<code>index.html</code>
-冒頭の次の設定を一度入力します。</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-repository&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;ユーザー名/リポジトリ名&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>設定後の四半期追加で、この値を変更する必要はありません。公開設定を取得できず、独自ドメインのURLとリポジトリ内の配置を判別できない場合は、公開ブランチとデータパスも上記の例に従って指定します。公開リポジトリを参照する仕組みのため、非公開リポジトリを匿名で読み出す設定としては使えません。</p>
-<h3 id="カスタムgithub-actionsで公開している場合">カスタムGitHub
-Actionsで公開している場合</h3>
-<p>公開用ファイルをActionsで組み立てる構成では、公開元のブランチと、リポジトリ内の実際のデータディレクトリも設定します。例えば、<code>main</code>
-ブランチの <code>site/data</code> に四半期ファイルがある場合です。</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode html"><code class="sourceCode html"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-repository&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;ユーザー名/リポジトリ名&quot;</span><span class="dt">&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-ref&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;main&quot;</span><span class="dt">&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;inbound-github-data-path&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;site/data&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
-<p><code>inbound-github-data-path</code>
-はサイトURLではなく、リポジトリ内のパスです。データファイルは、指定したブランチの当該パスと、実際のサイトの
-<code>data/</code>
-に同じ内容で配置します。既定ブランチのルートを公開する通常構成では、この追加設定は不要です。公開設定APIを取得できず別の公開ブランチを使う場合にも、この設定で参照先を明示できます。</p>
-<h3
-id="手元のhttpサーバーで確認する場合">手元のHTTPサーバーで確認する場合</h3>
-<p>Pythonが使用できる場合は、展開した <code>github_pages</code>
-フォルダで次を実行し、<code>http://localhost:8000/</code>
-を開きます。</p>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> http.server 8000</span></code></pre></div>
-<p>GitHub以外のサーバーでは、サーバーが公開する <code>data/</code>
-のディレクトリ一覧からファイル名を取得します。この方法はPython標準のHTTPサーバーなど、一覧を取得できる環境に対応します。</p>
-<h2 id="6-まだリポジトリを作っていない場合v13から移行する場合">6.
-まだリポジトリを作っていない場合・v1.3から移行する場合</h2>
-<h3 id="新規作成">新規作成</h3>
-<ol type="1">
-<li>GitHubにログインし、右上の <strong>＋ → New repository</strong>
-を選びます。</li>
-<li>Repository nameに、例として <code>inbound-travel-flow</code>
-と入力します。</li>
-<li>対象ファイルの公開条件に沿って公開範囲を設定し、<strong>Create
-repository</strong>
-を選びます。今回の匿名APIによる自動一覧取得は公開リポジトリを対象としています。</li>
-<li>配布したサイト用ZIPを展開し、<code>github_pages</code>
-フォルダの<strong>中身</strong>をリポジトリの一番上へアップロードしてコミットします。リポジトリの中に、もう一段
-<code>github_pages</code> フォルダを作る配置ではありません。</li>
-<li><strong>Settings → Pages → Build and deployment</strong>
-を開きます。</li>
-<li><strong>Source: Deploy from a branch</strong>、<strong>Branch:
-main</strong>、<strong>フォルダ: /(root)</strong>
-にして保存します。</li>
-<li>デプロイ完了後、Pages設定画面の <strong>Visit site</strong>
-を開きます。</li>
-</ol>
-<p><a
-href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub公式のファイル追加手順</a>・<a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages設定手順</a>。</p>
-<h3 id="v13からの移行">v1.3からの移行</h3>
-<p>v1.3の <code>data/*.json.gz</code>
-は事前集計形式のため、v1.2の詳細な絞り込みに使用する回答単位の情報を復元できません。初回の移行では、今回のサイト用一式を配置し、<code>data/</code>
-も対応するv1.4形式のファイルへ置き換えます。v1.3の集計データを混在させないでください。</p>
-<p>すでにv1.4へ移行している場合は、第1節の <code>index.html</code>
-の差し替えだけで対応できます。既存データの再変換は不要です。</p>
-<h2 id="7-コマンドラインで変換する場合">7.
-コマンドラインで変換する場合</h2>
-<p>Node.js
-20.8以降を使用します。外部パッケージのインストールは不要です。元CSVは、リポジトリとは別の入力用フォルダで管理してください。</p>
-<p>新規期のCSVだけを、別の出力フォルダへ変換する例です。</p>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--input-dir</span> ../new_csv <span class="at">--output-dir</span> ../converted_new_quarters <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
-<p>作成された新規期の <code>.json.gz</code> だけを、サイトの既存
-<code>data/</code>
-に追加します。既存ファイルへの上書きを避けるため、新規期だけを変換する出力先は、既存のサイト用
-<code>data/</code> とは別にしてください。</p>
-<p>全期間が記載されたmanifestと既存データを引き継いで、新しい期の追加や同一期の修正をまとめて行う従来の方法も利用できます。</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tools/cli/convert_cli.js <span class="at">--existing-data-dir</span> ./data <span class="at">--input-dir</span> ../new_csv <span class="at">--output-dir</span> ./data <span class="at">--processed-by</span> <span class="st">&quot;所属組織名&quot;</span></span></code></pre></div>
-<p>引き継ぐ期間は、元のmanifestに記載された期間です。manifest未登録で追加した期がある場合は、出力内容を確認し、必要な既存期を消さないようにしてください。通常の新規期追加では、この節の最初の単期変換を利用できます。</p>
-<p><code>--replace-all</code>
-は、以前の出力を今回選択したCSVの期間だけで作り直す指定です。通常の新規期追加には不要です。変換は全ファイルの処理に成功してから出力先へ反映し、元CSVはコピーしません。</p>
-<h2 id="8-起動確認とよくある問題">8. 起動確認とよくある問題</h2>
+<p>国籍・県・ルート別に事前集計して個々の対応関係を失う方式ではありません。そのため、周遊図で前の県を選んだ後の次の県の内訳、訪日回数などの詳細条件、費目ごとに有効標本が異なる消費分析を、元の回答の組合せから再計算できます。</p>
+<p>期間はファイル名から判定します。判定できない場合は、<code>2026Q2_B1.csv</code> のように年・四半期を含めます。CSVの行そのものには加工ツールが別の期を推測して補う処理を設けていません。</p>
+<h2 id="2-保存する16項目">2. 保存する16項目</h2>
+<h3 id="21-正規化済みの回答構造">2.1 正規化済みの回答構造</h3>
 <table>
 <thead>
 <tr class="header">
-<th>確認すること</th>
-<th>期待される状態</th>
+<th>項目</th>
+<th>内容・主な元変数</th>
+<th>使う分析</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>版数</td>
-<td>v1.4.2</td>
+<td><code>q</code></td>
+<td>調査期間。ファイル名から取得した <code>2025Q1</code> 等</td>
+<td>期間選択、四半期比較、モデルの期別推定</td>
 </tr>
 <tr class="even">
-<td>初期画面</td>
-<td>明示保存した条件がなければ、市場の全体像・東京・全市場・2025年</td>
+<td><code>nat</code></td>
+<td>国籍・地域。<code>国籍･地域_c</code> を年次のコード変更に合わせて統一</td>
+<td>市場、国別消費、国籍別モデル</td>
 </tr>
 <tr class="odd">
-<td>今回の収録件数</td>
-<td>9四半期、229,660回答</td>
+<td><code>w</code></td>
+<td>第一相ウェイト <code>WEIGHT_PH1_CALIB</code></td>
+<td>推計来訪者数、泊数、周遊、実効標本数</td>
 </tr>
 <tr class="even">
-<td>追加した2026年4～6月</td>
-<td>データ・集計設定の期間一覧に表示され、調査期間で選択できる</td>
+<td><code>purpose</code></td>
+<td>旅行目的 <code>E7</code></td>
+<td>目的別の絞込み、観光目的のモデル対象判定</td>
 </tr>
 <tr class="odd">
-<td>周遊フロー</td>
-<td>前の県を選択すると同じ旅行者に絞られ、次の県の内訳が変わる</td>
+<td><code>form</code></td>
+<td>旅行手配方法 <code>B1</code></td>
+<td>団体ツアー・個人パッケージ・個別手配の比較</td>
 </tr>
 <tr class="even">
-<td>消費比較・宿泊</td>
-<td>国別・県別・国×県・四半期・選択中の旅行者を切り替えられる</td>
+<td><code>repeat</code></td>
+<td>訪日回数区分 <code>E6</code></td>
+<td>調査票の8区分による複数選択</td>
 </tr>
 <tr class="odd">
-<td>新しい四半期の追加後</td>
-<td>ページを開き直すと期間一覧に自動で追加される</td>
+<td><code>stay</code></td>
+<td>日本での滞在日数</td>
+<td>滞在日数の上下限条件</td>
+</tr>
+<tr class="even">
+<td><code>nights</code></td>
+<td>日本での旅行全体の泊数</td>
+<td>宿泊、パッケージ旅程の整合性判定</td>
+</tr>
+<tr class="odd">
+<td><code>entry</code></td>
+<td>入国空海港コード</td>
+<td>入国空海港選択、周遊図の始点</td>
+</tr>
+<tr class="even">
+<td><code>exit</code></td>
+<td>出国空海港コード</td>
+<td>出国空海港選択、周遊図の終点</td>
+</tr>
+<tr class="odd">
+<td><code>entryPref</code></td>
+<td>入国空海港の都道府県</td>
+<td>空海港所在県を含める条件</td>
+</tr>
+<tr class="even">
+<td><code>exitPref</code></td>
+<td>出国空海港の都道府県</td>
+<td>空海港所在県を含める条件</td>
+</tr>
+<tr class="odd">
+<td><code>stops</code></td>
+<td>第1～13訪問地の順序と各枠の泊数。<code>[[県番号, 泊数], …]</code></td>
+<td>前後1・2訪問地、全行程、最初／最後の訪問、再訪</td>
+</tr>
+<tr class="even">
+<td><code>visits</code></td>
+<td>県別訪問フラグが立った県の情報。<code>[[県番号, 県泊数, 県別第二相ウェイト, 6費目], …]</code></td>
+<td>県別消費・宿泊、地域訪問、参考消費規模</td>
+</tr>
+<tr class="odd">
+<td><code>flags</code></td>
+<td>経路の品質情報。途中の不明、13枠使用、訪問順序と県訪問フラグの不一致</td>
+<td>品質表示・分析上の注意</td>
+</tr>
+<tr class="even">
+<td><code>pkg</code></td>
+<td>B2金額、料金条件、全国5費目、施設種別を伴う宿泊順序</td>
+<td>パッケージ料金の県内配分の再計算</td>
 </tr>
 </tbody>
 </table>
-<p>今回のデータは合計約15.11MBを取得し、ブラウザ内で展開・集計します。画面には処理中の四半期を表示します。読み込み後の条件変更はブラウザ内で処理します。</p>
-<h3 id="更新したのに期間が増えない">更新したのに期間が増えない</h3>
-<p>左下の版数が <code>v1.4.2</code> か、新しいファイルが公開元の
-<code>data/</code>
-直下に正しい名前で置かれているか、Pagesのデプロイが完了しているかを確認します。今回の新規期追加では、manifestへの追記は必要ありません。</p>
-<p>2026年4～6月が「データ・集計設定」に表示されていれば読み込み済みです。分析値が2025年のままの場合は、上部の「調査期間」を変更してください。保存した分析条件があれば、それが復元されます。</p>
-<h3
-id="v141で公開リポジトリを確認できませんと表示された">v1.4.1で「公開リポジトリを確認できません」と表示された</h3>
-<p>公開設定APIだけが404を返し、Contents
-APIと四半期データは正常な場合に発生していました。v1.4.2の
-<code>index.html</code>
-に差し替え、デプロイ完了後に強制再読み込みします。今回確認した
-<code>main</code>・ルート配置では、公開設定やデータを変更する必要はありません。</p>
-<h3
-id="githubのファイル一覧を取得できないhttp-403429">GitHubのファイル一覧を取得できない／HTTP
-403・429</h3>
-<p>APIの利用制限や通信状況、リポジトリの公開設定を確認します。利用制限の場合は時間をおいて再読み込みしてください。新しい期の有無を確認できない状態では、古いmanifestの期間だけで正常終了させません。</p>
-<h3
-id="四半期ファイルが見つからないhttp-404">四半期ファイルが見つからない／HTTP
-404</h3>
-<p>GitHubのコミット後、Pagesのデプロイが完了する前は、一覧と配信ファイルが一致しないことがあります。デプロイ完了後に再読み込みします。完了後もエラーが出る場合は、公開元とサイトの
-<code>data/</code> の位置関係を確認してください。</p>
-<p><code>manifest.json</code>
-自体が404の場合でも、ファイル一覧を取得できれば自動読み込みできます。既存manifestを削除する必要はありません。存在するmanifestの内容が壊れている場合は、照合情報のエラーとして表示します。</p>
-<h3
-id="同じ四半期が複数あると表示される">同じ四半期が複数あると表示される</h3>
-<p>例えば <code>2026Q2.json</code> と <code>2026Q2.json.gz</code>
-を両方置くと、同じ四半期の重複になります。正しい方を1ファイルだけ残します。ファイル名の年・四半期と、その内容の期間も一致させてください。</p>
-<h3 id="ファイルの照合が一致しない">ファイルの照合が一致しない</h3>
-<p>まずデプロイ完了を確認します。公開設定APIを取得できず、実際の公開ブランチが既定ブランチと異なる場合は、第5節のブランチ・データパスを明示します。同じ四半期の中身を修正している場合は、その変換結果のmanifestも合わせて更新します。新規期を追加するだけの場合は、既存の期やmanifestの数値・ハッシュを変更する必要はありません。</p>
-<h3 id="再読み込みに失敗した">再読み込みに失敗した</h3>
-<p>開いた画面から「参照データを再読み込み」を行って失敗した場合は、直前の分析データと条件を維持し、エラーを表示します。新規にページを開いた際に読み込みが失敗した場合は、不完全なデータで分析画面を開始せず、再読み込みと配置手順への案内を表示します。</p>
-<h3
-id="htmlをダブルクリックしても自動でデータが出ない">HTMLをダブルクリックしても自動でデータが出ない</h3>
-<p><code>file://</code>
-で開いたHTMLでは自動取得を行いません。公開後はPagesのURLを開いてください。手元だけで使う場合は、「データ・集計設定」で四半期別の
-<code>.json.gz</code> を選ぶか、<code>local/index.html</code>
-で元CSVや専用JSONを読み込みます。HTTP経由での確認方法は第5節にあります。</p>
-<h2 id="9-加工後データと公開条件">9. 加工後データと公開条件</h2>
-<p>今回のデータは、元CSVから管理番号や不要な列を除き、必要項目を正規化して圧縮したものです。<strong>回答者ごとの訪問順、属性区分、ウェイト、消費、パッケージ推計用情報が残ります。匿名集計表ではありません。</strong>
-この情報を保持することで、v1.2と同じ自由な絞り込みと分析を可能にしています。</p>
-<p>観光庁の<a
-href="https://www.mlit.go.jp/kankocho/news02_00016.html">個票提供案内</a>には、第三者へ提供しないことなどへの同意が必要と記載されています。<a
-href="https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html">現行調査ページ</a>から案内される<a
-href="https://www.mlit.go.jp/kankocho/content/002025121.pptx">個票データ利用の手引き</a>にも、利用者の範囲に関する条件があります。2026年12月9日に確認した資料では、「少しでも加工すれば回答単位のデータを一律に再配布できる」とする例外は確認できませんでした。個別の承諾や別の適用条件がある場合は、その範囲と今回保持する項目を照合してください。</p>
-<p>公開リポジトリや公開サイトに <code>data/</code>
-を置くと、画面に表示していない項目を含め、ファイル自体を第三者が取得できます。通常のGitHub
-Pagesサイトは、リポジトリをPrivateにしただけで閲覧制限されるものではありません。<a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub公式の説明</a>を確認し、必要な利用範囲に合う場所へ配置してください。</p>
-<p>今回の成果物は利用者向けのファイル一式として作成したものです。GitHubリポジトリへの登録やサイト公開の操作は実施していません。</p>
-<p>出典：観光庁「インバウンド消費動向調査」個票データ。分析画面の加工・集計・パッケージ配分推計は本アプリ独自の方法を含み、観光庁による公式集計そのものではありません。</p>
-</main></html>
+<p>都道府県コードは1～47を使用します。正規化後の訪問地不明は0、数値の不明は用途に応じて <code>null</code> で保持します。旅行目的・手配方法・訪日回数などの区分値は、v1.2の読込結果をそのまま保持します。</p>
+<h3 id="22-四半期別ファイルの構造">2.2 四半期別ファイルの構造</h3>
+<table>
+<thead>
+<tr class="header">
+<th>キー</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>version</code></td>
+<td><code>inbound-analysis-quarter-v1</code></td>
+</tr>
+<tr class="even">
+<td><code>period</code></td>
+<td>そのファイルの四半期ID。全回答に共通する <code>q</code> の保存先</td>
+</tr>
+<tr class="odd">
+<td><code>columns</code></td>
+<td>下記15項目の固定順序</td>
+</tr>
+<tr class="even">
+<td><code>metadata</code></td>
+<td>元の正規化済みデータのうち回答配列以外。元形式のversion、期間、CSV名、文字コード、品質集計、国・地域名称辞書、空海港名称辞書等</td>
+</tr>
+<tr class="odd">
+<td><code>rows</code></td>
+<td>1回答1行の15項目の配列。回答の順序を保持</td>
+</tr>
+<tr class="even">
+<td><code>processing</code></td>
+<td>加工主体、回答単位情報を保持すること、加工方法の説明</td>
+</tr>
+</tbody>
+</table>
+<p><code>columns</code> の順序は次のとおりです。</p>
+<pre class="text"><code>nat, w, purpose, form, repeat, stay, nights, entry, exit,
+entryPref, exitPref, stops, visits, flags, pkg</code></pre>
+<p>読み込み時には各行へ <code>q = period</code> を戻し、15項目を元のキーに対応させます。<code>stops</code>、<code>visits</code>、<code>pkg</code> の内部配列も同じ順序・値で復元します。辞書や品質情報も復元するため、ルート名称や不明値の診断を失いません。</p>
+<h3 id="23-保持する精度保持しない情報">2.3 保持する精度・保持しない情報</h3>
+<ul>
+<li>正規化後の数値を追加で丸めたり、金額帯・ウェイト帯に区分化したりしません。第一相・第二相ウェイトと金額の計算に使う桁を維持します。ただし数値はv1.2と同じJavaScriptの <code>Number</code> であり、元CSVの小数文字列を任意精度の文字列として保存するという意味ではありません。</li>
+<li><code>null</code> と0を区別します。正の第二相ウェイトのない回答は残りますが、支出の有効回答に変換されるわけではありません。正でない第一相ウェイトはv1.2の読込処理により0となり、その品質件数も残ります。</li>
+<li><code>stops</code> にある同県への再訪と順序を削除しません。連続する同県をまとめる操作は、保存データの加工ではなく、元のエンジンによる表示・経路集計の処理です。</li>
+<li>調査番号などの管理番号、分析に使わない原CSV列、不要な属性や詳細な文字列は回答へ取り込みません。一方、表示に必要な空海港名・国籍名などは辞書に保持します。</li>
+<li>入力CSVの空欄文字列や完全な空行をそのまま保存しません。訪問列の途中に空欄・不明があり、その後に訪問先がある場合は「訪問地不明」の位置を残します。末尾の未使用枠は省き、完全な空行は回答数に含めません。</li>
+<li>加工段階で小さい集計セルに属する回答を削除することはありません。画面の標本数による表示条件や注意ラベル、パッケージモデルの参照標本条件とは別の処理です。</li>
+</ul>
+<h2 id="3-周遊ルートと訪日回数">3. 周遊ルートと訪日回数</h2>
+<p>周遊は <code>C1_1_pref</code> ～ <code>C1_13_pref</code> の回答順から求めます。GPSの移動履歴、道路経路、訪問時刻を補完したものではありません。同じ県を再訪した回答はその戻りを保持します。途中に不明な訪問地があるときは、不明を飛ばして前後の県を直接つなぎません。13枠を使用した回答には注意情報を付けますが、必ず行程が打ち切られたと断定するフラグではありません。</p>
+<p>初期条件は東京都、全市場、全訪日回数で、最初に「市場の全体像」を開きます。周遊フローは対象地域の最初または最後の訪問を中心に、前後1訪問地・前後2訪問地を表示できます。全行程は周遊マップやルートランキングで確認します。複数県を一つの地域として選んだ場合は、選択県を連続して巡る部分を一つの地域滞在として扱い、1回答を重複して人数計上しません。</p>
+<p>例えば「富山県 → 石川県」を選んだ後の福井県の人数は、その並びを持つ<strong>同じ回答</strong>から集計します。富山県からの流入割合と福井県への流出割合を掛け合わせて推測するものではありません。図で選んだ段階の条件は組み合わせて適用されます。</p>
+<p>県の訪問判定は、初期設定では番号付き訪問地を使います。「入出国空港の利用だけの県も訪問県に含める」を選ぶと県別訪問フラグを使い、行程の両端にも入出国の所在県を含めます。番号付き訪問地にも空海港の利用が記載される場合があるため、初期設定を「観光施設への立寄りだけ」と解釈しないでください。</p>
+<p>訪日回数は、1回目、2回目、3回目、4回目、5回目、6～9回目、10～19回目、20回目以上の8区分です。複数選択は選んだ区分のいずれかに当てはまる回答を対象とし、他の属性条件とは同時に適用します。「すべて」では回数不明も除外しません。</p>
+<h2 id="4-人数宿泊標本数">4. 人数・宿泊・標本数</h2>
+<p>人数と周遊の基本表示には、次の2種類があります。</p>
+<table>
+<thead>
+<tr class="header">
+<th>表示</th>
+<th>数え方</th>
+<th>解釈</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>推計人数</td>
+<td>対象回答の <code>WEIGHT_PH1_CALIB</code> の合計</td>
+<td>調査ウェイトを用いた推計。回答件数ではない</td>
+</tr>
+<tr class="even">
+<td>実回答数</td>
+<td>対象回答1件を1として集計</td>
+<td>調査の標本数。訪日客全体の人数ではない</td>
+</tr>
+</tbody>
+</table>
+<p>対象地域の平均泊数は、県泊数が分かる回答を分母とし、日帰りの0泊を含めます。推計人数モードでは第一相ウェイトを使い、実回答数モードでは回答を等しく数えます。宿泊率は、泊数が分かる対象のうち1泊以上の割合です。泊数不明は0泊とみなしません。</p>
+<p>県ごとの来訪人数を足すと、複数県を訪問した同じ旅行が重複します。47県合計を日本全体の旅行者実人数として扱わないでください。複数四半期の推計人数はその収録期間の合計であり、1年間に満たない期間を自動で年換算する処理はありません。</p>
+<p>実効標本数は <code>(Σw)² ÷ Σ(w²)</code> です。回答数または実効標本数が10未満なら「少数標本」、30未満なら「参考値」と表示します。これらは読み取り上の目安で、信頼区間・精度保証・匿名性の認証ではありません。</p>
+<p><strong>消費単価は全画面で県別第二相ウェイトを使用します。</strong> 人数表示の切り替えは消費単価・参考総額を変えません。来訪規模・泊数の表示は各画面の設定に従います。</p>
+<h2 id="5-直接支出と国別県別比較">5. 直接支出と国別・県別比較</h2>
+<p>対象の6費目は、宿泊費、飲食費、域内交通費、娯楽等サービス費、買物代、その他です。<code>visits</code> の費目配列はこの順序です。</p>
+<h3 id="51-比推定係数はcsv取込時に一度だけ適用">5.1 比推定係数はCSV取込時に一度だけ適用</h3>
+<p>有効な県別費目回答に対し、CSV取込時に次の値を作ります。</p>
+<pre class="text"><code>保存する費目値 = 元の県別費目金額 × その費目の WEIGHT_PH2_RATIO</code></pre>
+<p>v1.4の列形式への変換と復元では、この保存済みの値を変えません。分析時には県別第二相ウェイト <code>WEIGHT_PH2_p</code> を使用しますが、費目別比推定係数を再度掛けません。加工済みデータに同じ補正を二重適用しない仕様です。</p>
+<p>県別の費目単価は、有効回答について <code>Σ(保存済み費目値 × 県別第二相ウェイト) ÷ Σ(県別第二相ウェイト)</code> で算出します。直接支出合計は、6費目がすべて有効な共通標本で計算します。費目ごとの有効標本が異なる場合、6つの費目単価の単純合計と直接支出合計は一致しません。</p>
+<h3 id="52-0円と欠測を区別">5.2 0円と欠測を区別</h3>
+<p>購入・支出なしと解釈できる回答は0円として有効標本に含めます。具体的には、正の県別第二相ウェイトがあり、支出全体が第一相のみの回答ではない場合に、費目チェック0や、有効な支出全体回答の下での費目値−99を0として扱います。支出無回答、不明、必要な係数の欠落等は <code>null</code> とし、0円に置換しません。これらはv1.2の変換規則をそのまま使用しています。</p>
+<p>同県を複数回訪れても、県別直接支出はその旅行の当該県における合計です。各訪問回に均等配分したり、同県への再訪のたびに金額を重複加算したりしません。</p>
+<h3 id="53-比較の分母と参考消費規模">5.3 比較の分母と参考消費規模</h3>
+<p>国別比較では同じ県への来訪者を国籍別に、県別比較では同じ国籍条件の旅行者を訪問県別に集計します。周遊の前後を指定すると、選択エリアの宿泊条件と訪問順を満たす旅行に限定します。周遊指定がない場合、宿泊条件は選択エリア内ではエリア合計、エリア外では比較県ごとに判定します。</p>
+<p>「全国籍」の基準値は、実際の支出回答とウェイトから再集計した値です。国別の平均単価を単純平均しません。また、県ごとの1人当たり単価を足して「日本での旅行全体の1人当たり単価」を作ることもしません。</p>
+<p>直接支出の参考消費規模は、同じ集計セルの第一相推計来訪者数に、県別第二相の直接支出単価を掛けた値です。国・県・ルート別のセルは独立に推計するため、その合計と上位集計が一致するとは限りません。公式の消費総額、施策による純増額、経済波及効果とは区別します。</p>
+<h2 id="6-パッケージ料金の県内配分">6. パッケージ料金の県内配分</h2>
+<p>v1.2の <code>b1-package-independent-v1.2</code> モデルをそのまま使用する、<strong>独自の参考推計</strong>です。観光庁の公表値を完全に再現するモデルとはしていません。直接支出とは独立した欄を設け、配分を含める場合も二重計上と分母の違いを避けます。</p>
+<h3 id="61-加工後にも残す入力">6.1 加工後にも残す入力</h3>
+<p><code>pkg</code> は次の4要素を保持します。</p>
+<ol type="1">
+<li>B2の金額。パック客ではパッケージ料金、個別手配客では国際往復運賃。</li>
+<li>B2の料金条件をまとめたフラグ。上級クラス、マイル利用、料金不明、国内航空・船舶料金を含む、外国の宿泊・交通を含む、条件自体の不明を区別。</li>
+<li>全国の5費目。宿泊、飲食、域内交通、娯楽等、県間交通の順。<strong>県別比推定係数を掛けていない全国回答額</strong>を保持。</li>
+<li>入国・番号付き訪問地・出国の宿泊情報。<code>[県番号, 施設種別, 泊数]</code> を保存し、ホテル・旅館の県別泊数と全行程の整合性を確認できるようにする。</li>
+</ol>
+<p>宿泊欄の非該当−99と不明−98は、v1.2の規則に従って扱います。入出国端点で施設・泊数がともに非該当の枠は宿泊に含めません。施設種別が「宿泊なし」の場合の非該当泊数は0泊にできますが、未知の泊数を0泊に変換する規則ではありません。必要なパッケージ入力列がないCSVでは <code>pkg = null</code> となり、欠けた入力を推測で補いません。</p>
+<h3 id="62-全国の参照標本を維持する理由">6.2 全国の参照標本を維持する理由</h3>
+<p>モデルは<strong>読み込んだ全期間の全国データ</strong>を受け取り、その内部で四半期別の係数を作ります。東京都や台湾などで事前に回答を削ってから変換すると、全国の参照標本が失われ、配分係数まで変わるおそれがあります。したがって、変換ツールには全国の四半期CSVを渡し、国籍や県の絞込みはアプリ側で行ってください。</p>
+<p>国籍別の費用構成は、同じ四半期の観光目的・個別手配客から推定します。国内対象の宿泊・飲食・域内交通・娯楽の比率を作り、国際往復運賃と県間交通を県内配分から除きます。買物代・その他も配分の構成から除きます。B1には全国の第二相ウェイトがないため、完全回答の参照標本に第一相ウェイトを使用する独自仕様であり、第二相回答者の選択性を完全には補正できません。</p>
+<p>県の1泊単価は、観光目的・個別手配客の県別第二相ウェイトによる宿泊・飲食・域内交通・娯楽の支出合計を、県泊数で割って作ります。国籍別または県別参照の回答数・実効標本数が30に満たない等の場合は、同じ四半期の全国籍または全県の参照へ切り替えます。全県の泊単価参照は延べ宿泊県訪問のプールで、旅行者の実人数ではありません。それでも不足する場合は算定しません。</p>
+<p>パック客本人には、ホテル・旅館の県別泊数とこの1泊単価を使い、国内対象部分を県ごとに配分します。本人の同県への再訪泊数は合算します。料金条件の不明、対象外の料金、必要な宿泊情報の欠落、全旅程との泊数不一致、参照係数の不足などでは、その客の配分を未算定にします。</p>
+<p>画面の国籍・県・ルート・訪日回数の変更に応じて参照係数を作り直しません。データの追加・置換・削除後には全国の全読込データから準備し直しますが、異なる四半期の参照標本を混ぜて単一の係数を作る処理ではありません。</p>
+<h3 id="63-平均配分込み合計算定率">6.3 平均・配分込み合計・算定率</h3>
+<ul>
+<li>個別手配客のパッケージ配分は適用外の0円です。算定できないパック客や観光目的以外のパック客は不明とし、0円にしません。</li>
+<li>配分込み合計は、直接6費目と配分の両方が分かる県別第二相の共通標本で計算します。直接支出の全有効平均と、別標本の配分平均を単純に足しません。</li>
+<li>配分の算定率は、県別第二相のパック客のうち算定できた客の割合です。0円の個別手配客を算定率の分母へ混ぜません。</li>
+<li>配分・配分込みの参考消費規模は、配分が既知の第一相来訪者数に対応する第二相平均を掛けた、算定対象の部分規模です。不明客へ配分額を外挿しません。直接支出の全体規模との差を、そのままパッケージの追加額と解釈しないでください。</li>
+</ul>
+<h2 id="7-画面間の集計条件">7. 画面間の集計条件</h2>
+<p>市場の全体像、ルートランキング、消費比較・宿泊、市場・期間比較は、支出対象県と消費額の集計方法を共有します。複数県を選んだ場合、人数と宿泊は選択エリア、消費は指定した県の来訪者で計算します。直接支出のみでは費目別に有効回答を採用し、配分込みでは6費目の内訳も合計と同じ回答で求めます。</p>
+<p>ランキング上部は全対象旅行、各行はルート別の集計です。市場・期間比較では上部の条件を保ったまま、表では選んだ比較軸の指定だけを外して行別に再集計します。国×県は表内の選択、国別・県別比較は各画面の対象範囲を確認してください。</p>
+<h3 id="計算例">計算例</h3>
+<p>台湾・石川県・2025年7月～2026年6月の761回答では、直接支出のみは711件で38,246円です。配分込みでは32件を除く679件で、直接支出39,081円と県内配分16,939円の合計が56,020円になります。金額は円単位に丸めて表示しています。参考総額は丸める前の数値で計算します。</p>
+<h2 id="8-国籍区分比較可能性">8. 国籍区分・比較可能性</h2>
+<p>2026年の国籍コード変更はv1.2と同じ対応表で統一します。北欧地域・中東地域・メキシコは2025年以前には独立した区分がなく、「その他」の範囲も2026年に変わります。前期の該当単独区分がないことを、当該国・地域からの訪日が0だったと解釈しないでください。時系列比較は区分が共通する範囲で行い、必要に応じて複数区分を合わせて確認します。</p>
+<p>本形式では元の未収録属性や、元CSVの段階ですでに失われた細かな国籍・旅程を復元できません。GPSに相当する位置・時刻・交通手段も新たには得られません。</p>
+<h2 id="9-参照ファイル検証更新">9. 参照ファイル、検証、更新</h2>
+<table>
+<thead>
+<tr class="header">
+<th>対象</th>
+<th>バージョン／仕様</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>アプリ版</td>
+<td><code>1.5.2</code></td>
+</tr>
+<tr class="even">
+<td>正規化済み分析データ</td>
+<td><code>inbound-flow-v1</code>。元のv1.2エンジンが扱う形式</td>
+</tr>
+<tr class="odd">
+<td>四半期ファイル</td>
+<td><code>inbound-analysis-quarter-v1</code></td>
+</tr>
+<tr class="even">
+<td>manifest</td>
+<td><code>inbound-analysis-manifest-v1</code></td>
+</tr>
+<tr class="odd">
+<td>manifestのデータ種類</td>
+<td><code>dataKind: processed-respondent-records</code></td>
+</tr>
+<tr class="even">
+<td>回答単位情報の有無</td>
+<td><code>individualRecordsIncluded: true</code></td>
+</tr>
+</tbody>
+</table>
+<p>変換ツールは <code>data/manifest.json</code> に、各期のID、名称、年・四半期、相対パス、回答件数、圧縮ファイルサイズ、<code>sha256</code>、<code>jsonSha256</code> を保存します。v1.5.2では、このmanifestを既知の期の照合情報として使用し、読み込むファイル一覧は <code>data/</code> の実際の内容から取得します。今回のmanifestは従来8四半期を記載したままですが、未記載の <code>2026Q2.json.gz</code> も自動検出の対象になります。</p>
+<p>通常の公開GitHub Pagesでは、GitHubのContents APIで <code>data/</code> 直下のファイル名を取得します。公開設定APIを取得できる場合はそのブランチ・ディレクトリを使用し、404の場合は既定ブランチの公開相対パス、<code>docs/</code> 配下、必要に応じて <code>gh-pages</code> を確認します。明示したブランチ・データパスがある場合は、その設定を優先します。公開設定の取得自体は、v1.5.2では読み込み開始の必須条件ではありません。</p>
+<p>対象は <code>YYYYQn.json.gz</code> または <code>YYYYQn.json</code> です。manifest、補助JSON、サブディレクトリ、元CSVは回答データとして取り込みません。ファイル本体はサイト自身の <code>data/</code> から取得します。公開設定を取得できず、既定ブランチと実際の公開ブランチのデータが異なる場合は、READMEの手順でブランチ・データパスを明示します。GitHub以外のHTTPサーバーでは、サーバーが公開するディレクトリ一覧に対応します。</p>
+<p>ファイル形式、四半期、回答件数、公開元のファイル情報等を検証し、全対象期が成功してから一括で分析データとして採用します。manifestに記載された期は、展開後JSONのSHA-256も照合します。配信側がgzipを自動展開する場合も、このJSONの照合が利用できます。manifest未記載の期も既存の四半期codecで形式を検証して復元します。ハッシュは配置ミスや破損を検出する照合情報で、データ利用権限や発行者の認証ではありません。</p>
+<p>同じ四半期のJSONとgzipが両方存在する場合は、二重計上を避けるためエラーにします。公開設定APIの404は別の一覧取得経路へ切り替える条件ですが、四半期ファイル一覧の取得失敗や、対象期の取得・検証失敗時に、一部の期を省いて正常終了させることはありません。起動後の再読み込みに失敗した場合は、直前の分析データと条件を維持します。</p>
+<p>変換ツールでは、1期の圧縮ファイルを <strong>25 MiB（26,214,400バイト）以下</strong>に制限します。既存ファイルの引継ぎ時にも同じサイズ上限を適用します。アプリ側には展開後1期160 MiBの上限もあります。対応サイズは本実装の制限であり、任意の大容量データを自動分割する機能はありません。</p>
+<h3 id="新しい四半期の追加">新しい四半期の追加</h3>
+<p>v1.4の変換ツールで、新しく追加する期のCSVだけを変換します。この場合、「既存の分析データを引き継ぐ」の選択は不要です。出力ZIPを展開し、新規期の <code>.json.gz</code> だけを既存のサイトの <code>data/</code> に追加します。既存の期は残し、Pagesのデプロイ完了後にページを開き直すと、追加した期も読み込まれます。新規期の追加ごとにHTMLやmanifestを編集する必要はありません。</p>
+<p>同じ四半期の内容を差し替える場合は、その期のファイルを上書きします。既存manifestに記載された期では照合情報も変わるため、同じ変換結果のmanifestも一緒に更新します。詳しい操作手順と公開先に応じた初回設定は <a href="#top">README.md</a> を参照してください。</p>
+<h3 id="既存データを引き継ぐ変換">既存データを引き継ぐ変換</h3>
+<p>従来の引き継ぎ機能も利用できます。この機能には、manifestと、そこに記載された全期のgzipが必要です。manifest未記載で追加した期は、変換ツールの引き継ぎ一覧には自動追加されません。</p>
+<ul>
+<li>新しい期は出力へ追加します。</li>
+<li>既存と同じ期のCSVはその期を置換します。</li>
+<li>新規CSV同士で同じ期が重なる場合は、二重計上を避けるためエラーにします。</li>
+<li>置換しない過去期は、検証済みの圧縮ファイルをバイト単位でそのまま引き継ぎます。過去のCSVを選び直す必要はありません。</li>
+<li>引き継ぎ一覧と出力内容を確認し、サイトに残す必要がある既存期を消さないようにします。サイトの自動読込から除外したい期は、該当するファイルを <code>data/</code> から削除します。</li>
+</ul>
+<p>今回の検証対象・照合結果は <a href="#check">検証報告書</a> を参照してください。</p>
+<p><strong>v1.3の事前集計ファイルからv1.4の回答単位データは復元できません。</strong> v1.3では失われた回答同士の対応・属性・順序があるためです。初回移行時は元CSVから再変換してください。v1.3とv1.4の形式は同じmanifestへ混在させません。</p>
+<p>今後の四半期も同じB1変数定義なら追加できます。列名・コード体系・調査設計・ウェイトの定義が変更された場合には、読込処理やスキーマの更新が必要です。単にファイル名を次の期へ変えて旧定義のまま処理することは避けてください。</p>
+<h2 id="10-加工後データの性質と利用条件">10. 加工後データの性質と利用条件</h2>
+<p>この形式には、加工後も1回答ごとの属性・経路・支出・宿泊情報が残ります。必要列の抽出、列名の置換、配列化、gzip圧縮によって、集計表だけのデータになったり、匿名性や再配布条件への適合が認定されたりするわけではありません。</p>
+<p>公開先から取得できるファイルには、回答単位の情報が含まれます。元のCSVは掲載せず、加工後のファイルも提供条件と公開範囲を確認してから取り扱ってください。<a href="https://www.mlit.go.jp/kankocho/news02_00016.html">提供案内</a>・<a href="https://www.mlit.go.jp/kankocho/content/002025121.pptx">個票データ利用の手引き</a></p>
+<p>成果の表・グラフ等には「観光庁『インバウンド消費動向調査』個票データに基づき作成」等の出典を付し、加工主体、対象期間、集計条件、独自推計を含む箇所を明示してください。</p>
+<h2 id="11-公式資料と実装の参照先">11. 公式資料と実装の参照先</h2>
+<p>本書の保存形式・画面動作・独自モデルは本アプリの実装仕様です。調査そのものの定義は、次の観光庁資料と各期に付属する変数リストで確認してください。</p>
+<ul>
+<li><a href="https://www.mlit.go.jp/kankocho/tokei_hakusyo/gaikokujinshohidoko.html">観光庁「インバウンド消費動向調査」</a></li>
+<li><a href="https://www.mlit.go.jp/kankocho/news02_00016.html">個票データ提供の案内</a></li>
+<li><a href="https://www.mlit.go.jp/kankocho/content/002025121.pptx">個票データ利用の手引き（2026年3月31日版）</a>：利用条件、ウェイト、費目別比推定等</li>
+<li><a href="https://www.mlit.go.jp/kankocho/content/002025122.pdf">B1地域調査票</a>：手配方法、旅行代金、訪問地、施設種別、泊数、支出</li>
+<li><a href="https://www.mlit.go.jp/kankocho/content/002018884.pdf">インバウンド消費動向調査の概要</a>：調査・推計方法</li>
+<li><a href="https://www.mlit.go.jp/kankocho/content/002018885.pdf">主な用語の解説</a>：旅行支出・パッケージ料金等の定義</li>
+<li><a href="https://www.mlit.go.jp/kankocho/content/002020010.pdf">2025年年次報告書</a></li>
+<li>操作・配置・更新：<a href="#top">README.md</a></li>
+<li>本体の集計・四半期データ復元・画面表示は <code>index.html</code> に収録</li>
+<li>CSVの変換・マニフェスト生成は <code>tools/index.html</code> に収録</li>
+</ul>
+</details><a href="#top">先頭へ戻る ↑</a></main></html>
