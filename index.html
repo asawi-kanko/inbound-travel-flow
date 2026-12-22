@@ -61,6 +61,7 @@
 @media(max-width:1100px){.ins-panels{grid-template-columns:1fr}.ins-grid{gap:9px}.ins-tile{padding:14px}.ins-tile span{padding-right:17px}}
 @media(max-width:740px){.ins-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ins-tile b{font-size:22px}.ins-tile small{font-size:11px}.ins-tile{padding:12px 10px}.ins-tile:after{right:8px;top:9px}.ins-tile em{font-size:10.5px}.ins-tile span{font-size:12px}.ins-line{grid-template-columns:101px minmax(10px,1fr) 69px;gap:4px}.ins-panels .panel{padding:14px}#view .spend-subtabs button{flex:0 0 auto;width:auto;font-size:12px;padding:10px 9px}.ins-grid .ins-tile:nth-child(3):last-child{grid-column:1/-1}.ins-switch button{padding:8px 11px}}
 @media print{.ins-tile{break-inside:avoid;print-color-adjust:exact}.ins-tile:after{display:none}}
+ .basis{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;color:#233e67;font-size:13px}.basis div{display:flex;background:white;border:1px solid #aac4db;border-radius:9px;overflow:hidden}.basis button{background:white;border:0;color:#305677;padding:10px 16px;font-weight:700;cursor:pointer}.basis button[aria-pressed=true]{background:#244479;color:white}.basis button:focus-visible{outline:3px solid #d6ac55;outline-offset:-4px}.basis span,.basis-note{font-size:12px;color:#476078;line-height:1.7}.basis-note{border-left:3px solid #bd9246;background:#fff9ec;padding:9px 14px;margin:0 0 16px}@media(max-width:600px){.basis{gap:7px}.basis button{font-size:12px;padding:10px 7px}.basis div{width:100%}.basis button{flex:auto}}@media print{.basis button[aria-pressed=false]{display:none}}
 </style>
 </head>
 <body data-delivery="reference">
@@ -70,7 +71,7 @@
   <a class="brand" href="#" aria-label="市場の全体像へ"><span class="brand-mark">IF<span>↗</span></span><span>INBOUND<br><strong>TRAVEL FLOW</strong></span></a>
   <p class="sidebar-caption">訪日外国人 周遊・消費分析</p>
   <nav id="nav" aria-label="分析メニュー"></nav>
-  <div class="sidebar-bottom"><span class="offline-dot"></span> ブラウザ内で分析<div>参照データを自動読込<br>v1.5.0 · 2026.12</div><button class="text-btn" data-action="help">使い方・集計方法 ↗</button></div>
+  <div class="sidebar-bottom"><span class="offline-dot"></span> ブラウザ内で分析<div>参照データを自動読込<br>v1.5.1 · 2026.12</div><button class="text-btn" data-action="help">使い方・集計方法 ↗</button></div>
  </aside>
  <div class="workspace">
   <header class="topbar"><div><div class="eyebrow">B1 REGIONAL SURVEY / MICRODATA ANALYTICS</div><div class="topbar-title">データから考える、次の誘客。</div></div><div class="topbar-tools"><span id="dataset-badge" class="badge"></span><button class="btn secondary" data-action="data">＋ データ追加</button><button class="btn secondary" data-action="save-condition">条件を保存</button></div></header>
@@ -390,15 +391,15 @@
   }
   const spendingAccumulator=()=>({n:0,w:0,w2:0,wx:0});
   function addSpending(a,w,x){a.n++;a.w+=w;a.w2+=w*w;a.wx+=w*x;}
-  function makePackageAccumulator(){return {spend:spendingAccumulator(),inclusive:{...spendingAccumulator(),directWx:0,packageWx:0},referenceVisitorN:0,referenceVisitorWeight:0,unknownVisitorN:0,unknownVisitorWeight:0,eligibleN:0,eligibleWeight:0,eligibleWeight2:0,estimatedN:0,estimatedWeight:0,estimatedWeight2:0,unknownN:0,unknownWeight:0,notApplicableN:0,unknownFormN:0,countryFallbackN:0,priceFallbackN:0,unknownReasons:{}};}
+  function makePackageAccumulator(){return {parts:Array.from({length:7},spendingAccumulator),spend:spendingAccumulator(),inclusive:{...spendingAccumulator(),directWx:0,packageWx:0},referenceVisitorN:0,referenceVisitorWeight:0,unknownVisitorN:0,unknownVisitorWeight:0,eligibleN:0,eligibleWeight:0,eligibleWeight2:0,estimatedN:0,estimatedWeight:0,estimatedWeight2:0,unknownN:0,unknownWeight:0,notApplicableN:0,unknownFormN:0,countryFallbackN:0,priceFallbackN:0,unknownReasons:{}};}
   function addPackageVisitor(a,r,p){const est=packageEstimate(r,p);if(est.amount!==null){a.referenceVisitorN++;a.referenceVisitorWeight+=weight(r);}else{a.unknownVisitorN++;a.unknownVisitorWeight+=weight(r);}}
-  function addPackage(a,r,p,w,directAmount){
+  function addPackage(a,r,p,w,directAmount,values){
     const est=packageEstimate(r,p);
     if(est.eligible){a.eligibleN++;a.eligibleWeight+=w;a.eligibleWeight2+=w*w;if(est.amount===null){a.unknownN++;a.unknownWeight+=w;a.unknownReasons[est.reason]=(a.unknownReasons[est.reason]||0)+1;}else{a.estimatedN++;a.estimatedWeight+=w;a.estimatedWeight2+=w*w;if(est.countryFallback)a.countryFallbackN++;if(est.priceFallback)a.priceFallbackN++;}}
     else if(est.status==='not_applicable')a.notApplicableN++;else a.unknownFormN++;
     if(est.amount===null)return;
     addSpending(a.spend,w,est.amount);
-    if(directAmount!==null){addSpending(a.inclusive,w,directAmount+est.amount);a.inclusive.directWx+=w*directAmount;a.inclusive.packageWx+=w*est.amount;}
+    if(directAmount!==null){for(let j=0;j<6;j++)addSpending(a.parts[j],w,values[j]);addSpending(a.parts[6],w,est.amount);addSpending(a.inclusive,w,directAmount+est.amount);a.inclusive.directWx+=w*directAmount;a.inclusive.packageWx+=w*est.amount;}
   }
   function summarizeSpending(a,visitorWeight){const mean=ratio(a.wx,a.w),nEff=neff(a.w,a.w2);return {mean,referenceSize:mean===null?null:visitorWeight*mean,n:a.n,nEff,spendN:a.n,spendNEff:nEff,weight:a.w,spendWeight:a.w,total:a.wx,phase2Numerator:a.wx,reliability:reliability(a.n,nEff)};}
   function finalizePackage(a,direct,visitorWeight){
@@ -408,6 +409,7 @@
     const inclusive={...summarizeSpending(a.inclusive,a.referenceVisitorWeight),...population,directMean:ratio(a.inclusive.directWx,a.inclusive.w),packageMean:ratio(a.inclusive.packageWx,a.inclusive.w),coverage:ratio(a.inclusive.n,direct.n),weightedCoverage:ratio(a.inclusive.w,direct.weight??direct.spendWeight),eligibleN:a.eligibleN,estimatedN:a.estimatedN,unknownN:a.unknownN,packageCoverage:pkg.coverage,packageWeightedCoverage:pkg.weightedCoverage,commonSample:true};
     inclusive.directReferenceSize=inclusive.directMean===null?null:a.referenceVisitorWeight*inclusive.directMean;inclusive.packageReferenceSize=inclusive.packageMean===null?null:a.referenceVisitorWeight*inclusive.packageMean;
     const breakdown=[{key:'direct',label:'回答に基づく直接支出',mean:inclusive.directMean,referenceSize:inclusive.directReferenceSize,n:inclusive.n,nEff:inclusive.nEff},{key:'package',label:'パッケージ料金の県内配分（独自推計）',mean:inclusive.packageMean,referenceSize:inclusive.packageReferenceSize,n:inclusive.n,nEff:inclusive.nEff}];
+    inclusive.parts=a.parts.map((part,j)=>({key:COMPONENTS[j]?.[0]||'package',label:COMPONENTS[j]?.[1]||'パッケージ配分（推計）',...summarizeSpending(part,a.referenceVisitorWeight)}));
     return {package:pkg,inclusive,breakdown};
   }
   function expense(records,f={}){
@@ -427,7 +429,7 @@
           const c=comps[k];c.n++;c.weight+=w;c.weight2+=w*w;c.total+=w*x;xsum+=x;
         }
         if(complete){completeN++;sw+=w;sw2+=w*w;total+=w*xsum;}
-        addPackage(packageAcc,r,p,w,complete?xsum:null);
+        addPackage(packageAcc,r,p,w,complete?xsum:null,v[3]);
       }
       for(const c of comps){c.mean=ratio(c.total,c.weight);c.nEff=neff(c.weight,c.weight2);c.reliability=reliability(c.n,c.nEff);delete c.weight2;}
       const e=neff(sw,sw2),direct=summarizeSpending({n:completeN,w:sw,w2:sw2,wx:total},visitorWeight),extra=finalizePackage(packageAcc,direct,visitorWeight);
@@ -642,7 +644,7 @@
         const s=a.expenses[k];s.n++;s.w+=w2;s.w2+=w2*w2;s.wx+=w2*x;total+=x;
       }
       if(complete){const s=a.expenses[6];s.n++;s.w+=w2;s.w2+=w2*w2;s.wx+=w2*total;}
-      addPackage(a.package,r,+v[0],w2,complete?total:null);
+      addPackage(a.package,r,+v[0],w2,complete?total:null,v[3]);
     }
     for(const r of base){
       const nat=countryCode(r),chosen=countrySet.has(nat),visits=r.visits||[],candidates=[];
@@ -668,9 +670,9 @@
         return {key,label:name,mean,referenceSize:mean===null?null:a.visitorWeight*mean,n:s.n,nEff,spendN:s.n,spendNEff:nEff,spendWeight:s.w,phase2Numerator:s.wx,reliability:reliability(s.n,nEff)};
       });
       const direct=summarizeSpending(a.expenses[6],a.visitorWeight),extra=finalizePackage(a.package,direct,a.visitorWeight);
-      const s=category==='package'?a.package.spend:category==='all'&&packageMode==='include'?a.package.inclusive:a.expenses[componentIndex],mean=ratio(s.wx,s.w),spendNEff=neff(s.w,s.w2),visitNEff=neff(a.visitorWeight,a.visitorWeight2);
-      const modeled=category==='package'?extra.package:category==='all'&&packageMode==='include'?extra.inclusive:null;
-      return {id:'pref:'+p+'|country:'+(nat===null?'pooled':nat)+'|period:'+(q||'pooled'),label:label||PREFS[p],pref:p,prefName:PREFS[p],country:nat,nat,countryName:nat===null?null:countryName(nat),period:q,periodLabel:q?(periodNames.get(q)||parsePeriod(q).label):null,category,categoryLabel,packageMode,visitN:a.visitN,visitorN:a.visitN,visitorWeight:a.visitorWeight,visitorValue:a.visitorWeight,visitNEff,spendN:s.n,n:s.n,spendNEff,nEff:spendNEff,spendWeight:s.w,phase2Numerator:s.wx,mean,referenceSize:modeled?modeled.referenceSize:(mean===null?null:a.visitorWeight*mean),referenceVisitorWeight:modeled?modeled.referenceVisitorWeight:a.visitorWeight,unknownVisitorWeight:modeled?modeled.unknownVisitorWeight:0,partialReferenceSize:modeled?modeled.partialReferenceSize:false,components,total:direct,direct,...extra,avgNights:ratio(a.nightWeighted,a.nightWeight),overnightRate:ratio(a.overnightWeight,a.nightWeight),nightN:a.nightN,nightWeight:a.nightWeight,reliability:reliability(s.n,spendNEff),visitReliability:reliability(a.visitN,visitNEff)};
+      const s=packageMode==='include'?(category==='all'?a.package.inclusive:a.package.parts[category==='package'?6:componentIndex]):category==='package'?a.package.spend:a.expenses[componentIndex],mean=ratio(s.wx,s.w),spendNEff=neff(s.w,s.w2),visitNEff=neff(a.visitorWeight,a.visitorWeight2);
+      const modeled=packageMode==='include'?{...extra.inclusive,referenceSize:mean===null?null:extra.inclusive.referenceVisitorWeight*mean}:category==='package'?extra.package:null;
+      return {id:'pref:'+p+'|country:'+(nat===null?'pooled':nat)+'|period:'+(q||'pooled'),label:label||PREFS[p],pref:p,prefName:PREFS[p],country:nat,nat,countryName:nat===null?null:countryName(nat),period:q,periodLabel:q?(periodNames.get(q)||parsePeriod(q).label):null,category,categoryLabel,packageMode,visitN:a.visitN,visitorN:a.visitN,visitorWeight:a.visitorWeight,visitorValue:a.visitorWeight,visitNEff,spendN:s.n,n:s.n,spendNEff,nEff:spendNEff,spendWeight:s.w,phase2Numerator:s.wx,mean,referenceSize:modeled?modeled.referenceSize:(mean===null?null:a.visitorWeight*mean),referenceVisitorWeight:modeled?modeled.referenceVisitorWeight:a.visitorWeight,unknownVisitorWeight:modeled?modeled.unknownVisitorWeight:0,partialReferenceSize:modeled?modeled.partialReferenceSize:false,components:packageMode==='include'?extra.inclusive.parts.slice(0,6):components,total:direct,direct,...extra,avgNights:ratio(a.nightWeighted,a.nightWeight),overnightRate:ratio(a.overnightWeight,a.nightWeight),nightN:a.nightN,nightWeight:a.nightWeight,reliability:reliability(s.n,spendNEff),visitReliability:reliability(a.visitN,visitNEff)};
     }
     const benchmarks=prefectures.map(p=>finalize(benchmark.get(p),p,null,null,PREFS[p]+'・全市場'));
     const pooledByPref=prefectures.map(p=>finalize(pooled.get(p),p,null,null,PREFS[p]));
@@ -1064,9 +1066,9 @@
   const yen=v=>finite(v)?num(v)+'円':'—';
   const shortYen=v=>!finite(v)?'—':+v>=1e8?dec(+v/1e8)+'億円':+v>=1e4?dec(+v/1e4)+'万円':num(v)+'円';
   const includesPackage=s=>s.category==='all'&&s.packageMode==='include';
-  const usesPackage=s=>includesPackage(s)||s.category==='package';
-  const meanName=s=>s.category==='all'?(includesPackage(s)?'配分込み参考消費単価':'回答支出単価'):s.category==='package'?'パッケージ配分単価〈推計〉':catName(s)+'単価';
-  const catName=s=>s.category==='all'?(includesPackage(s)?'県内消費合計〈配分込み・参考〉':'県内回答支出の合計'):(CATS.find(c=>c[0]===s.category)?.[1]||CATS[0][1]);
+  const usesPackage=s=>s.packageMode==='include';
+  const meanName=s=>s.category==='all'?(includesPackage(s)?'配分込み参考消費単価':'直接支出単価'):s.category==='package'?'パッケージ配分単価〈推計〉':catName(s)+'単価';
+  const catName=s=>s.category==='all'?(includesPackage(s)?'県内消費合計〈配分込み・参考〉':'県内直接支出の合計'):(CATS.find(c=>c[0]===s.category)?.[1]||CATS[0][1]);
   const sizeName=s=>usesPackage(s)?'算定対象の参考消費規模':'参考消費規模';
   const metricName=s=>s.metric==='referenceSize'?sizeName(s):meanName(s);
   const metricValue=(cell,s)=>cell?.[s.metric==='referenceSize'?'referenceSize':'mean']??null;
@@ -1094,7 +1096,7 @@
     const model=result?.metadata?.packageModel,cells=s.mode==='period'?result?.periodTotals:result?.items;
     const noPackageEstimates=(cells||[]).some(c=>c.package?.eligibleN>0&&c.package?.estimatedN===0);
     const missingInputs=+model?.diagnostics?.packageInputMissingN||+model?.unknownReasons?.missing_package_inputs||0;
-    return note('<strong>パッケージ料金の県内配分は独自推計です。</strong>観光・レジャー目的のパック客について、国際往復運賃と県間交通費を除いた県内サービス相当分を推計します。個々の施設への実際の支払額や、観光庁公表値の完全再現ではありません。観光以外のパック客や必要な料金・宿泊情報がない回答は未算定です。'+(includesPackage(s)?'<span class="sc-notice-secondary">配分込みの合計と2色の内訳は、回答支出6費目と配分の両方が算定できる共通の回答から計算します。「回答支出のみ」に切り替えた場合は支出の有効回答すべてを使うため、回答支出部分の単価も変わることがあります。</span>':'')+'<span class="sc-notice-secondary"><strong>参考消費規模は算定できた旅行者の範囲です。</strong> 配分が不明な旅行者へ金額を拡大せず、配分を算定できる旅行者（個別手配など配分対象外の0円を含む）の推計人数を掛けています。全来訪者数と規模算定人数は異なる場合があり、全市場の消費規模を表すものではありません。</span><span class="sc-notice-secondary">パック算定率は、県別支出ウェイトが有効なパック客のうち、配分できた回答の割合です。未算定を0円には置き換えません。個別手配など配分対象外の0円とは区別します。算定率が低い区分は、算定できた旅行者に偏る可能性があります。</span>'+(noPackageEstimates?'<span class="sc-notice-secondary"><strong>パック算定率0%の区分があります。</strong> その区分で配分込みの値が表示される場合も、パック客を含めた全体の消費とは解釈できません。</span>':'')+(missingInputs?'<span class="sc-notice-secondary"><strong>旧形式データの再読み込み：</strong>収録データ全体に、配分に必要な項目がないパック回答が '+num(missingInputs)+'件あります。以前に保存した専用JSONなどを利用している場合は、元のB1地域調査CSVを読み込み直してください。</span>':'') ,'gold');
+    return note('<strong>パッケージ料金の県内配分は独自推計です。</strong>観光・レジャー目的のパック客について、国際往復運賃と県間交通費を除いた県内サービス相当分を推計します。個々の施設への実際の支払額や、観光庁公表値の完全再現ではありません。観光以外のパック客や必要な料金・宿泊情報がない回答は未算定です。'+(includesPackage(s)?'<span class="sc-notice-secondary">配分込みの合計と2色の内訳は、回答支出6費目と配分の両方が算定できる共通の回答から計算します。「直接支出のみ」に切り替えた場合は支出の有効回答すべてを使うため、回答支出部分の単価も変わることがあります。</span>':'')+'<span class="sc-notice-secondary"><strong>参考消費規模は算定できた旅行者の範囲です。</strong> 配分が不明な旅行者へ金額を拡大せず、配分を算定できる旅行者（個別手配など配分対象外の0円を含む）の推計人数を掛けています。全来訪者数と規模算定人数は異なる場合があり、全市場の消費規模を表すものではありません。</span><span class="sc-notice-secondary">パック算定率は、県別支出ウェイトが有効なパック客のうち、配分できた回答の割合です。未算定を0円には置き換えません。個別手配など配分対象外の0円とは区別します。算定率が低い区分は、算定できた旅行者に偏る可能性があります。</span>'+(noPackageEstimates?'<span class="sc-notice-secondary"><strong>パック算定率0%の区分があります。</strong> その区分で配分込みの値が表示される場合も、パック客を含めた全体の消費とは解釈できません。</span>':'')+(missingInputs?'<span class="sc-notice-secondary"><strong>旧形式データの再読み込み：</strong>収録データ全体に、配分に必要な項目がないパック回答が '+num(missingInputs)+'件あります。以前に保存した専用JSONなどを利用している場合は、元のB1地域調査CSVを読み込み直してください。</span>':'') ,'gold');
   }
 
   function defaults(){return {rankBy:'spending',mode:'country',focusPref:13,category:'all',packageMode:'exclude',metric:'mean',countryScope:'all',prefScope:'all',minN:30,limit:10,matrixPrefs:[13,23,27],matrixCountries:[1,2,3,4,5,6]};}
@@ -1102,6 +1104,7 @@
   function sanitize(settings,dataset){
     const s=defaults(),r=settings&&typeof settings==='object'?settings:{};
     for(const [key,allowed] of Object.entries({rankBy:['spending','avgNights','overnightRate'],mode:['country','prefecture','matrix','period'],category:CATS.map(c=>c[0]),packageMode:['include','exclude'],metric:['mean','referenceSize'],countryScope:['all','selected'],prefScope:['all','selected']}))if(allowed.includes(r[key]))s[key]=r[key];
+    if(s.category==='package'&&s.packageMode!=='include')s.category='all';
     if(Number.isInteger(+r.focusPref)&&+r.focusPref>=1&&+r.focusPref<=47)s.focusPref=+r.focusPref;
     if([1,10,30].includes(+r.minN))s.minN=+r.minN;
     if([10,20,47].includes(+r.limit))s.limit=+r.limit;
@@ -1179,8 +1182,8 @@
     let fields='';
     const prefOptions=s.mode==='prefecture'&&s.prefScope==='selected'?(filters.targets||[s.focusPref]).map(p=>[p,E.PREFS[p]]):E.PREFS.slice(1).map((n,i)=>[i+1,n]);
     if(s.mode!=='matrix')fields+=field(s.mode==='prefecture'?'比較の目印にする県':'集計する都道府県',select('focusPref',prefOptions,s.focusPref));
-    fields+=field('費目',select('category',CATS,s.category));
-    if(s.category==='all')fields+=field('パッケージ県内配分',select('packageMode',[['include','推計配分を含む'],['exclude','回答支出のみ']],s.packageMode));
+    fields+=field('費目',select('category',CATS.filter(([id])=>id!=='package'||usesPackage(s)),s.category));
+
     fields+=field('比較する指標',select('metric',[['mean','1人当たり単価（円）'],['referenceSize',sizeName(s)+'（円）']],s.metric));
     if(s.mode!=='matrix')fields+=field('国籍・地域の範囲',select('countryScope',[['all','全国籍・地域'],['selected','上部の国籍選択を使用']],s.countryScope));
     if(s.mode==='prefecture')fields+=field('比較する県の範囲',select('prefScope',[['all','全国47都道府県'],['selected','上部で選択した県']],s.prefScope));
@@ -1253,7 +1256,7 @@
     const items=[...result.items].sort((a,b)=>(value(b)??-Infinity)-(value(a)??-Infinity));
     const eligible=items.filter(c=>count(c)>=s.minN&&finite(value(c))),display=eligible.slice(0,s.limit);
     const benchmark=benchmarkFor(result,s,items),ref=benchmark&&finite(value(benchmark))?esc(benchmark._label)+'　'+fmt(value(benchmark)):'';
-    const title=(s.mode==='country'?'国籍・地域別':'都道府県別')+'の'+label;
+    const title=(s.mode==='country'?'国籍・地域別':'都道府県別')+'の'+label+(sleep||s.category==='all'?'':usesPackage(s)?'（配分込みの共通標本）':'（直接支出のみ）');
     const rows=items.map(c=>'<tr><th>'+esc(c.label)+'</th><td>'+yen(c.mean)+'</td><td>'+shortYen(c.referenceSize)+'</td><td>'+dec(c.avgNights)+'</td><td>'+percent(c.overnightRate)+'</td><td>'+num(c.spendN)+'</td><td>'+num(c.nightN)+'</td><td><button class="sc-table-button" data-sc-inspect="'+esc(c.id)+'" '+(!c.visitN?'disabled':'')+'>詳細</button></td></tr>').join('');
     root.insertAdjacentHTML('beforeend',panel(title,(sleep?'泊数':'支出')+'回答 '+s.minN+'件以上の '+eligible.length+'区分から上位 '+display.length+'件を表示。棒を選ぶと内訳が開きます。',(ref?'<div class="ins-ref">'+ref+'</div>':'')+'<div data-sc-chart class="sc-chart"></div>')+
     '<details class="ins-more"><summary>全件の比較表　'+items.length+'区分（最低回答数未満を含む）</summary><div class="sc-table-scroll"><table class="sc-table"><thead><tr><th>区分</th><th>'+meanName(s)+'</th><th>'+sizeName(s)+'</th><th>平均泊数</th><th>宿泊率</th><th>支出回答</th><th>泊数回答</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></details>'+
@@ -1263,8 +1266,8 @@
     headers[10]='支出回答数基準の対象';
     return {items,chart,rows:items.map(c=>cellCSV(c,s).concat([c.avgNights,c.overnightRate,c.nightN,label,eligible.includes(c)?'対象':'対象外'])),headers};
   }
-  function csvHeaders(s){return ['都道府県','国籍・地域','四半期','費目','単価_円',sizeName(s)+'_円','全推計来訪者数_人回','来訪回答数','支出回答数','支出実効標本数','順位色分け対象','パッケージ設定','回答支出6費目合計単価_全有効標本_円','パッケージ配分単価_配分有効標本_推計_円','配分込み合計単価_共通標本_円','回答支出内訳単価_共通標本_円','パッケージ配分内訳単価_共通標本_推計_円','回答支出内訳参考規模_共通標本_円','パッケージ配分内訳参考規模_共通標本_推計_円','配分対象パック回答数','配分算定済パック回答数','配分未算定パック回答数','パック件数算定率','パック加重算定率','規模算定来訪者数_人回','配分未算定来訪者数_人回'];}
-  function cellCSV(c,s){const E=global.FlowEngine,p=c.package||{},i=c.inclusive||{};return [E.PREFS[c.pref]||'',c.country?E.NATS[c.country]||c.country:'選択国籍合計',c.period||'',catName(s),c.mean??null,c.referenceSize??null,c.visitorWeight??c.visitorValue??null,c.visitN??c.visitorN??0,spendN(c),spendEff(c),spendN(c)>=s.minN&&finite(metricValue(c,s))?'対象':'対象外',usesPackage(s)?'推計配分を表示':'回答支出のみ',c.direct?.mean??null,p.mean??null,i.mean??null,i.directMean??null,i.packageMean??null,i.directReferenceSize??null,i.packageReferenceSize??null,p.eligibleN??null,p.estimatedN??null,p.unknownN??null,p.coverage??null,p.weightedCoverage??null,referenceVisitors(c,s),c.unknownVisitorWeight??null];}
+  function csvHeaders(s){return ['都道府県','国籍・地域','四半期','費目','単価_円',sizeName(s)+'_円','全推計来訪者数_人回','来訪回答数','支出回答数','支出実効標本数','順位色分け対象','集計方法','規模算定来訪者数_人回',...(usesPackage(s)?['直接支出6費目_共通標本_円','配分額_共通標本_円','配分不明で除外した支出回答数','配分未算定来訪者数_人回']:[])];}
+  function cellCSV(c,s){const E=global.FlowEngine,p=c.package||{},i=c.inclusive||{};return [E.PREFS[c.pref]||'',c.country?E.NATS[c.country]||c.country:'選択国籍合計',c.period||'',catName(s),c.mean??null,c.referenceSize??null,c.visitorWeight??c.visitorValue??null,c.visitN??c.visitorN??0,spendN(c),spendEff(c),spendN(c)>=s.minN&&finite(metricValue(c,s))?'対象':'対象外',usesPackage(s)?'パッケージ配分込み（推計）':'直接支出のみ',referenceVisitors(c,s),...(usesPackage(s)?[i.directMean,i.packageMean,c.direct.n-i.n,c.unknownVisitorWeight]:[])];}
   function matrixView(root,result,s){
     const matrix=result.matrix||{rows:[],cols:[],cells:[]},rs=matrix.rows||[],cs=matrix.cols||[],cells=matrix.cells||[];
     const flat=cells.flat().filter(Boolean),valid=flat.filter(c=>spendN(c)>=s.minN&&finite(metricValue(c,s))),max=Math.max(1,...valid.map(c=>+metricValue(c,s)));
@@ -1307,9 +1310,9 @@
     const live=document.createElement('p');live.className='sc-sr-only';live.setAttribute('aria-live','polite');live.dataset.scLive='';wrapper.appendChild(live);
     restorePickers(wrapper);
     const description=(['country','prefecture'].includes(s.mode)&&s.rankBy!=='spending'?(s.rankBy==='avgNights'?'平均泊数':'宿泊率')+'順 / 泊数回答 '+s.minN+'件以上 / 併記する支出条件　':'')+conditionText(dataset,f,s,result);
-    const metadata={analysis:'県内消費の国籍・地域／都道府県比較',settings:{...s},effectiveFilters:result.effectiveFilters||{},engineMetadata:result.metadata||{},conditionText:description,rankingMinimumSpendResponses:s.minN,chartLimit:s.mode==='country'||s.mode==='prefecture'?s.limit:null,tableScope:'全比較区分。最低支出回答数未満の区分も含む。',weights:'来訪規模=PH1、回答支出単価=県別PH2×費目別比推定係数。指標切替によらず加重推計。配分の重みはengineMetadataに記録。',amountDefinition:usesPackage(s)?'パッケージ県内配分を含む独自推計。回答支出と配分推計を区別。参考規模は配分算定可能な第一相来訪人数×対応第二相単価で、未知のパック客へ外挿しない部分規模。国際往復運賃・県間交通費を県内配分に含めない。':'県内回答支出。パッケージ配分・国際往復運賃・都道府県間交通費は含めない。',packageMode:s.packageMode};
+    const metadata={analysis:'県内消費の国籍・地域／都道府県比較',settings:{...s},effectiveFilters:result.effectiveFilters||{},engineMetadata:{...result.metadata,packageModel:usesPackage(s)?{version:result.metadata?.packageModel?.version,notes:result.metadata?.packageModel?.notes}:undefined},conditionText:description,rankingMinimumSpendResponses:s.minN,chartLimit:s.mode==='country'||s.mode==='prefecture'?s.limit:null,tableScope:'全比較区分。最低支出回答数未満の区分も含む。',weights:'来訪規模=PH1、回答支出単価=県別PH2×費目別比推定係数。指標切替によらず加重推計。配分の重みはengineMetadataに記録。',amountDefinition:usesPackage(s)?'パッケージ県内配分を含む独自推計。回答支出と配分推計を区別。参考規模は配分算定可能な第一相来訪人数×対応第二相単価で、未知のパック客へ外挿しない部分規模。国際往復運賃・県間交通費を県内配分に含めない。':'県内回答支出。パッケージ配分・国際往復運賃・都道府県間交通費は含めない。',packageMode:s.packageMode};
     const exportLabel=(s.mode==='matrix'?'県×国籍':s.mode==='country'?'国籍別':s.mode==='prefecture'?'都道府県別':'四半期別')+' / '+catName(s)+' / '+metricName(s)+' / '+(s.mode==='matrix'?s.matrixPrefs.length+'県×'+s.matrixCountries.length+'市場':s.countryScope==='all'?'全国籍':'上部選択国籍');
-    return {tableExport:{name:'消費比較_'+s.mode+'_'+s.category,headers:output.headers,rows:output.rows,metadata,conditionText:description,exportLabel},chartExport:output.chart,exportLabel,conditionText:description};
+    return {tableExport:{name:'消費比較_'+s.mode+'_'+s.category+'_'+s.packageMode,headers:output.headers,rows:output.rows,metadata,conditionText:description,exportLabel},chartExport:output.chart,exportLabel,conditionText:description};
   }
   global.SpendCompare=Object.freeze({defaults,sanitize,render});
 })(typeof window!=='undefined'?window:globalThis);
@@ -1906,13 +1909,13 @@ function packageSummaryHTML(x,title='回答支出とパッケージ配分を合�
  const inclusive=x.inclusive,pack=x.package,has=inclusive&&inclusive.mean!==null&&Number.isFinite(inclusive.mean),inputStatus=packageInputStatus();
  const inputWarning=inputStatus.missingN?note('配分用の元項目が不足する回答が '+num(inputStatus.missingN)+'件あります（うちパック客 '+num(inputStatus.packageMissingN)+'件）。配分込みは情報の揃う共通標本のみで計算するため、個別手配客に偏る場合があります。元のB1個票CSVを読み込み直すと、配分用項目を追加できます。<br><button class="btn secondary small" data-action="import">元のB1個票CSVを読み込む</button>','gold'):'';
  const n=inclusive?.n??inclusive?.spendN??0,eff=inclusive?.nEff??inclusive?.spendNEff??0;
- const body='<div class="mini-stat-grid package-summary-grid"><div class="mini-stat"><span>回答支出（共通標本）</span><strong>'+money(inclusive?.directMean??null)+'</strong><span>県内6費目・1人当たり</span></div><div class="mini-stat package-estimate"><span>パッケージ県内配分〈推計〉</span><strong>'+money(inclusive?.packageMean??null)+'</strong><span>同じ共通標本・1人当たり</span></div><div class="mini-stat package-inclusive"><span>配分込み参考消費単価</span><strong>'+money(inclusive?.mean??null)+'</strong><span>回答支出＋配分推計 / '+rel(n,eff)+'</span></div></div>'+
-  (has&&inclusive.mean>0?'<div class="stacked-bar package-stack" aria-label="回答支出とパッケージ配分の構成"><span style="width:'+(Math.max(0,inclusive.directMean)/inclusive.mean*100).toFixed(5)+'%;background:#287fa3"></span><span style="width:'+(Math.max(0,inclusive.packageMean)/inclusive.mean*100).toFixed(5)+'%;background:#ba9143"></span></div><div class="legend"><span><i style="background:#287fa3"></i>回答支出</span><span><i style="background:#ba9143"></i>パッケージ配分〈推計〉</span></div>':'')+
+ const body='<div class="mini-stat-grid package-summary-grid"><div class="mini-stat"><span>回答支出（共通標本）</span><strong>'+money(inclusive?.directMean??null)+'</strong><span>県内6費目 · '+pct(inclusive.mean?inclusive.directMean/inclusive.mean:null)+'</span></div><div class="mini-stat package-estimate"><span>パッケージ県内配分〈推計〉</span><strong>'+money(inclusive?.packageMean??null)+'</strong><span>配分の割合 · '+pct(inclusive.mean?inclusive.packageMean/inclusive.mean:null)+'</span></div><div class="mini-stat package-inclusive"><span>配分込み参考消費単価</span><strong>'+money(inclusive?.mean??null)+'</strong><span>回答支出＋配分推計 / '+rel(n,eff)+'</span></div></div>'+
+  (has&&inclusive.mean>0?'<div class="stacked-bar package-stack" aria-label="回答支出とパッケージ配分の構成"><span style="width:'+(Math.max(0,inclusive.directMean)/inclusive.mean*100).toFixed(5)+'%;background:#287fa3"></span><span style="width:'+(Math.max(0,inclusive.packageMean)/inclusive.mean*100).toFixed(5)+'%;background:#ba9143"></span></div><div class="legend"><span><i style="background:#287fa3"></i>回答支出</span><span><i style="background:#ba9143"></i>パッケージ配分〈推計〉</span></div>':'')+'<details class="ins-more"><summary>配分の算定方法とデータの信頼性</summary>'+
   '<p class="small muted">共通標本 '+num(n)+'件・実効標本数 '+dec(eff)+(inclusive?.referenceSize!=null?' / 算定対象の参考規模（配分込み） '+short(inclusive.referenceSize)+'円':'')+'</p>'+
   (inclusive?.referenceVisitorWeight!=null?'<p class="small muted">参考規模の算定対象 '+num(inclusive.referenceVisitorWeight)+'人・回 / 配分不明のため規模に含めない来訪 '+num(inclusive.unknownVisitorWeight??0)+'人・回。配分不明者への外挿は行っていません。</p>':'')+
   '<p class="small muted">配分対象のパック客 '+num(pack?.eligibleN??0)+'件 / 算定 '+num(pack?.estimatedN??0)+'件 / 未算定 '+num(pack?.unknownN??0)+'件'+(pack?.coverage!=null?' / 算定率 '+pct(pack.coverage):'')+(pack?.eligibleN>0?' / 算定パックの実効標本数 '+dec(pack.estimatedNEff)+(pack.packageReliability?'（'+esc(pack.packageReliability.label)+'）':''):'')+'</p>'+
-  note('パッケージ配分は、観光・レジャー目的のパック客を対象とする独自の参考推計です。観光以外・料金不明等のパック客は未算定とし、個別手配の配分額は0円です。上の3値は回答支出と配分の両方が有効な同じ標本で計算します。算定できない配分を0円とはみなさないため、下の直接支出や費目別の平均とは標本が異なる場合があります。国際往復運賃・都道府県間交通費は県別配分に含めません。','gold');
- return card(title,'回答された支出と推計した配分額を分け、同じ分母で合計を確認します。',inputWarning+body,'','package-summary');
+  note('パッケージ配分は、観光・レジャー目的のパック客を対象とする独自の参考推計です。観光以外・料金不明等のパック客は未算定とし、個別手配の配分額は0円です。配分不明の回答は0円とせず除外します。国際往復運賃・都道府県間交通費は県別配分に含めません。','gold');
+ return card(title,'回答された支出と推計した配分額を分け、同じ分母で合計を確認します。',inputWarning+body+'</details>','','package-summary');
 }
 function renderOverview(){
  const s=ctx.selectedSummary,cv=E.coVisit(ctx.selected,{...state.f,nightMode:'all'}),exp=E.expense(ctx.selected,{...state.f,metric:'weighted'}),single=state.f.targets.length===1;
@@ -1943,10 +1946,14 @@ function renderRoutes(){
  $('#view').innerHTML=statsHTML()+selectionHTML()+card('周遊ルートのランキング','全行程は入国空海港から出国空海港まで。連続する同一県を統合し、別県を挟んだ戻りは保持します。','<div class="toolbar" style="margin-bottom:17px">'+select('rankScope',[['context','対象地域の前後'],['full','入国から出国まで']],state.rankScope,'data-state="rankScope"')+select('rankSort',[['value',measure()+'順'],['nights','平均泊数順'],['spend','消費単価順'],['referenceSize','直接支出の参考規模順'],['inclusiveSpend','配分込み単価順']],state.rankSort,'data-state="rankSort"')+select('minN',[[1,'標本数の制限なし'],[10,'10回答以上'],[30,'30回答以上']],state.minN,'data-state="minN"')+'<span class="spacer"></span><span class="small muted">'+num(latestRank.length)+'ルート</span>'+select('rankLimit',[[20,'上位20件'],[50,'上位50件'],[100,'上位100件']],state.rankLimit,'data-state="rankLimit"')+'</div>'+table(['周遊ルート',measure(),'構成比','平均泊数',esc(E.PREFS[p])+'直接支出単価','配分込み参考単価','直接支出の参考規模','標本数／目安',''],latestRank.slice(0,state.rankLimit).map((g,i)=>['<span class="rank">'+(i+1)+'</span>'+esc(g.label),num(g.value),pct(s.value?g.value/s.value:null),dec(g.nights),money(g.spend),money(g.inclusiveSpend)+'<br><span class="tiny muted">共通標本 '+num(g.inclusiveN)+'件</span>',g.referenceSize===null?'—':short(g.referenceSize)+'円',num(g.n)+' / '+rel(g.n,g.nEff)+'<br><span class="tiny muted">支出 '+num(g.spendN)+'件</span>','<button class="table-action" data-action="route-detail" data-index="'+i+'">詳細</button>']))+note('参考消費規模＝該当ルートの'+esc(E.PREFS[p])+'推計来訪者数（第一相）×同県内直接支出単価（第二相）。ルート別の単価を用いた参考推計で、施策の効果や公式の消費総額ではありません。各ルートの参考消費規模の合計は、全体の参考消費規模と一致するとは限りません。配分込み単価は回答支出と配分推計の両方が有効な共通標本です。各ルートで実際に精算されたパッケージ金額を観測したものではありません。','gold'),'<button class="btn secondary small" data-action="export-csv">全件をCSV保存</button>')+selectedNote();
  tableExport={name:'ルートランキング',headers:['ルート',measure(),'選択後構成比','平均泊数','支出対象県','直接支出単価_円','参考消費規模_円','回答件数','実効標本数','支出回答数','支出実効標本数','回答支出_配分共通標本_円','パッケージ配分推計_共通標本_円','配分込み参考単価_円','配分込み共通標本数','配分込み実効標本数','算定対象_配分込み参考規模_円','参考規模の算定対象推計来訪者数','配分不明の推計来訪者数'],rows:latestRank.map(g=>[g.label,g.value,s.value?g.value/s.value:null,g.nights,E.PREFS[p],g.spend,g.referenceSize,g.n,g.nEff,g.spendN,g.spendEff,g.pairedDirectSpend,g.packageSpend,g.inclusiveSpend,g.inclusiveN,g.inclusiveEff,g.inclusiveReferenceSize,g.referenceVisitorWeight,g.unknownVisitorWeight])};
 }
+function spendSwitch(){
+ const inc=state.spendCompare.packageMode==='include';
+ return '<div class="basis"><strong>消費額の集計方法</strong><div role="group" aria-label="消費額の集計方法">'+['直接支出のみ','パッケージ配分込み（推計）'].map((v,i)=>'<button type="button" data-action="basis" data-value="'+(i?'include':'exclude')+'" aria-pressed="'+(inc===!!i)+'">'+v+'</button>').join('')+'</div><span>'+(inc?'直接支出と配分額の両方が分かる回答を使用。個別手配の配分額は0円です。':'県内での直接支出を集計します。パッケージ料金は含みません。')+'</span></div>';
+}
 function renderSpend(){
  const tabs=[['summary','サマリー'],['stay','宿泊'],['cost','支出内訳'],['country','国別比較'],['prefecture','都道府県別比較'],['matrix','国 × 県'],['period','四半期比較']];
  const active=state.spendMode==='detail'?state.spendPage:state.spendCompare.mode;
- const nav='<div class="spend-subtabs" role="group" aria-label="消費分析の切り替え">'+tabs.map(([id,label])=>'<button class="'+(id===active?'active':'')+'" data-action="spend-view" data-value="'+id+'" aria-pressed="'+(id===active)+'">'+label+'</button>').join('')+'</div>';
+ const nav='<div class="spend-subtabs" role="group" aria-label="消費分析の切り替え">'+tabs.map(([id,label])=>'<button class="'+(id===active?'active':'')+'" data-action="spend-view" data-value="'+id+'" aria-pressed="'+(id===active)+'">'+label+'</button>').join('')+'</div>'+spendSwitch();
  if(state.spendMode==='detail'){
   renderSpendDetail();$('#view').insertAdjacentHTML('afterbegin',nav);
   $('#view-header .toolbar').innerHTML='<button class="btn secondary small" data-action="export-csv">集計CSV</button><button class="btn secondary small" data-action="print">印刷・PDF</button>';
@@ -1961,7 +1968,7 @@ function renderSpend(){
 }
 function renderSpendDetail(){
  if(!state.f.targets.includes(+state.spendPref))state.spendPref=state.f.targets[0];
- const p=+state.spendPref,f={...state.f,targets:[p],metric:'weighted'},rows=E.targetRows(ctx.selected,{...f,nightMode:'all'}),s=E.summary(rows,f),x=E.expense(rows,f),reference=x.mean===null?null:s.weight*x.mean;
+ const p=+state.spendPref,f={...state.f,targets:[p],metric:'weighted'},rows=E.targetRows(ctx.selected,{...f,nightMode:'all'}),s=E.summary(rows,f),x=E.expense(rows,f);
  const page=state.spendPage,inc=x.inclusive||{},name=E.PREFS[p],multi=state.f.targets.length>1;
  const selectedQ=(state.f.periods.length?[...state.f.periods]:dataset.periods.map(q=>q.id)).sort();
  const periodCaption=selectedQ.length===4&&selectedQ.every(q=>q.slice(0,4)===selectedQ[0].slice(0,4))?selectedQ[0].slice(0,4)+'年 1〜12月':selectedQ.map(q=>q.slice(0,4)+'年'+(+q.at(-1)*3-2)+'〜'+(+q.at(-1)*3)+'月').join('・');
@@ -1972,28 +1979,32 @@ function renderSpendDetail(){
  for(const r of rows){const d=E.targetNights(r,f),band=nights[d===null?5:d===0?0:d===1?1:d===2?2:d<5?3:4];band.value+=Math.max(0,r.w||0);band.n++;}
  const overnight=tile('宿泊率',s.overnightRate==null?'—':(s.overnightRate*100).toFixed(1),'%','泊数が分かる人のうち1泊以上','stay');
  const avg=tile('平均泊数',dec(s.avgNights),'泊','日帰り（0泊）を含む','stay');
- const direct=tile('1人あたりの直接支出',num(x.mean),'円','パッケージ配分を除く · '+num(x.n)+'回答','cost',page==='cost');
- const incl=tile('配分込みの参考単価',num(inc.mean),'円','パッケージ配分を含む · 共通標本 '+num(inc.n||0)+'件','cost');
- const total=tile('直接支出の参考総額',reference>=1e12?reference.toLocaleString('ja-JP',{notation:'compact',maximumFractionDigits:2}):short(reference),'円','推計来訪者数 × 直接支出単価','cost');
+ const plus=state.spendCompare.packageMode==='include',basis=plus?'パッケージ配分込み（推計）':'直接支出のみ',a=plus?inc:x.direct,parts=plus?inc.parts:x.components,reference=a.referenceSize,pop=plus?inc.referenceVisitorWeight:s.weight;
+ const direct=tile('1人あたり県内消費額',num(a.mean),'円',basis,'cost',page==='cost');
+ const incl=tile('消費額の有効回答数',num(a.n),'件',plus?'配分不明のため '+num(x.n-a.n)+' 件を除外':'県内6費目を集計できる回答','cost');
+ const total=tile('県内消費総額（参考推計）',reference>=1e12?reference.toLocaleString('ja-JP',{notation:'compact',maximumFractionDigits:2}):short(reference),'円','単価 × 算定対象 '+num(pop)+' 人・回','cost');
+ const info=plus?'<p class="basis-note">直接支出の有効回答 '+num(x.n)+' 件のうち、配分額が分かる '+num(a.n)+' 件で内訳も計算します。'+(x.n>a.n?'直接支出の平均も変わる場合があります。':'')+'総額には配分不明の '+num(inc.unknownVisitorWeight)+' 人・回を含めていません。</p>':'';
+
+
  const visitors=tile('推計来訪者数',num(s.weight),'人・回','1回の訪日旅行につき1回集計','country',true);
  const nightOnly=tile('宿泊者の平均泊数',dec(s.overnightValue?s.avgNights*s.nightValue/s.overnightValue:null),'泊','1泊以上の人のみ','stay',true);
  const grid='<div class="ins-grid">'+(page==='summary'?visitors+overnight+avg+direct+incl+total:page==='stay'?nightOnly+overnight+avg:direct+incl+total)+'</div>';
- const barlist=(list,fmt,gold)=>{const max=Math.max(0,...list.map(i=>i.value||0));return list.map(i=>'<div class="ins-line"><span>'+esc(i.label)+'</span><i><u style="width:'+(max?100*(i.value||0)/max:0)+'%;background:'+(gold?'#bd9246':'#3586ad')+'"></u></i><b>'+fmt(i.value)+'</b></div>').join('');};
- const costs=x.components.map(c=>({label:c.label,value:c.mean})).sort((a,b)=>(b.value??-1)-(a.value??-1));
- const costPanel=card('費目別の直接支出','来訪者1人あたりの平均額',page==='summary'?barlist(costs,money,false):'<div id="spend-bars"></div>',page==='summary'?'<button class="text-btn" data-action="spend-view" data-value="cost">支出内訳へ →</button>':topExports());
+ const barlist=(list,fmt,gold)=>{const max=Math.max(0,...list.map(i=>i.value||0));return list.map(i=>'<div class="ins-line"><span>'+esc(i.label)+'</span><i><u style="width:'+(max?100*(i.value||0)/max:0)+'%;background:'+(i.color|| (gold?'#bd9246':'#3586ad'))+'"></u></i><b>'+fmt(i.value)+'</b></div>').join('');};
+ const costs=parts.map(c=>({label:c.label,value:c.mean,color:c.key==="package"?"#ba9143":"#3586ad"})).sort((a,b)=>(b.value??-1)-(a.value??-1));
+ const costPanel=card(plus?'県内消費の内訳':'費目別の直接支出',plus?'1人あたり · 配分額は別項目で表示':'1人あたりの平均額',page==='summary'?barlist(costs,money,false):'<div id="spend-bars"></div>',page==='summary'?'<button class="text-btn" data-action="spend-view" data-value="cost">支出内訳へ →</button>':topExports());
  const nightPanel=card('宿泊数の分布','来訪者全体に占める割合',page==='summary'?barlist(nights.filter(b=>b.n||b.label!=='不明').map(b=>({...b,value:s.weight?b.value/s.weight:null})),pct,true):'<div id="nights-bars"></div>',page==='summary'?'<button class="text-btn" data-action="spend-view" data-value="stay">宿泊へ →</button>':topExports());
  const more=(label,body)=>'<details class="ins-more"><summary>'+label+'</summary>'+body+'</details>';
- const method=more('支出の集計方法と回答数',table(['費目','加重平均','回答数','実効標本数','目安'],x.components.map(c=>[esc(c.label),money(c.mean),num(c.n),dec(c.nEff),rel(c.n,c.nEff)]))+note('直接支出には個別に事前決済した宿泊・交通を含みます。支出なしは0円、無回答は集計対象外です。費目ごとに有効回答が異なる場合があります。'));
- $('#view').innerHTML=head+(rows.length?grid+(page==='summary'?'<div class="ins-panels">'+costPanel+nightPanel+'</div><p class="small muted">配分込みの参考単価は、直接支出と配分額の両方が分かる回答で計算します。詳しくは「支出内訳」をご覧ください。</p>':page==='stay'?nightPanel+table(['宿泊数','推計来訪者数','構成比','回答数'],nights.map(b=>[b.label,num(b.value),pct(s.weight?b.value/s.weight:null),num(b.n)])):costPanel+packageSummaryHTML(x)+method)+more('ルート別の宿泊・消費（上位12件）','<div id="spend-route-table"></div>'):empty());
- if(page==='cost'&&rows.length)chartExport=C.bar('#spend-bars',{items:costs.filter(i=>i.value!=null),formatValue:money,title:'費目別の直接支出'});
+ const method=more('支出の集計方法と回答数',table(['費目','加重平均','回答数','実効標本数','目安'],parts.map(c=>[esc(c.label),money(c.mean),num(c.n),dec(c.nEff),rel(c.n,c.nEff)]))+note('直接支出には個別に事前決済した宿泊・交通を含みます。支出なしは0円、無回答は集計対象外です。配分込みでは全費目に同じ回答を使用します。直接支出のみでは費目ごとに有効回答が異なる場合があります。'));
+ $('#view').innerHTML=head+(rows.length?grid+(page==='stay'?'':info)+(page==='summary'?'<div class="ins-panels">'+costPanel+nightPanel+'</div>':page==='stay'?nightPanel+table(['宿泊数','推計来訪者数','構成比','回答数'],nights.map(b=>[b.label,num(b.value),pct(s.weight?b.value/s.weight:null),num(b.n)])):(plus?packageSummaryHTML(x,'直接支出とパッケージ配分の構成'):'')+costPanel+method)+more('ルート別の宿泊・消費（上位12件）','<div id="spend-route-table"></div>'):empty());
+ if(page==='cost'&&rows.length)chartExport=C.bar('#spend-bars',{items:costs.filter(i=>i.value!=null),formatValue:money,title:basis+' · 県内消費の内訳'});
  if(page==='stay'&&rows.length)chartExport=C.bar('#nights-bars',{items:s.weight?nights.map(b=>({...b,value:b.value/s.weight,color:'#bd9246'})):[],formatValue:pct,title:'宿泊数の分布'});
  if(rows.length){
  const gr=E.routeGroups(ctx.entries.filter(e=>E.visitedSet(e.record,f.includeAirportOnly).has(p)),'weighted').slice(0,12);
- $('#spend-route-table').innerHTML=table(['ルート','推計来訪者数','平均泊数','宿泊率','直接支出単価','配分込み参考単価','支出回答数'],gr.map(g=>{const z=E.expense(g.records,f),ss=E.summary(g.records,f);return [esc(g.label),num(g.value),dec(ss.avgNights),pct(ss.overnightRate),money(z.mean),money(z.inclusive?.mean??null),num(z.n)];}));}
- tableExport={name:'消費宿泊_'+E.PREFS[p],headers:['支出区分','1人当たり_円','有効回答数','実効標本数','PH2ウェイト合計'],rows:[...x.components.map(c=>[c.label+'（回答支出）',c.mean,c.n,c.nEff,c.weight]),['直接支出合計（全有効標本）',x.mean,x.n,x.nEff,x.weight],['回答支出（配分込み共通標本）',x.inclusive?.directMean??null,x.inclusive?.n??0,x.inclusive?.nEff??0,x.inclusive?.weight??null],['パッケージ配分推計（共通標本）',x.inclusive?.packageMean??null,x.inclusive?.n??0,x.inclusive?.nEff??0,x.inclusive?.weight??null],['配分込み参考消費単価',x.inclusive?.mean??null,x.inclusive?.n??0,x.inclusive?.nEff??0,x.inclusive?.weight??null]],metadata:{packageModel:dataset.packageModel||null,packageCoverage:x.package?{eligibleN:x.package.eligibleN,estimatedN:x.package.estimatedN,unknownN:x.package.unknownN,coverage:x.package.coverage}:null,definition:'回答支出とパッケージ県内配分は別表示。配分込みは両方有効なPH2共通標本。公式値とは異なる独自の参考推計。配分込み参考規模はモデル既知のPH1人数に平均を掛けた部分規模で、不明者に外挿しない。'}};
- tableExport.conditionText=name+' / '+conditionText().replace(measure()+' / ','推計来訪者数 / ');
+ $('#spend-route-table').innerHTML=table(['ルート','推計来訪者数','平均泊数','宿泊率',basis+'（単価）','支出回答数'],gr.map(g=>{const z=E.expense(g.records,f),ss=E.summary(g.records,f);return [esc(g.label),num(g.value),dec(ss.avgNights),pct(ss.overnightRate),money(plus?z.inclusive.mean:z.mean),num(plus?z.inclusive.n:z.n)];}));}
+ tableExport={name:'消費宿泊_'+E.PREFS[p]+'_'+basis,headers:['支出区分','1人当たり_円','有効回答数','実効標本数','PH2ウェイト合計','総額算定対象_人回','参考総額_円'],rows:[['県内消費合計 · '+basis,a.mean,a.n,a.nEff,a.weight,pop,reference],...parts.map(c=>[c.label,c.mean,c.n,c.nEff,c.weight,null,null])],metadata:{basis,excluded:plus?x.n-inc.n:0,excludedVisitors:plus?inc.unknownVisitorWeight:0,packageMode:state.spendCompare.packageMode}};
+ tableExport.conditionText=basis+" / "+name+' / '+conditionText().replace(measure()+' / ','推計来訪者数 / ');
  if(page==='stay')tableExport={name:'宿泊分布_'+name,conditionText:tableExport.conditionText,headers:['泊数','推計来訪者数','構成比','回答数'],rows:nights.map(b=>[b.label,b.value,s.weight?b.value/s.weight:null,b.n])};
- if(page==='summary')tableExport={name:'消費宿泊サマリー_'+name,conditionText:tableExport.conditionText,headers:['都道府県','推計来訪者数','宿泊率','平均泊数','直接支出単価','配分込み参考単価','直接支出参考総額','回答数','支出回答数','共通標本数'],rows:[[name,s.weight,s.overnightRate,s.avgNights,x.mean,inc.mean,reference,s.n,x.n,inc.n]]};
+ if(page==='summary')tableExport={name:'消費宿泊サマリー_'+name+'_'+basis,conditionText:tableExport.conditionText,metadata:tableExport.metadata,headers:['都道府県','推計来訪者数','宿泊率','平均泊数','集計方法','消費単価_円','参考総額_円','回答数','支出回答数','総額算定対象_人回',...(plus?['直接支出_共通標本_円','配分額_共通標本_円','配分不明で除外した支出回答数']:[])],rows:[[name,s.weight,s.overnightRate,s.avgNights,basis,a.mean,reference,s.n,a.n,pop,...(plus?[inc.directMean,inc.packageMean,x.n-inc.n]:[])]]};
 }
 function renderAirports(){
  latestAirport=E.airportGroups(ctx.selected,state.f);const s=ctx.selectedSummary;
@@ -2030,8 +2041,8 @@ function csvCell(v){let s=v==null?'':typeof v==='number'?(Number.isFinite(v)?Str
 function usesFlowSelection(){return !['compare'].includes(state.view)&&!(state.view==='spend'&&state.spendMode!=='detail');}
 function exportCSV(){
  if(!tableExport){notify('この画面には保存する集計表がありません。');return;}
- const lines=[['集計名',tableExport.name],['出典','観光庁「インバウンド消費動向調査」B1地域調査 個票の独自集計'],['作成アプリ','INBOUND TRAVEL FLOW v1.5.0'],['この表の適用条件',tableExport.conditionText||conditionText()],['共通設定JSON_比較画面では適用条件を優先',JSON.stringify({...state.f,airports:undefined})],['集計設定と適用条件JSON',JSON.stringify(tableExport.metadata||{})],['周遊選択',usesFlowSelection()?JSON.stringify(state.f.stageSelections):'この集計では適用しない'],['集計時刻',new Date().toISOString()],['定義','推計人数は第一相、回答支出単価は第二相・比推定補正。人・回は訪日旅行単位。直接支出とパッケージ県内配分推計を区別。配分込みは両方が有効な共通標本による参考値。国際運賃・県間交通費は除外。'],[],tableExport.headers,...tableExport.rows];
- saveBlob(new Blob(['\uFEFF'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'inbound_'+state.view+'_'+new Date().toISOString().slice(0,10)+'.csv');notify('出典・集計条件を付けたCSVを保存しました。');
+ const lines=[['集計名',tableExport.name],['出典','観光庁「インバウンド消費動向調査」B1地域調査 個票の独自集計'],['作成アプリ','INBOUND TRAVEL FLOW v1.5.1'],['この表の適用条件',tableExport.conditionText||conditionText()],['共通設定JSON_比較画面では適用条件を優先',JSON.stringify({...state.f,airports:undefined})],['集計設定と適用条件JSON',JSON.stringify(tableExport.metadata||{})],['周遊選択',usesFlowSelection()?JSON.stringify(state.f.stageSelections):'この集計では適用しない'],['集計時刻',new Date().toISOString()],['定義','推計人数は第一相、回答支出単価は第二相・比推定補正。人・回は訪日旅行単位。直接支出とパッケージ県内配分推計を区別。配分込みは両方が有効な共通標本による参考値。国際運賃・県間交通費は除外。'],[],tableExport.headers,...tableExport.rows];
+ saveBlob(new Blob(['\uFEFF'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'inbound_'+state.view+'_'+(state.view==='spend'&&!(state.spendMode==='detail'&&state.spendPage==='stay')?(state.spendCompare.packageMode==='include'?'配分込み_':'直接支出_'):'')+new Date().toISOString().slice(0,10)+'.csv');notify('出典・集計条件を付けたCSVを保存しました。');
 }
 async function exportPNG(){
  if(!chartExport||!document.contains(chartExport)){notify('この画面にはPNG保存に対応する図がありません。');return;}
@@ -2097,6 +2108,7 @@ function help(){showModal('使い方・集計方法','<h3>国別・県別の消�
 document.addEventListener('click',async ev=>{
  const action=ev.target.closest('[data-action]');if(!action)return;const a=action.dataset.action;
  if(a==='navigate'){const nextView=action.dataset.view;if(nextView==='spend'){state.spendMode='detail';state.spendPage='summary';}state.view=nextView;render();window.scrollTo({top:0,behavior:'smooth'});}
+ else if(a==='basis'){const sc=state.spendCompare;sc.packageMode=action.dataset.value;if(sc.category==='package'&&sc.packageMode==='exclude')sc.category='all';render();document.querySelector('.basis [aria-pressed=true]')?.focus({preventScroll:true});}
  else if(a==='spend-view'){
  const mode=action.dataset.value;
  if(['summary','stay','cost'].includes(mode)){state.spendMode='detail';state.spendPage=mode;}
@@ -2135,7 +2147,7 @@ document.addEventListener('click',ev=>{$$('.picker[open]').forEach(d=>{if(!d.con
 document.addEventListener('dragover',ev=>{const zone=ev.target.closest('#drop-zone');if(zone){ev.preventDefault();zone.classList.add('drag-over');}});document.addEventListener('dragleave',ev=>ev.target.closest('#drop-zone')?.classList.remove('drag-over'));document.addEventListener('drop',ev=>{const z=ev.target.closest('#drop-zone');if(z){ev.preventDefault();z.classList.remove('drag-over');importFiles([...ev.dataTransfer.files]);}});
 $('#csv-files').addEventListener('change',ev=>importFiles([...ev.target.files]));$('#condition-file').addEventListener('change',async ev=>{try{const file=ev.target.files[0];if(file){applyCondition(JSON.parse(await file.text()));notify('分析条件を読み込みました。');}}catch(e){notify(e.message);}ev.target.value='';});$('.brand').addEventListener('click',ev=>{ev.preventDefault();state.view='overview';render();});
 async function loadEmbedded(){if(hosted){if(location.protocol==='file:'){referenceInfo={mode:'file'};return {version:E.VERSION,periods:[],airports:{},records:[]};}const result=await window.InboundDataLoader.load('./data/manifest.json',{githubRepository:document.querySelector('meta[name="inbound-github-repository"]')?.content.trim()||'',githubRef:document.querySelector('meta[name="inbound-github-ref"]')?.content.trim()||'',githubDataPath:document.querySelector('meta[name="inbound-github-data-path"]')?.content.trim()||'',onProgress:p=>{const el=$('#reference-progress')||$('#loading-text');if(el)el.textContent=p.label;}});E.preparePackageModel?.(result.dataset);referenceInfo={mode:'reference',manifest:result.manifest,discovery:result.discovery};return result.dataset;}const txt=$('#initial-data').textContent.trim();if(!txt||txt.startsWith('/*'))return {version:E.VERSION,periods:[],airports:{},records:[]};if(typeof DecompressionStream==='undefined')throw Error('このアプリは最新版のChromeまたはEdgeで開いてください（gzip展開機能が必要です）。');const binary=atob(txt),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const text=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();const d=JSON.parse(text);E.validateDataset(d);E.preparePackageModel?.(d);return d;}
-async function boot(){try{dataset=await loadEmbedded();ensurePeriods();$('#app').hidden=false;$('#loading').hidden=true;let restored=false;try{const saved=localStorage.getItem('inbound-flow-settings-v1.2');if(saved){applyCondition(JSON.parse(saved));restored=true;}}catch(_){}if(!restored){if(!dataset.records.length)state.view='data';updateControls();render();}window.InboundApp={get dataset(){return dataset;},get state(){return state;},get context(){return ctx;},render,setFilter,stageClick,importFiles,applyCondition,exportCSV,exportPNG,get dataSource(){return referenceInfo;},version:'1.5.0'};}catch(e){console.error(e);$('#loading-text').textContent='読み込みエラー：'+e.message;$('.loading-track').hidden=true;const box=document.createElement('div');box.className='toolbar';const retry=document.createElement('button');retry.className='btn';retry.textContent='再読み込み';retry.addEventListener('click',()=>location.reload());const guide=document.createElement('a');guide.className='btn secondary';guide.href='./help.html';guide.textContent='配置・更新手順';box.append(retry,guide);$('#loading').append(box);}}
+async function boot(){try{dataset=await loadEmbedded();ensurePeriods();$('#app').hidden=false;$('#loading').hidden=true;let restored=false;try{const saved=localStorage.getItem('inbound-flow-settings-v1.2');if(saved){applyCondition(JSON.parse(saved));restored=true;}}catch(_){}if(!restored){if(!dataset.records.length)state.view='data';updateControls();render();}window.InboundApp={get dataset(){return dataset;},get state(){return state;},get context(){return ctx;},render,setFilter,stageClick,importFiles,applyCondition,exportCSV,exportPNG,get dataSource(){return referenceInfo;},version:'1.5.1'};}catch(e){console.error(e);$('#loading-text').textContent='読み込みエラー：'+e.message;$('.loading-track').hidden=true;const box=document.createElement('div');box.className='toolbar';const retry=document.createElement('button');retry.className='btn';retry.textContent='再読み込み';retry.addEventListener('click',()=>location.reload());const guide=document.createElement('a');guide.className='btn secondary';guide.href='./help.html';guide.textContent='配置・更新手順';box.append(retry,guide);$('#loading').append(box);}}
 boot();
 })();
 </script>
