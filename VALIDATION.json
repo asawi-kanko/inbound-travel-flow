@@ -1,5 +1,5 @@
 {
-  "version": "1.5.2",
+  "version": "1.5.3",
   "records": 229660,
   "quarters": [
     {
@@ -46,13 +46,12 @@
     "routes",
     "spend",
     "airports",
-    "compare",
-    "data"
+    "compare"
   ],
   "errors": [],
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "environment": "Local Chromium / Playwright, local directory listing, unchanged quarterly gzip files",
-  "index_sha256": "42507bb1fda10550eee74ad5d80465d901f04eb2001c9204596fe25b03b6660e",
+  "index_sha256": "2457832faadc38c02719e09c785dbfdae0671bf93021a858504e7fece538bc7f",
   "scope": "Taiwan, 2025Q3–2026Q2, spending in Ishikawa",
   "cases": [
     {
@@ -99,13 +98,20 @@
   "csv_files": 36,
   "status": "pass",
   "checks": [
-    "8 main views rendered",
+    "7 main views rendered",
     "CSV summary and matching comparison rows match",
-    "quarter and route spending sample counts sum to overall n"
+    "quarter and route spending sample counts sum to overall n",
+    "Previous local settings ignored at startup; no upload or condition controls",
+    "Sidebar and help tested at 1440, 1024, 390 and 320px",
+    "Expense category order matched overview and previous amount values unchanged"
   ],
   "excluded": [
     "GitHub deployment",
     "source CSV conversion",
     "official estimate accuracy"
+  ],
+  "view": "overview",
+  "targets": [
+    13
   ]
 }
